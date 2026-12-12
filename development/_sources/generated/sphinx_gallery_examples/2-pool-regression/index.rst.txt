@@ -1,0 +1,172 @@
+
+
+.. _sphx_glr_generated_sphinx_gallery_examples_2-pool-regression:
+
+
+Pool-based Active Learning: Regression
+======================================
+
+.. raw:: html
+
+   <span id="pool-based-al-strategies-for-regression"></span>
+
+One annotator gives a continuous label for each selected sample. The upper
+plot shows the samples, the true function, and the prediction, with its
+standard deviation where the regressor provides one. The middle plot shows
+the utilities and marks the selected samples. The lower plot shows the test
+R² of this run. Examples acquire one sample per cycle unless their caption
+names a batch.
+
+.. raw:: html
+
+   <div class="visualization-legend">
+   <p class="visualization-legend-title kicker">Legend</p>
+   <ul class="visualization-legend-items">
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGM4YzhjIi8+PC9zdmc+" width="32" height="20" alt="">Unlabeled sample</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iNC41IiBmaWxsPSIjMmE3OGQ2IiBzdHJva2U9IiMyMjI4MzIiLz48L3N2Zz4=" width="32" height="20" alt="">Labeled sample</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iNyIgZmlsbD0iI2ViNjgzNCIgZmlsbC1vcGFjaXR5PSIwLjI4IiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Sample selected in this cycle</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTUgMTAgSDI3IiBzdHJva2U9IiM4YzhjOGMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PC9zdmc+" width="32" height="20" alt="">True function</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTUgMTAgSDI3IiBzdHJva2U9IiMyMjI4MzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLW9wYWNpdHk9IjEiLz48L3N2Zz4=" width="32" height="20" alt="">Prediction</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEwIiBmaWxsPSIjMjIyODMyIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48L3N2Zz4=" width="32" height="20" alt="">Prediction ± one standard deviation, if available</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTYgMTYgVjExIiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xMCAxNiBWNyIgc3Ryb2tlPSIjOGM2YmIxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgMTYgVjUiIHN0cm9rZT0iIzhjNmJiMSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE4IDE2IFY5IiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMiAxNiBWNiIgc3Ryb2tlPSIjOGM2YmIxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjYgMTYgVjEyIiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Utility, from low to high</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTE2IDQgVjE2IiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Positions of the selected samples</li>
+   </ul>
+   <p class="visualization-legend-note">The learning curve shows a single run on a small synthetic dataset. Runs with other data or seeds can give noticeably different curves.</p>
+   </div>
+
+.. container:: visualization-cards
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-ExpectedModelChangeMaximization-Expected_Model_Change.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-ExpectedModelOutputChange-Expected_Model_Output_Change.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-ExpectedModelVarianceReduction-Expected_Model_Variance_Reduction.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-GreedySamplingX-Greedy_Sampling_on_the_Feature_Space_(GSx).py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-GreedySamplingTarget-Greedy_Sampling_on_the_Target_Space_(GSy).py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-GreedySamplingTarget-Improved_Greedy_Sampling_(GSi).py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-QueryByCommittee-Query-by-Committee_(QBC)_with_Empirical_Variance.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-KLDivergenceMaximization-Regression_based_Kullback_Leibler_Divergence_Maximization.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Diversity_Selection.py
+
+
+      .. container:: visualization-card-caption
+
+         Diverse batch of 3 samples
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Random_Selection.py
+
+
+      .. container:: visualization-card-caption
+
+         Random batch of 3 samples
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Representativity_Selection.py
+
+
+      .. container:: visualization-card-caption
+
+         Diverse batch of 3 samples
+
+
+
+
+
+
+.. toctree::
+   :hidden:
+
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-ExpectedModelChangeMaximization-Expected_Model_Change
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-ExpectedModelOutputChange-Expected_Model_Output_Change
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-ExpectedModelVarianceReduction-Expected_Model_Variance_Reduction
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-GreedySamplingX-Greedy_Sampling_on_the_Feature_Space_(GSx)
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-GreedySamplingTarget-Greedy_Sampling_on_the_Target_Space_(GSy)
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-GreedySamplingTarget-Improved_Greedy_Sampling_(GSi)
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-QueryByCommittee-Query-by-Committee_(QBC)_with_Empirical_Variance
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-KLDivergenceMaximization-Regression_based_Kullback_Leibler_Divergence_Maximization
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Diversity_Selection
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Random_Selection
+
+   /generated/sphinx_gallery_examples/2-pool-regression/plot-RegressionTreeBasedAL-Regression_Tree_Based_Active_Learning_(RT-AL)_with_Representativity_Selection
+
+

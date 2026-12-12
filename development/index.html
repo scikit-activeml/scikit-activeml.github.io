@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>A Comprehensive and User-Friendly Active Learning Library &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="_static/documentation_options.js?v=249f3023"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "tex2jax_ignore|mathjax_ignore|document", "processClass": "tex2jax_process|mathjax_process|math|output_area"}})</script>
+    <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/index.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Concepts" href="concepts.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="#">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="#">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="toctree-wrapper compound">
+</div>
+<a class="only-light reference internal image-reference" href="_images/scikit-activeml-logo.png"><img alt="scikit-activeml" class="only-light align-center" src="_images/scikit-activeml-logo.png" style="width: 40%;" />
+</a>
+<a class="only-dark reference internal image-reference" href="_images/scikit-activeml-logo-dark.png"><img alt="scikit-activeml" class="only-dark align-center" src="_images/scikit-activeml-logo-dark.png" style="width: 40%;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<section id="a-comprehensive-and-user-friendly-active-learning-library">
+<h1>A Comprehensive and User-Friendly Active Learning Library<a class="headerlink" href="#a-comprehensive-and-user-friendly-active-learning-library" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="index.html"><img alt="Doc" src="https://img.shields.io/badge/docs-latest-green" /></a> <a class="reference external" href="https://app.codecov.io/gh/scikit-activeml/scikit-activeml"><img alt="Codecov" src="https://codecov.io/gh/scikit-activeml/scikit-activeml/branch/master/graph/badge.svg" /></a> <a class="reference external" href="https://pypi.org/project/scikit-activeml/"><img alt="PythonVersion" src="https://img.shields.io/pypi/pyversions/scikit-activeml.svg" /></a> <a class="reference external" href="https://pypi.org/project/scikit-activeml/"><img alt="PyPi" src="https://badge.fury.io/py/scikit-activeml.svg" /></a> <a class="reference external" href="https://www.pepy.tech/projects/scikit-activeml"><img alt="Downloads" src="https://static.pepy.tech/badge/scikit-activeml" /></a> <a class="reference external" href="https://jmlr.org/papers/v27/25-1999.html"><img alt="Paper" src="https://img.shields.io/badge/paper-JMLR-blue.svg" /></a></p>
+<p><strong>scikit-activeml</strong> is a Python library for active learning. Labeling data is
+often difficult, time-consuming, or expensive. Active learning aims to reduce
+labeling effort by selecting informative samples for annotation.
+The library builds on <a class="reference external" href="https://scikit-learn.org/stable/">scikit-learn</a> and
+supports deep learning with PyTorch via
+<a class="reference external" href="https://skorch.readthedocs.io/en/stable/">skorch</a>.</p>
+<ul class="simple">
+<li><p><strong>Over 60 query strategies</strong> for pool-based and stream-based active
+learning, from uncertainty sampling to BADGE.</p></li>
+<li><p><strong>Many learning tasks</strong>: classification and regression, single-output and
+multi-label, with labels from one or multiple annotators.</p></li>
+<li><p><strong>scikit-learn interface</strong>: use scikit-learn classifiers and regressors,
+and mark unlabeled samples as missing labels in <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p></li>
+<li><p><strong>Deep active learning</strong>: train PyTorch modules via skorch and query with
+their learned embeddings.</p></li>
+<li><p><strong>Peer-reviewed</strong>: published in the Journal of Machine Learning Research.</p></li>
+</ul>
+<p>To learn the basic cycle, read the
+<a class="reference internal" href="concepts.html"><span class="doc">Concepts</span></a> page and
+the tutorial
+<a class="reference internal" href="generated/tutorials/00_pool_getting_started.html"><span class="doc">Pool-based Active Learning: Getting Started</span></a>.
+The animations below show pool-based and stream-based active learning on
+real data, together with the code that produces them:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><a class="reference internal image-reference" href="_images/readme_pool.gif"><img alt="Pool-based active learning with BADGE on Reuters news: the labeled samples in a t-SNE plot and the learning curve" src="_images/readme_pool.gif" style="width: 100%;" />
+</a>
+</td>
+<td><a class="reference internal image-reference" href="_images/readme_stream.gif"><img alt="Stream-based active learning with Split on CIFAR-10 images: the labeled samples in a t-SNE plot, the share of labels, and the learning curve" src="_images/readme_stream.gif" style="width: 100%;" />
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="clear: both;"></div><details>
+<summary style="font-size: 100%; font-weight: bold;">
+   <b>🏊 Pool-based Active Learning: Code Snippet</b>
+</summary><p>The following snippet implements an active learning cycle with 15
+iterations using a PyTorch-based classifier (wrapped via
+<code class="code docutils literal notranslate"><span class="pre">SkorchClassifier</span></code>) and the BADGE query strategy on
+sentence-transformer embeddings of the Reuters-21578 dataset obtained
+from the pretrained SentenceTransformer model <cite>all-MiniLM-L6-v2</cite>.
+Unlabeled data is represented by the value <code class="code docutils literal notranslate"><span class="pre">missing_label</span></code> in the
+label vector <code class="code docutils literal notranslate"><span class="pre">y_train</span></code>. Note that the packages <a class="reference external" href="https://pytorch.org/">torch</a>,
+<a class="reference external" href="https://www.sbert.net/">sentence_transformers</a>, and <a class="reference external" href="https://huggingface.co/docs/datasets/en/quickstart">datasets</a> are not included in the
+default scikit-activeml installation and must be installed separately. You
+can do this via:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>torch<span class="w"> </span>torchvision
+pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'scikit-activeml[opt]'</span><span class="w"> </span>datasets<span class="w"> </span>sentence-transformers
+</pre></div>
+</div>
+<p>Note that you might need to adjust this command for GPU support with
+PyTorch.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim.lr_scheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">CosineAnnealingLR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skorch.callbacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">LRScheduler</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkorchClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.pool</span><span class="w"> </span><span class="kn">import</span> <span class="n">Badge</span>
+
+<span class="c1"># Define the device depending on its availability.</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+
+<span class="c1"># Seed the initialization and training of the network.</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Load data from Huggingface and encode it via `sentence_transformers`.</span>
+<span class="n">ds_train</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"yangwang825/reuters-21578"</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="n">ds_test</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"yangwang825/reuters-21578"</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">"test"</span><span class="p">)</span>
+<span class="n">mdl</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s2">"all-MiniLM-L6-v2"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+<span class="n">X_pool</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">ds_train</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">show_progress_bar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y_pool</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ds_train</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">ds_test</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">show_progress_bar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ds_test</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">n_features</span><span class="p">,</span> <span class="n">classes</span> <span class="o">=</span> <span class="n">X_pool</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">y_pool</span><span class="p">)</span>
+<span class="n">missing_label</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+
+<span class="c1"># Build your `torch` module for classification, which outputs:</span>
+<span class="c1"># - classification logits,</span>
+<span class="c1"># - learned sample embeddings.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClassificationModule</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_features</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_features</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_hidden_units</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x_embed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">(</span><span class="n">x_embed</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">logits</span><span class="p">,</span> <span class="n">x_embed</span>
+
+<span class="c1"># Wrap your torch module via a `skactiveml` wrapper, which requires the</span>
+<span class="c1"># definition of training parameters.</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">SkorchClassifier</span><span class="p">(</span>
+    <span class="n">module</span><span class="o">=</span><span class="n">ClassificationModule</span><span class="p">,</span>
+    <span class="n">criterion</span><span class="o">=</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">,</span>
+    <span class="c1"># Each mapping entry is interpreted as:</span>
+    <span class="c1">#   name -&gt; (idx in module.forward, post-hoc transform).</span>
+    <span class="n">forward_outputs</span><span class="o">=</span><span class="p">{</span><span class="s2">"proba"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)),</span> <span class="s2">"emb"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">)},</span>
+    <span class="c1"># Set `skorch`-specific parameters. Double underscore can be used to set</span>
+    <span class="c1"># nested parameters, i.e., `module__n_features` sets `n_features` of</span>
+    <span class="c1"># `module` (see `skorch` documentation for more details).</span>
+    <span class="n">neural_net_param_dict</span><span class="o">=</span><span class="p">{</span>
+        <span class="c1"># Module-related parameters.</span>
+        <span class="s2">"module__n_features"</span><span class="p">:</span> <span class="n">n_features</span><span class="p">,</span>
+        <span class="s2">"module__n_hidden_units"</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>
+        <span class="s2">"module__n_classes"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">),</span>
+        <span class="c1"># Optimizer-related parameters.</span>
+        <span class="s2">"max_epochs"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+        <span class="s2">"lr"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+        <span class="s2">"optimizer"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">RAdam</span><span class="p">,</span>
+        <span class="s2">"callbacks"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"lr_scheduler"</span><span class="p">,</span> <span class="n">LRScheduler</span><span class="p">(</span><span class="n">policy</span><span class="o">=</span><span class="n">CosineAnnealingLR</span><span class="p">,</span> <span class="n">T_max</span><span class="o">=</span><span class="mi">100</span><span class="p">))</span>
+        <span class="p">],</span>
+        <span class="c1"># General parameters.</span>
+        <span class="s2">"verbose"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"device"</span><span class="p">:</span> <span class="n">device</span><span class="p">,</span>
+        <span class="s2">"train_split"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"iterator_train__shuffle"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">classes</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span>
+    <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+
+<span class="c1"># Start the active learning cycle with zero initial labels.</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">y_pool</span><span class="p">,</span> <span class="n">missing_label</span><span class="p">)</span>
+
+<span class="c1"># Create query strategy such that:</span>
+<span class="c1">#   P_class, X_embed = clf.predict_proba(X, **clf_embedding_flag_name).</span>
+<span class="n">qs</span> <span class="o">=</span> <span class="n">Badge</span><span class="p">(</span>
+    <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+    <span class="n">clf_embedding_flag_name</span><span class="o">=</span><span class="p">{</span><span class="s2">"extra_outputs"</span><span class="p">:</span> <span class="s2">"emb"</span><span class="p">},</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Define the active learning parameters.</span>
+<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="n">batch_size</span> <span class="o">=</span> <span class="mi">4</span>
+
+<span class="c1"># Execute active learning cycles.</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
+    <span class="c1"># Since we train the classifier outside of `qs.query` in this example,</span>
+    <span class="c1"># we use `fit_clf=False` to avoid unnecessary retraining during</span>
+    <span class="c1"># querying.</span>
+    <span class="n">query_idx</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+        <span class="n">X</span><span class="o">=</span><span class="n">X_pool</span><span class="p">,</span>
+        <span class="n">y</span><span class="o">=</span><span class="n">y_train</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+        <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span>
+        <span class="n">fit_clf</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">y_train</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_pool</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span>
+    <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final accuracy: </span><span class="si">{</span><span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><details>
+<summary style="font-size: 100%; font-weight: bold;">
+  <b>🌊 Stream-based Active Learning: Code Snippet</b>
+</summary><p>The following snippet implements a stream-based active learning cycle over
+300 time steps on CIFAR-10 embeddings computed with the pretrained DINOv2
+vision transformer. A PyTorch-based classifier
+(wrapped via <code class="code docutils literal notranslate"><span class="pre">SkorchClassifier</span></code>) is trained online, and the
+Split query strategy is used with a labeling budget of 10%, which its
+budget manager tracks over about the last 100 samples. Unlabeled data is represented by the value <code class="code docutils literal notranslate"><span class="pre">missing_label</span></code> in
+the label vector <code class="code docutils literal notranslate"><span class="pre">y_train</span></code>. Note that the packages <a class="reference external" href="https://pytorch.org/">torch</a>,
+<a class="reference external" href="https://huggingface.co/docs/transformers/en/quicktour">transformers</a>, and <a class="reference external" href="https://huggingface.co/docs/datasets/en/quickstart">datasets</a> are not included in the
+default scikit-activeml installation and must be installed separately.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>torch<span class="w"> </span>torchvision
+pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'scikit-activeml[opt]'</span><span class="w"> </span>datasets<span class="w"> </span>transformers
+</pre></div>
+</div>
+<p>Note that you might need to adjust this command for GPU support with
+PyTorch.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim.lr_scheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">CosineAnnealingLR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skorch.callbacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">LRScheduler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoImageProcessor</span><span class="p">,</span> <span class="n">Dinov2Model</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkorchClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.stream</span><span class="w"> </span><span class="kn">import</span> <span class="n">Split</span>
+
+<span class="c1"># Define the device depending on its availability.</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+
+<span class="c1"># Seed the initialization and training of the network.</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Load data and embed the stream and test images.</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"cifar10"</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">AutoImageProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">"facebook/dinov2-small"</span><span class="p">,</span> <span class="n">use_fast</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Dinov2Model</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"facebook/dinov2-small"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">batch</span><span class="p">):</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="n">batch</span><span class="p">[</span><span class="s2">"img"</span><span class="p">],</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span><span class="o">.</span><span class="n">last_hidden_state</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">batch</span><span class="p">[</span><span class="s2">"emb"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">batch</span>
+<span class="n">ds_stream</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"train"</span><span class="p">]</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">))</span>
+<span class="n">ds_stream</span> <span class="o">=</span> <span class="n">ds_stream</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">embed</span><span class="p">,</span> <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+<span class="n">ds_test</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"test"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">embed</span><span class="p">,</span> <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+<span class="n">X_stream</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">ds_stream</span><span class="p">[</span><span class="s2">"emb"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_stream</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ds_stream</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">ds_test</span><span class="p">[</span><span class="s2">"emb"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ds_test</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">n_features</span><span class="p">,</span> <span class="n">classes</span> <span class="o">=</span> <span class="n">X_stream</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">y_stream</span><span class="p">)</span>
+<span class="n">missing_label</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+
+<span class="c1"># Build `torch` module for classification, outputting classification logits.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClassificationModule</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_features</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_features</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_hidden_units</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x_embed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">(</span><span class="n">x_embed</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">logits</span>
+
+<span class="c1"># Wrap your torch module via a `skactiveml` wrapper, which requires the</span>
+<span class="c1"># definition of training parameters.</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">SkorchClassifier</span><span class="p">(</span>
+    <span class="n">module</span><span class="o">=</span><span class="n">ClassificationModule</span><span class="p">,</span>
+    <span class="n">criterion</span><span class="o">=</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">,</span>
+    <span class="c1"># Set `skorch`-specific parameters. Double underscore can be used to set</span>
+    <span class="c1"># nested parameters, i.e., `module__n_features` sets `n_features` of</span>
+    <span class="c1"># `module` (see `skorch` documentation for more details).</span>
+    <span class="n">neural_net_param_dict</span><span class="o">=</span><span class="p">{</span>
+        <span class="c1"># Module-related parameters.</span>
+        <span class="s2">"module__n_features"</span><span class="p">:</span> <span class="n">n_features</span><span class="p">,</span>
+        <span class="s2">"module__n_hidden_units"</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>
+        <span class="s2">"module__n_classes"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">),</span>
+        <span class="c1"># Optimizer-related parameters.</span>
+        <span class="s2">"max_epochs"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+        <span class="s2">"lr"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+        <span class="s2">"optimizer"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">RAdam</span><span class="p">,</span>
+        <span class="s2">"callbacks"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"lr_scheduler"</span><span class="p">,</span> <span class="n">LRScheduler</span><span class="p">(</span><span class="n">policy</span><span class="o">=</span><span class="n">CosineAnnealingLR</span><span class="p">,</span> <span class="n">T_max</span><span class="o">=</span><span class="mi">100</span><span class="p">))</span>
+        <span class="p">],</span>
+        <span class="c1"># General parameters.</span>
+        <span class="s2">"verbose"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"device"</span><span class="p">:</span> <span class="n">device</span><span class="p">,</span>
+        <span class="s2">"train_split"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"iterator_train__shuffle"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">classes</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span>
+    <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+
+<span class="c1"># Start the stream with zero initial labels.</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">y_stream</span><span class="p">,</span> <span class="n">missing_label</span><span class="p">)</span>
+
+<span class="c1"># Execute active learning cycle.</span>
+<span class="n">qs</span> <span class="o">=</span> <span class="n">Split</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">budget</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">n_cycles</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_stream</span><span class="p">)</span>
+<span class="n">query_idx</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
+    <span class="c1"># Since we train the classifier outside of `qs.query` in this example,</span>
+    <span class="c1"># we use `fit_clf=False` to avoid unnecessary retraining during</span>
+    <span class="c1"># querying.</span>
+    <span class="n">query_idx</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">candidates</span><span class="o">=</span><span class="n">X_stream</span><span class="p">[[</span><span class="n">t</span><span class="p">]],</span> <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span> <span class="n">fit_clf</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">qs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">candidates</span><span class="o">=</span><span class="n">X_stream</span><span class="p">[[</span><span class="n">t</span><span class="p">]],</span> <span class="n">queried_indices</span><span class="o">=</span><span class="n">query_idx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">query_idx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">y_train</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_stream</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+        <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_stream</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final accuracy: </span><span class="si">{</span><span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><section id="user-installation">
+<h2>💾 User Installation<a class="headerlink" href="#user-installation" title="Link to this heading">#</a></h2>
+<p>We recommend installing scikit-activeml with the optional dependencies, which
+include skorch for <strong>deep active learning</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'scikit-activeml[opt]'</span>
+</pre></div>
+</div>
+<p>The deep learning support expects PyTorch in your environment. Since the
+right PyTorch build depends on your hardware and CUDA setup, scikit-activeml
+does <strong>not</strong> install PyTorch. Install it by following the
+<a class="reference external" href="https://github.com/skorch-dev/skorch?tab=readme-ov-file#pytorch">PyTorch instructions of skorch</a>.
+Version constraints are kept flexible so that scikit-activeml fits into
+existing environments.</p>
+<details>
+<summary style="font-size: 100%; font-weight: bold;">
+  <b>Minimal Installation</b>
+</summary>
+The minimum way to install scikit-activeml is using:<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>scikit-activeml
+</pre></div>
+</div>
+<p>This installs only the minimum requirements to avoid potential package
+downgrades within your existing environment.</p>
+</details><details>
+<summary style="font-size: 100%; font-weight: bold;">
+  <b>Tested Fallback Installation</b>
+</summary>
+If you prefer a configuration where dependency versions have been tested
+explicitly for this release, you can install scikit-activeml with the
+maximum tested core and optional requirements:<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'scikit-activeml[max,opt_max]'</span>
+</pre></div>
+</div>
+<p>This setup uses the versions listed in <code class="docutils literal notranslate"><span class="pre">requirements_max.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">requirements_opt_max.txt</span></code>, the newest versions tested for this release.
+You can also install only the maximum tested core dependencies via:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'scikit-activeml[max]'</span>
+</pre></div>
+</div>
+</details></section>
+<section id="quickstart">
+<h2>🚀 Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading">#</a></h2>
+<p>The following snippet needs only the minimal installation and runs in a few
+seconds. Starting from 10 random labels on the digits dataset, BADGE selects
+5 samples per cycle, and a logistic regression is retrained on the labels
+acquired so far.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SklearnClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.pool</span><span class="w"> </span><span class="kn">import</span> <span class="n">Badge</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">MISSING_LABEL</span><span class="p">,</span> <span class="n">is_labeled</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y_true</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_pool</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_pool</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Start with 10 random labels. `MISSING_LABEL` marks unlabeled samples.</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_pool</span><span class="p">),</span> <span class="n">MISSING_LABEL</span><span class="p">)</span>
+<span class="n">init_idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_pool</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">y</span><span class="p">[</span><span class="n">init_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_pool</span><span class="p">[</span><span class="n">init_idx</span><span class="p">]</span>
+
+<span class="n">clf</span> <span class="o">=</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+    <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">classes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">qs</span> <span class="o">=</span> <span class="n">Badge</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cycle</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">18</span><span class="p">):</span>
+    <span class="n">query_idx</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span> <span class="n">fit_clf</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">y</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_pool</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span>  <span class="c1"># Replace with your labeling process.</span>
+    <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Accuracy with </span><span class="si">{</span><span class="n">is_labeled</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> labels: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="query-strategy-overview">
+<h2>🗂️ Query Strategy Overview<a class="headerlink" href="#query-strategy-overview" title="Link to this heading">#</a></h2>
+<p>Use the <a class="reference internal" href="generated/strategy_overview.html"><span class="doc">overview</span></a> to find query strategies
+for your learning setting. It filters strategies by the properties shown
+below and provides paper references and
+<a class="reference internal" href="generated/sphinx_gallery_examples/index.html"><span class="doc">visual examples</span></a>.</p>
+<a class="dark-light reference internal image-reference" href="_images/query-strategy-properties.svg"><img alt="Query strategy properties: task, target type, annotation type, selection principle, and pool batching" class="dark-light align-center" src="_images/query-strategy-properties.svg" style="width: 100%;" />
+</a>
+</section>
+<section id="in-depth-tutorials">
+<h2>📚 In-depth Tutorials<a class="headerlink" href="#in-depth-tutorials" title="Link to this heading">#</a></h2>
+<p>The table below summarizes a subset of our many in-depth <a class="reference internal" href="tutorials.html"><span class="doc">tutorials</span></a>.
+Each entry lists the active learning scenario, prediction task, data
+modality, and models used in the tutorial.</p>
+<div class="pst-scrollable-table-container"><table class="tutorial-summary-table stacked-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tutorial</p></th>
+<th class="head"><p>Scenario</p></th>
+<th class="head"><p>Task</p></th>
+<th class="head"><p>Data</p></th>
+<th class="head"><p>Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tutorials/01_deep_pool_al_with_skorch.html"><span class="doc">Deep Active Learning by Fine-tuning DINOv2</span></a></p></td>
+<td><p>Pool</p></td>
+<td><p>Classification</p></td>
+<td><p>Image</p></td>
+<td><ul class="simple">
+<li><p>DINOv2 with a trainable backbone and classification head</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tutorials/30_pool_multilabel_getting_started.html"><span class="doc">Pool-based Multi-label Active Learning: Getting Started</span></a></p></td>
+<td><p>Pool</p></td>
+<td><p>Classification</p></td>
+<td><p>Audio</p></td>
+<td><ul class="simple">
+<li><p>Perch v2 embeddings and an MLP</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tutorials/07_pool_advanced_regression.html"><span class="doc">Advanced Pool-based Active Learning for Regression</span></a></p></td>
+<td><p>Pool</p></td>
+<td><p>Regression</p></td>
+<td><p>Tabular</p></td>
+<td><ul class="simple">
+<li><p>Gradient-boosted trees (XGBoost)</p></li>
+<li><p>MLP</p></li>
+<li><p>Random forest</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tutorials/20_stream_getting_started.html"><span class="doc">Stream-based Active Learning with scikit-learn, River, and CapyMOA</span></a></p></td>
+<td><p>Stream</p></td>
+<td><p>Classification</p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li><p>SentenceTransformer embeddings with scikit-learn, River, and CapyMOA classifiers</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="contributing">
+<h2>🤝 Contributing<a class="headerlink" href="#contributing" title="Link to this heading">#</a></h2>
+<p>Contributions are welcome, from bug reports to new query strategies. The
+<a class="reference internal" href="contributing.html"><span class="doc">contributing guide</span></a>
+explains how to set up a development environment, add a query strategy, and
+open a pull request. Ask questions in
+<a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml/discussions">GitHub Discussions</a>
+and report bugs in
+<a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml/issues">GitHub Issues</a>.</p>
+</section>
+<section id="citing">
+<h2>📝 Citing<a class="headerlink" href="#citing" title="Link to this heading">#</a></h2>
+<p>If you use scikit-activeml in your research or projects, please cite the
+following work and consider starring the repository to help others discover it:</p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">JMLR:v27:25-1999</span><span class="p">,</span>
+<span class="w">    </span><span class="na">author</span><span class="p">=</span><span class="s">{Herde, Marek and Pham, Minh Tuan and Kottke, Daniel and Benz, Alexander and L{\"u}hrs, Lukas and Mergard, Pascal and Sandrock, Christoph and Cheng, Jiaying and Roghman, Atal and M{\"u}jde, Mehmet and Rauch, Lukas and Sick, Bernhard}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">title</span><span class="p">=</span><span class="s">{{scikit-activeml: A Comprehensive and User-Friendly Active Learning Library}}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">journal</span><span class="p">=</span><span class="s">{Journal of Machine Learning Research}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">year</span><span class="p">=</span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">volume</span><span class="p">=</span><span class="s">{27}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">number</span><span class="p">=</span><span class="s">{184}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">pages</span><span class="p">=</span><span class="s">{1--20}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">url</span><span class="p">=</span><span class="s">{https://jmlr.org/papers/v27/25-1999.html}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Where available, please also cite the original research articles for any
+query strategies, classifiers, regressors, or other methods you use from
+<code class="docutils literal notranslate"><span class="pre">skactiveml</span></code>. The relevant references are listed in the corresponding API
+documentation.</p>
+</section>
+<section id="license">
+<h2>⚖️ License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scikit-activeml</span></code> is primarily licensed under the <a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml/blob/master/LICENSE.txt">BSD 3-Clause License</a>.
+Incorporated third-party code retains its respective licenses:</p>
+<ul class="simple">
+<li><p>Parts of <code class="docutils literal notranslate"><span class="pre">BatchBALD</span></code>, <code class="docutils literal notranslate"><span class="pre">GreedyBALD</span></code>, and <code class="docutils literal notranslate"><span class="pre">batch_bald</span></code> are modifications
+of <a class="reference external" href="https://github.com/BlackHC/batchbald_redux">batchbald_redux</a>
+(Apache-2.0).</p></li>
+<li><p>Parts of <code class="docutils literal notranslate"><span class="pre">CostEmbeddingAL</span></code> are modifications of
+<a class="reference external" href="https://github.com/ntucllab/libact">libact</a> (BSD-2-Clause) and
+<a class="reference external" href="https://github.com/scikit-learn/scikit-learn">scikit-learn</a>
+(BSD-3-Clause).</p></li>
+<li><p>Parts of <code class="docutils literal notranslate"><span class="pre">EpistemicUncertaintySampling</span></code> are modifications of
+<a class="reference external" href="https://github.com/scikit-learn/scikit-learn">scikit-learn</a>
+(BSD-3-Clause).</p></li>
+</ul>
+<p>The full license texts and notices can be found in the <a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml/tree/master/LICENSES">LICENSES directory</a>
+and are distributed with the source package and wheel.</p>
+<section id="indices-and-tables">
+<h3>Indices and Tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="concepts.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Concepts</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#user-installation">💾 User Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quickstart">🚀 Quickstart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-strategy-overview">🗂️ Query Strategy Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-depth-tutorials">📚 In-depth Tutorials</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing">🤝 Contributing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#citing">📝 Citing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">⚖️ License</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indices-and-tables">Indices and Tables</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

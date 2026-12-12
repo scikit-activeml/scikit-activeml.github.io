@@ -1,0 +1,1440 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Strategy Overview &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/strategy_overview';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/generated/strategy_overview.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Visualizations" href="sphinx_gallery_examples/index.html" />
+    <link rel="prev" title="Batch-stream Active Learning with Pool-based Query Strategies" href="tutorials/21_stream_batch_with_pool_al.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Strategy Overview</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="strategy-overview">
+<h1>Strategy Overview<a class="headerlink" href="#strategy-overview" title="Link to this heading">#</a></h1>
+<p>Each table entry is a query strategy, a variant, or a wrapped configuration. Its API class links to the API reference and to examples that use the class. The <a class="reference internal" href="../concepts.html"><span class="doc">Concepts</span></a> page defines the learning setting: task, target type, and annotation type. Two further properties describe how a strategy selects samples:</p>
+<ul class="simple">
+<li><p><strong>Selection principle:</strong> informativeness-based strategies select samples for which the model is uncertain. Representativeness-based strategies select samples that represent the data distribution, for example via clustering or density estimation. Hybrid strategies combine both. Baselines, such as random sampling, serve as reference points. Wrappers take the principle of the strategy they wrap.</p></li>
+<li><p><strong>Pool batching:</strong> top-k batches contain the samples with the highest utilities. Diverse batches also avoid redundant samples. Random batches select samples at random. A few strategies select one sample per query. Stream strategies decide for each arriving sample instead.</p></li>
+</ul>
+<p>The <a class="reference internal" href="sphinx_gallery_examples/index.html"><span class="doc">Visualizations</span></a> catalog groups examples by the setup they demonstrate.</p>
+<section id="strategy-filters" class="strategy-filters strategy-filters-collapsed" aria-labelledby="strategy-filter-title" aria-describedby="strategy-filter-hint" hidden>
+  <div class="strategy-filter-header">
+    <h2 id="strategy-filter-title" class="strategy-filter-title">Filter Strategies</h2>
+    <button type="button" id="clear-strategy-filters" class="strategy-filter-button">Clear all</button>
+    <button type="button" id="toggle-strategy-filters" class="strategy-filter-button strategy-filter-toggle" aria-expanded="false" aria-controls="strategy-filter-body">Show filters</button>
+  </div>
+  <p id="strategy-filter-summary" class="strategy-filter-summary"></p>
+  <div id="strategy-filter-body" class="strategy-filter-body">
+    <p id="strategy-filter-hint" class="strategy-filter-hint">Choose your intended setup, or leave a group on Any. Pool batching options apply to pool strategies. With multiple annotators, a batch contains sample–annotator pairs. Dimmed options match no entries together with your other choices.</p>
+    <span id="strategy-filter-empty-note" hidden>Matches no entries together with your other choices.</span>
+    <fieldset class="strategy-filter-group" data-filter="task">
+      <legend>Task</legend>
+      <div class="strategy-filter-options">
+        <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-task-any">
+          <input type="radio" name="strategy-task" id="strategy-filter-task-any" value="" checked>
+          <span>Any</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-task-classification">
+          <input type="radio" name="strategy-task" id="strategy-filter-task-classification" value="classification">
+          <img class="dark-light" src="../_static/strategy_filters/task-classification.svg" alt="" width="120" height="64">
+          <span>Classification</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-task-regression">
+          <input type="radio" name="strategy-task" id="strategy-filter-task-regression" value="regression">
+          <img class="dark-light" src="../_static/strategy_filters/task-regression.svg" alt="" width="120" height="64">
+          <span>Regression</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="strategy-filter-group" data-filter="target">
+      <legend>Target Type</legend>
+      <div class="strategy-filter-options">
+        <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-target-any">
+          <input type="radio" name="strategy-target" id="strategy-filter-target-any" value="" checked>
+          <span>Any</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-target-single-output">
+          <input type="radio" name="strategy-target" id="strategy-filter-target-single-output" value="single-output">
+          <img class="dark-light" src="../_static/strategy_filters/target-single-output.svg" alt="" width="120" height="64">
+          <span>Single-output</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-target-multi-label">
+          <input type="radio" name="strategy-target" id="strategy-filter-target-multi-label" value="multi-label">
+          <img class="dark-light" src="../_static/strategy_filters/target-multi-label.svg" alt="" width="120" height="64">
+          <span>Multi-label</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="strategy-filter-group" data-filter="annotators">
+      <legend>Annotation Type</legend>
+      <div class="strategy-filter-options">
+        <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-annotators-any">
+          <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-any" value="" checked>
+          <span>Any</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-annotators-single-annotator">
+          <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-single-annotator" value="single-annotator">
+          <img class="dark-light" src="../_static/strategy_filters/annotators-single.svg" alt="" width="120" height="64">
+          <span>Single annotator</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-annotators-multi-annotator">
+          <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-multi-annotator" value="multi-annotator">
+          <img class="dark-light" src="../_static/strategy_filters/annotators-multi.svg" alt="" width="120" height="64">
+          <span>Multiple annotators</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="strategy-filter-group" data-filter="principle">
+      <legend>Selection Principle</legend>
+      <div class="strategy-filter-options">
+        <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-principle-any">
+          <input type="radio" name="strategy-principle" id="strategy-filter-principle-any" value="" checked>
+          <span>Any</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-principle-informativeness">
+          <input type="radio" name="strategy-principle" id="strategy-filter-principle-informativeness" value="informativeness">
+          <img class="dark-light" src="../_static/strategy_filters/principle-informativeness.svg" alt="" width="120" height="64">
+          <span>Informa&shy;tiveness</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-principle-representativeness">
+          <input type="radio" name="strategy-principle" id="strategy-filter-principle-representativeness" value="representativeness">
+          <img class="dark-light" src="../_static/strategy_filters/principle-representativeness.svg" alt="" width="120" height="64">
+          <span>Representa&shy;tiveness</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-principle-hybrid">
+          <input type="radio" name="strategy-principle" id="strategy-filter-principle-hybrid" value="hybrid">
+          <img class="dark-light" src="../_static/strategy_filters/principle-hybrid.svg" alt="" width="120" height="64">
+          <span>Hybrid</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-principle-baseline">
+          <input type="radio" name="strategy-principle" id="strategy-filter-principle-baseline" value="baseline">
+          <img class="dark-light" src="../_static/strategy_filters/principle-baseline.svg" alt="" width="120" height="64">
+          <span>Baseline</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="strategy-filter-group" data-filter="batch">
+      <legend>Pool Batching</legend>
+      <div class="strategy-filter-options">
+        <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-batch-any">
+          <input type="radio" name="strategy-batch" id="strategy-filter-batch-any" value="" checked>
+          <span>Any</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-batch-top-k-batch">
+          <input type="radio" name="strategy-batch" id="strategy-filter-batch-top-k-batch" value="top-k-batch">
+          <img class="dark-light" src="../_static/strategy_filters/batch-top-k.svg" alt="" width="120" height="64">
+          <span>Top-k</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-batch-diverse-batch">
+          <input type="radio" name="strategy-batch" id="strategy-filter-batch-diverse-batch" value="diverse-batch">
+          <img class="dark-light" src="../_static/strategy_filters/batch-diverse.svg" alt="" width="120" height="64">
+          <span>Diverse</span>
+        </label>
+        <label class="strategy-filter-option" for="strategy-filter-batch-random-batch">
+          <input type="radio" name="strategy-batch" id="strategy-filter-batch-random-batch" value="random-batch">
+          <img class="dark-light" src="../_static/strategy_filters/batch-random.svg" alt="" width="120" height="64">
+          <span>Random</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+  <p id="tag-filter-status" class="strategy-filter-status" role="status" aria-atomic="true"></p>
+</section><span id="pool-based-al-strategies"></span>
+<span id="classification"></span>
+<span id="baseline"></span>
+<span id="hybrid"></span>
+<span id="informativeness"></span>
+<span id="representativeness"></span>
+<span id="wrapper"></span>
+<span id="regression"></span>
+<span id="pool-based-al-strategies-for-regression"></span>
+<span id="multi-annotator-learning"></span>
+<span id="pool-based-al-strategies-for-mulitple-annotators"></span><section id="pool-based-active-learning">
+<h2>Pool-based Active Learning<a class="headerlink" href="#pool-based-active-learning" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="strategy-table stacked-table table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 19.0%" />
+<col style="width: 1.0%" />
+<col style="width: 36.0%" />
+<col style="width: 14.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>API class</p></th>
+<th class="head"><p>Filter data</p></th>
+<th class="head"><p>Properties</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Active Learning with Cost Embedding (ALCE)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.CostEmbeddingAL.html"><span class="doc">CostEmbeddingAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.CostEmbeddingAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Huang and Lin<a class="footnote-reference brackets" href="#footcite-huang2016novel" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Batch Active Learning by Diverse Gradient Embedding (BADGE)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.Badge.html"><span class="doc">Badge</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.Badge&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Ash <em>et al.</em><a class="footnote-reference brackets" href="#footcite-ash2020deep" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Batch Bayesian Active Learning by Disagreement (BatchBALD)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.BatchBALD.html"><span class="doc">BatchBALD</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.BatchBALD&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Houlsby <em>et al.</em><a class="footnote-reference brackets" href="#footcite-houlsby2011bayesian" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, Kirsch <em>et al.</em><a class="footnote-reference brackets" href="#footcite-kirsch2019batchbald" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Batch Density-Diversity-Distribution-Distance Sampling (Batch4DS)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.FourDs.html"><span class="doc">FourDs</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.FourDs&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Reitmaier and Sick<a class="footnote-reference brackets" href="#footcite-reitmaier2013let" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Bayesian Active Learning by Disagreement (BALD)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.GreedyBALD.html"><span class="doc">GreedyBALD</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.GreedyBALD&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Houlsby <em>et al.</em><a class="footnote-reference brackets" href="#footcite-houlsby2011bayesian" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Clustering Uncertainty-weighted Embeddings (CLUE)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.Clue.html"><span class="doc">Clue</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.Clue&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Prabhu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-prabhu2021active" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Contrastive Active Learning (CAL)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ContrastiveAL.html"><span class="doc">ContrastiveAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ContrastiveAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Margatina <em>et al.</em><a class="footnote-reference brackets" href="#footcite-margatina2021active" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Core Set</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.CoreSet.html"><span class="doc">CoreSet</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.CoreSet&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Sener and Savarese<a class="footnote-reference brackets" href="#footcite-sener2018active" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Core Set + Greedy Selection</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.multiannotator.SingleAnnotatorWrapper.html"><span class="doc">SingleAnnotatorWrapper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.multiannotator.SingleAnnotatorWrapper&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;multi-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multiple annotators</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Sener and Savarese<a class="footnote-reference brackets" href="#footcite-sener2018active" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Density-Diversity-Distribution-Distance Sampling (4DS)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.FourDs.html"><span class="doc">FourDs</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.FourDs&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Reitmaier and Sick<a class="footnote-reference brackets" href="#footcite-reitmaier2013let" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Density-weighted Uncertainty Sampling (DWUS)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Donmez <em>et al.</em><a class="footnote-reference brackets" href="#footcite-donmez2007dual" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Discriminative Active Learning (DAL)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.DiscriminativeAL.html"><span class="doc">DiscriminativeAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.DiscriminativeAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Gissin and Shalev-Shwartz<a class="footnote-reference brackets" href="#footcite-gissin2019discriminative" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Dropout Query (DropQuery)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.DropQuery.html"><span class="doc">DropQuery</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.DropQuery&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Gupte <em>et al.</em><a class="footnote-reference brackets" href="#footcite-gupte2024revisiting" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dual Strategy for Active Learning (DUAL)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;single-sample&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Single-sample only</span></p>
+<p>The DUAL recipe selects one sample per cycle.</p>
+</td>
+<td><p>Donmez <em>et al.</em><a class="footnote-reference brackets" href="#footcite-donmez2007dual" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Epistemic Uncertainty Sampling (EpisUS)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.EpistemicUncertaintySampling.html"><span class="doc">EpistemicUncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.EpistemicUncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Nguyen <em>et al.</em><a class="footnote-reference brackets" href="#footcite-nguyen2019epistemic" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Expected Model Change</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ExpectedModelChangeMaximization.html"><span class="doc">ExpectedModelChangeMaximization</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ExpectedModelChangeMaximization&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Cai <em>et al.</em><a class="footnote-reference brackets" href="#footcite-cai2013maximizing" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Expected Model Output Change</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ExpectedModelOutputChange.html"><span class="doc">ExpectedModelOutputChange</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ExpectedModelOutputChange&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Käding <em>et al.</em><a class="footnote-reference brackets" href="#footcite-kading2018active" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Expected Model Variance Reduction</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ExpectedModelVarianceReduction.html"><span class="doc">ExpectedModelVarianceReduction</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ExpectedModelVarianceReduction&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Cohn <em>et al.</em><a class="footnote-reference brackets" href="#footcite-cohn1996active" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Fast Active Learning by Contrastive UNcertainty (FALCUN)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.Falcun.html"><span class="doc">Falcun</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.Falcun&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Gilhuber <em>et al.</em><a class="footnote-reference brackets" href="#footcite-gilhuber2024falcun" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Greedy Sampling on the Feature Space (GSx)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.GreedySamplingX.html"><span class="doc">GreedySamplingX</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.GreedySamplingX&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Wu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-wu2019active" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Greedy Sampling on the Target Space (GSy)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.GreedySamplingTarget.html"><span class="doc">GreedySamplingTarget</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.GreedySamplingTarget&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Wu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-wu2019active" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Improved Greedy Sampling (GSi)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.GreedySamplingTarget.html"><span class="doc">GreedySamplingTarget</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.GreedySamplingTarget&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Wu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-wu2019active" id="id23" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Interval Estimation Threshold</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.multiannotator.IntervalEstimationThreshold.html"><span class="doc">IntervalEstimationThreshold</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.multiannotator.IntervalEstimationThreshold&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;multi-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multiple annotators</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Donmez <em>et al.</em><a class="footnote-reference brackets" href="#footcite-donmez2009efficiently" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Label Cardinality Inconsistency (LCI)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.LabelCardinalityInconsistency.html"><span class="doc">LabelCardinalityInconsistency</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.LabelCardinalityInconsistency&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Wang and Ye<a class="footnote-reference brackets" href="#footcite-wang2019multi" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>MaxHerding</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.MaxHerding.html"><span class="doc">MaxHerding</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.MaxHerding&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Bae <em>et al.</em><a class="footnote-reference brackets" href="#footcite-bae2024generalized" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum Loss Reduction with Maximal Confidence (MMC)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.MaxLossReductionMaxConfidence.html"><span class="doc">MaxLossReductionMaxConfidence</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.MaxLossReductionMaxConfidence&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Yang <em>et al.</em><a class="footnote-reference brackets" href="#footcite-yang2009effective" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>21<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Monte-Carlo Expected Error Reduction (EER) with Log-Loss</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.MonteCarloEER.html"><span class="doc">MonteCarloEER</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.MonteCarloEER&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Roy and McCallum<a class="footnote-reference brackets" href="#footcite-roy2001toward" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Monte-Carlo Expected Error Reduction (EER) with Misclassification-Loss</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.MonteCarloEER.html"><span class="doc">MonteCarloEER</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.MonteCarloEER&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Roy and McCallum<a class="footnote-reference brackets" href="#footcite-roy2001toward" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-class Probabilistic Active Learning (McPAL)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ProbabilisticAL.html"><span class="doc">ProbabilisticAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ProbabilisticAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Kottke <em>et al.</em><a class="footnote-reference brackets" href="#footcite-kottke2016multi" id="id30" role="doc-noteref"><span class="fn-bracket">[</span>23<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Parallel Utility Estimation Wrapper</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ParallelUtilityEstimationWrapper.html"><span class="doc">ParallelUtilityEstimationWrapper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ParallelUtilityEstimationWrapper&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;wrapper&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;single-sample&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">true}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Wrapper</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Single-sample only</span></p>
+<p>Target type support depends on wrapped strategy.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Probability Coverage (ProbCover)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ProbCover.html"><span class="doc">ProbCover</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ProbCover&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Yehuda <em>et al.</em><a class="footnote-reference brackets" href="#footcite-yehuda2022active" id="id31" role="doc-noteref"><span class="fn-bracket">[</span>24<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Query-by-Committee (QBC) with Empirical Variance</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.QueryByCommittee.html"><span class="doc">QueryByCommittee</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.QueryByCommittee&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Seung <em>et al.</em><a class="footnote-reference brackets" href="#footcite-seung1992query" id="id32" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>, Burbidge <em>et al.</em><a class="footnote-reference brackets" href="#footcite-burbidge2007active" id="id33" role="doc-noteref"><span class="fn-bracket">[</span>26<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Query-by-Committee (QBC) with Kullback-Leibler Divergence</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.QueryByCommittee.html"><span class="doc">QueryByCommittee</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.QueryByCommittee&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Seung <em>et al.</em><a class="footnote-reference brackets" href="#footcite-seung1992query" id="id34" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>, McCallum and Nigam<a class="footnote-reference brackets" href="#footcite-mccallum1998employing" id="id35" role="doc-noteref"><span class="fn-bracket">[</span>27<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Query-by-Committee (QBC) with Variation Ratios</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.QueryByCommittee.html"><span class="doc">QueryByCommittee</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.QueryByCommittee&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Seung <em>et al.</em><a class="footnote-reference brackets" href="#footcite-seung1992query" id="id36" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>, Beluch <em>et al.</em><a class="footnote-reference brackets" href="#footcite-beluch2018power" id="id37" role="doc-noteref"><span class="fn-bracket">[</span>28<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Query-by-Committee (QBC) with Vote Entropy</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.QueryByCommittee.html"><span class="doc">QueryByCommittee</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.QueryByCommittee&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Seung <em>et al.</em><a class="footnote-reference brackets" href="#footcite-seung1992query" id="id38" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>, Engelson and Dagan<a class="footnote-reference brackets" href="#footcite-engelson1996minimizing" id="id39" role="doc-noteref"><span class="fn-bracket">[</span>29<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Querying Informative and Representative Examples (QUIRE)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.Quire.html"><span class="doc">Quire</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.Quire&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Huang <em>et al.</em><a class="footnote-reference brackets" href="#footcite-huang2010active" id="id40" role="doc-noteref"><span class="fn-bracket">[</span>30<span class="fn-bracket">]</span></a>, Huang <em>et al.</em><a class="footnote-reference brackets" href="#footcite-huang2014active" id="id41" role="doc-noteref"><span class="fn-bracket">[</span>31<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Random Sampling</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.RandomSampling.html"><span class="doc">RandomSampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.RandomSampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;baseline&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;random-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Baseline</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Random batch</span></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Random Sampling</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.multiannotator.SingleAnnotatorWrapper.html"><span class="doc">SingleAnnotatorWrapper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.multiannotator.SingleAnnotatorWrapper&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;multi-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;baseline&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;random-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Baseline</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multiple annotators</span> <span class="sd-sphinx-override sd-badge">Random batch</span></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Regression Based Kullback Leibler Divergence Maximization</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.KLDivergenceMaximization.html"><span class="doc">KLDivergenceMaximization</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.KLDivergenceMaximization&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Elreedy <em>et al.</em><a class="footnote-reference brackets" href="#footcite-elreedy2019novel" id="id42" role="doc-noteref"><span class="fn-bracket">[</span>32<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Regression Tree Based Active Learning (RT-AL) with Diversity Selection</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.RegressionTreeBasedAL.html"><span class="doc">RegressionTreeBasedAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.RegressionTreeBasedAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Jose <em>et al.</em><a class="footnote-reference brackets" href="#footcite-jose2023regression" id="id43" role="doc-noteref"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Regression Tree Based Active Learning (RT-AL) with Random Selection</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.RegressionTreeBasedAL.html"><span class="doc">RegressionTreeBasedAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.RegressionTreeBasedAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;random-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Random batch</span></p>
+<p>Random selection within tree leaves.</p>
+</td>
+<td><p>Jose <em>et al.</em><a class="footnote-reference brackets" href="#footcite-jose2023regression" id="id44" role="doc-noteref"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Regression Tree Based Active Learning (RT-AL) with Representativity Selection</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.RegressionTreeBasedAL.html"><span class="doc">RegressionTreeBasedAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.RegressionTreeBasedAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Jose <em>et al.</em><a class="footnote-reference brackets" href="#footcite-jose2023regression" id="id45" role="doc-noteref"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Sub-sampling Wrapper</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.SubSamplingWrapper.html"><span class="doc">SubSamplingWrapper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.SubSamplingWrapper&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;wrapper&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;,</span> <span class="pre">&quot;random-batch&quot;,</span> <span class="pre">&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">true}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Wrapper</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p>
+<p>Batch rule depends on wrapped strategy. Target type support depends on wrapped strategy.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Typical Clustering (TypiClust)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.TypiClust.html"><span class="doc">TypiClust</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.TypiClust&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;representativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Representativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Hacohen <em>et al.</em><a class="footnote-reference brackets" href="#footcite-hacohen2022active" id="id46" role="doc-noteref"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Uncertainty Herding (UHerding)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UHerding.html"><span class="doc">UHerding</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UHerding&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;diverse-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Diverse batch</span></p></td>
+<td><p>Bae <em>et al.</em><a class="footnote-reference brackets" href="#footcite-bae2025uncertainty" id="id47" role="doc-noteref"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Uncertainty Sampling (US) with Entropy</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Settles<a class="footnote-reference brackets" href="#footcite-settles2009active" id="id48" role="doc-noteref"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Uncertainty Sampling (US) with Least-Confidence</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Settles<a class="footnote-reference brackets" href="#footcite-settles2009active" id="id49" role="doc-noteref"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Uncertainty Sampling (US) with Margin</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Settles<a class="footnote-reference brackets" href="#footcite-settles2009active" id="id50" role="doc-noteref"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Uncertainty Sampling with Expected Average Precision (USAP)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.UncertaintySampling.html"><span class="doc">UncertaintySampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.UncertaintySampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Wang <em>et al.</em><a class="footnote-reference brackets" href="#footcite-wang2018uncertainty" id="id51" role="doc-noteref"><span class="fn-bracket">[</span>37<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Value of Information (VOI)</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ValueOfInformationEER.html"><span class="doc">ValueOfInformationEER</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ValueOfInformationEER&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Kapoor <em>et al.</em><a class="footnote-reference brackets" href="#footcite-kapoor2007selective" id="id52" role="doc-noteref"><span class="fn-bracket">[</span>38<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Value of Information (VOI) on Labeled Samples</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ValueOfInformationEER.html"><span class="doc">ValueOfInformationEER</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ValueOfInformationEER&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Margineantu<a class="footnote-reference brackets" href="#footcite-margineantu2005active" id="id53" role="doc-noteref"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Value of Information (VOI) on Unlabeled Samples</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.pool.ValueOfInformationEER.html"><span class="doc">ValueOfInformationEER</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.pool.ValueOfInformationEER&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[&quot;top-k-batch&quot;],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span> <span class="sd-sphinx-override sd-badge">Top-k batch</span></p></td>
+<td><p>Joshi <em>et al.</em><a class="footnote-reference brackets" href="#footcite-joshi2009multi" id="id54" role="doc-noteref"><span class="fn-bracket">[</span>40<span class="fn-bracket">]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<span id="stream-based-al-strategies"></span></section>
+<section id="stream-based-active-learning">
+<h2>Stream-based Active Learning<a class="headerlink" href="#stream-based-active-learning" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="strategy-table stacked-table table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 19.0%" />
+<col style="width: 1.0%" />
+<col style="width: 36.0%" />
+<col style="width: 14.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>API class</p></th>
+<th class="head"><p>Filter data</p></th>
+<th class="head"><p>Properties</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cognitive Dual-Query Strategy with Fixed-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.CognitiveDualQueryStrategyFixUn.html"><span class="doc">CognitiveDualQueryStrategyFixUn</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.CognitiveDualQueryStrategyFixUn&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Liu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-liu2023active" id="id55" role="doc-noteref"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cognitive Dual-Query Strategy with Random Sampling</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.CognitiveDualQueryStrategyRan.html"><span class="doc">CognitiveDualQueryStrategyRan</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.CognitiveDualQueryStrategyRan&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Liu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-liu2023active" id="id56" role="doc-noteref"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Cognitive Dual-Query Strategy with Randomized-Variable-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.CognitiveDualQueryStrategyRanVarUn.html"><span class="doc">CognitiveDualQueryStrategyRanVarUn</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.CognitiveDualQueryStrategyRanVarUn&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Liu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-liu2023active" id="id57" role="doc-noteref"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cognitive Dual-Query Strategy with Variable-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.CognitiveDualQueryStrategyVarUn.html"><span class="doc">CognitiveDualQueryStrategyVarUn</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.CognitiveDualQueryStrategyVarUn&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Liu <em>et al.</em><a class="footnote-reference brackets" href="#footcite-liu2023active" id="id58" role="doc-noteref"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Density Based Active Learning for Data Streams</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.StreamDensityBasedAL.html"><span class="doc">StreamDensityBasedAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.StreamDensityBasedAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Ienco <em>et al.</em><a class="footnote-reference brackets" href="#footcite-ienco2014high" id="id59" role="doc-noteref"><span class="fn-bracket">[</span>42<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.FixedUncertainty.html"><span class="doc">FixedUncertainty</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.FixedUncertainty&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Žliobaitė <em>et al.</em><a class="footnote-reference brackets" href="#footcite-zliobaite2014active" id="id60" role="doc-noteref"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Periodic Sampling</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.PeriodicSampling.html"><span class="doc">PeriodicSampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.PeriodicSampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;baseline&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Baseline</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Probabilistic Active Learning in Datastreams</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.StreamProbabilisticAL.html"><span class="doc">StreamProbabilisticAL</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.StreamProbabilisticAL&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Kottke <em>et al.</em><a class="footnote-reference brackets" href="#footcite-kottke2015probalistic" id="id61" role="doc-noteref"><span class="fn-bracket">[</span>44<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Randomized-Variable-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.RandomVariableUncertainty.html"><span class="doc">RandomVariableUncertainty</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.RandomVariableUncertainty&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Žliobaitė <em>et al.</em><a class="footnote-reference brackets" href="#footcite-zliobaite2014active" id="id62" role="doc-noteref"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Split</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.Split.html"><span class="doc">Split</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.Split&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;hybrid&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Hybrid</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Žliobaitė <em>et al.</em><a class="footnote-reference brackets" href="#footcite-zliobaite2014active" id="id63" role="doc-noteref"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Stream Random Sampling</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.StreamRandomSampling.html"><span class="doc">StreamRandomSampling</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.StreamRandomSampling&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;multi-label&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;],</span> <span class="pre">[&quot;regression&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;baseline&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Baseline</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Regression</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Multi-label</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Variable-Uncertainty</p></td>
+<td><p><a class="reference internal" href="api/skactiveml.stream.VariableUncertainty.html"><span class="doc">VariableUncertainty</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;api_class&quot;:</span> <span class="pre">&quot;skactiveml.stream.VariableUncertainty&quot;,</span> <span class="pre">&quot;capabilities&quot;:</span> <span class="pre">[[&quot;classification&quot;,</span> <span class="pre">&quot;single-output&quot;,</span> <span class="pre">&quot;single-annotator&quot;]],</span> <span class="pre">&quot;principle&quot;:</span> <span class="pre">&quot;informativeness&quot;,</span> <span class="pre">&quot;batch&quot;:</span> <span class="pre">[],</span> <span class="pre">&quot;conditional&quot;:</span> <span class="pre">false}</span></code></p></td>
+<td><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Informativeness</span> <span class="sd-sphinx-override sd-badge">Classification</span> <span class="sd-sphinx-override sd-badge">Single-output</span> <span class="sd-sphinx-override sd-badge">Single annotator</span></p></td>
+<td><p>Žliobaitė <em>et al.</em><a class="footnote-reference brackets" href="#footcite-zliobaite2014active" id="id64" role="doc-noteref"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id65">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-huang2016novel" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Kuan-hao Huang and Hsuan-tien Lin. A Novel Uncertainty Sampling Algorithm for Cost-Sensitive Multiclass Active Learning. In <em>IEEE Int. Conf. Data Min.</em>, 925–930. 2016.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ash2020deep" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Jordan T. Ash, Chicheng Zhang, Akshay Krishnamurthy, John Langford, and Alekh Agarwal. Deep Batch Active Learning by Diverse, Uncertain Gradient Lower Bounds. In <em>Int. Conf. Learn. Represent.</em> 2020.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-houlsby2011bayesian" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Neil Houlsby, Ferenc Huszár, Zoubin Ghahramani, and Máté Lengyel. Bayesian Active Learning for Classification and Preference Learning. <em>arXiv:1112.5745</em>, 2011.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kirsch2019batchbald" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>Andreas Kirsch, Joost Van Amersfoort, and Yarin Gal. BatchBALD: Efficient and Diverse Batch Acquisition for Deep Bayesian Active Learning. In <em>Adv. Neural Inf. Process. Syst.</em> 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-reitmaier2013let" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id11">2</a>)</span>
+<p>Tobias Reitmaier and Bernhard Sick. Let us know your decision: Pool-based active training of a generative classifier with the selection strategy 4DS. <em>Inf. Sci.</em>, 230:106–131, 2013.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-prabhu2021active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">6</a><span class="fn-bracket">]</span></span>
+<p>Viraj Prabhu, Arjun Chandrasekaran, Kate Saenko, and Judy Hoffman. Active domain adaptation via clustering uncertainty-weighted embeddings. In <em>IEEE/CVF Int. Conf. Comput. Vis.</em>, 8505–8514. 2021.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-margatina2021active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">7</a><span class="fn-bracket">]</span></span>
+<p>Katerina Margatina, Giorgos Vernikos, Loïc Barrault, and Nikolaos Aletras. Active Learning by Acquiring Contrastive Examples. In <em>Conf. Empir. Methods Nat. Lang. Process.</em>, 650–663. 2021.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-sener2018active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
+<p>Ozan Sener and Silvio Savarese. Active Learning for Convolutional Neural Networks: A Core-Set Approach. In <em>Int. Conf. Learn. Represent.</em> 2018.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-donmez2007dual" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id12">1</a>,<a role="doc-backlink" href="#id15">2</a>)</span>
+<p>Pinar Donmez, Jaime G Carbonell, and Paul N Bennett. Dual Strategy Active Learning. In <em>Eur. Conf. Mach. Learn.</em>, 116–127. 2007.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-gissin2019discriminative" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">10</a><span class="fn-bracket">]</span></span>
+<p>Daniel Gissin and Shai Shalev-Shwartz. Discriminative Active Learning. <em>arXiv:1907.06347</em>, 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-gupte2024revisiting" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">11</a><span class="fn-bracket">]</span></span>
+<p>Sanket Rajan Gupte, Josiah Aklilu, Jeffrey J Nirschl, and Serena Yeung-Levy. Revisiting Active Learning in the Era of Vision Foundation Models. <em>Trans. Mach. Learn. Res.</em>, 2024.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nguyen2019epistemic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">12</a><span class="fn-bracket">]</span></span>
+<p>Vu-Linh Nguyen, Sébastien Destercke, and Eyke Hüllermeier. Epistemic Uncertainty Sampling. In <em>Int. Conf. Discov. Sci.</em>, 72–86. 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-cai2013maximizing" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">13</a><span class="fn-bracket">]</span></span>
+<p>Wenbin Cai, Ya Zhang, and Jun Zhou. Maximizing Expected Model Change for Active Learning in Regression. In <em>IEEE Int. Conf. Data Min.</em>, 51–60. 2013.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kading2018active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">14</a><span class="fn-bracket">]</span></span>
+<p>Christoph Käding, Erik Rodner, Alexander Freytag, Oliver Mothes, Björn Barz, and Joachim Denzler. Active Learning for Regression Tasks with Expected Model Output Changes. In <em>Br. Mach. Vis. Conf.</em> 2018.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-cohn1996active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id19">15</a><span class="fn-bracket">]</span></span>
+<p>David A Cohn, Zoubin Ghahramani, and Michael I Jordan. Active Learning with Statistical Models. <em>J. Artif. Intell. Res.</em>, 4:129–145, 1996.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-gilhuber2024falcun" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id20">16</a><span class="fn-bracket">]</span></span>
+<p>Sandra Gilhuber, Anna Beer, Yunpu Ma, and Thomas Seidl. FALCUN: A Simple and Efficient Deep Active Learning Strategy. In <em>Jt. Eur. Conf. Mach. Learn. Knowl. Discov. Databases</em>, 421–439. 2024.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wu2019active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id21">1</a>,<a role="doc-backlink" href="#id22">2</a>,<a role="doc-backlink" href="#id23">3</a>)</span>
+<p>Dongrui Wu, Chin-Teng Lin, and Jian Huang. Active Learning for Regression using Greedy Sampling. <em>Inf. Sci.</em>, 474:90–105, 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-donmez2009efficiently" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id24">18</a><span class="fn-bracket">]</span></span>
+<p>Pinar Donmez, Jaime G Carbonell, and Jeff Schneider. Efficiently Learning the Accuracy of Labeling Sources for Selective Sampling. In <em>ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.</em>, 259–268. 2009.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wang2019multi" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id25">19</a><span class="fn-bracket">]</span></span>
+<p>Ran Wang and Suhe Ye. Multi-Label Active Learning Driven by Uncertainty and Inconsistency. In <em>Int. Conf. Mach. Learn. Cybern.</em>, 1–6. 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bae2024generalized" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id26">20</a><span class="fn-bracket">]</span></span>
+<p>Wonho Bae, Junhyug Noh, and Danica J Sutherland. Generalized Coverage for More Robust Low-Budget Active Learning. In <em>Eur. Conf. Comput. Vis.</em>, 318–334. 2024.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-yang2009effective" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id27">21</a><span class="fn-bracket">]</span></span>
+<p>Bishan Yang, Jian-Tao Sun, Tengjiao Wang, and Zheng Chen. Effective Multi-Label Active Learning for Text Classification. In <em>ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.</em>, 917–926. 2009.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-roy2001toward" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id28">1</a>,<a role="doc-backlink" href="#id29">2</a>)</span>
+<p>Nicholas Roy and Andrew McCallum. Toward Optimal Active Learning through Sampling Estimation of Error Reduction. In <em>Int. Conf. Mach. Learn.</em>, 441–448. 2001.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kottke2016multi" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id30">23</a><span class="fn-bracket">]</span></span>
+<p>Daniel Kottke, Georg Krempl, Dominik Lang, Johannes Teschner, and Myra Spiliopoulou. Multi-class Probabilistic Active Learning. In <em>Eur. Conf. Artif. Intell.</em>, 586–594. 2016.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-yehuda2022active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id31">24</a><span class="fn-bracket">]</span></span>
+<p>Ofer Yehuda, Avihu Dekel, Guy Hacohen, and Daphna Weinshall. Active Learning Through a Covering Lens. In <em>Adv. Neural Inf. Process. Syst.</em> 2022.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-seung1992query" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id32">1</a>,<a role="doc-backlink" href="#id34">2</a>,<a role="doc-backlink" href="#id36">3</a>,<a role="doc-backlink" href="#id38">4</a>)</span>
+<p>H Sebastian Seung, Manfred Opper, and Haim Sompolinsky. Query by Committee. In <em>Annu. Workshop Comput. Learn. Theory.</em>, 287–294. 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-burbidge2007active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id33">26</a><span class="fn-bracket">]</span></span>
+<p>Robert Burbidge, Jem J Rowland, and Ross D King. Active Learning for Regression Based on Query by Committee. In <em>Intell. Data Eng. Autom. Learn.</em>, 209–218. 2007.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-mccallum1998employing" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id35">27</a><span class="fn-bracket">]</span></span>
+<p>Andrew Kachites McCallum and Kamal Nigam. Employing EM and Pool-Based Active Learning for Text Classification. In <em>Int. Conf. Mach. Learn.</em>, 350–358. 1998.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-beluch2018power" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id37">28</a><span class="fn-bracket">]</span></span>
+<p>William H Beluch, Tim Genewein, Andreas Nürnberger, and Jan M Köhler. The Power of Ensembles for Active Learning in Image Classification. In <em>IEEE Conf. Comput. Vis. Pattern Recognit.</em>, 9368–9377. 2018.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-engelson1996minimizing" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id39">29</a><span class="fn-bracket">]</span></span>
+<p>Sean P Engelson and Ido Dagan. Minimizing Manual Annotation Cost in Supervised Training from Corpora. In <em>Annu. Meet. Assoc. Comput. Linguist.</em>, 319–326. 1996.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-huang2010active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id40">30</a><span class="fn-bracket">]</span></span>
+<p>Sheng-Jun Huang, Rong Jin, and Zhi-Hua Zhou. Active Learning by Querying Informative and Representative Examples. In <em>Adv. Neural Inf. Process. Syst.</em> 2010.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-huang2014active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id41">31</a><span class="fn-bracket">]</span></span>
+<p>Sheng-Jun Huang, Rong Jin, and Zhi-Hua Zhou. Active Learning by Querying Informative and Representative Examples. <em>IEEE Trans. Pattern Anal. Mach. Intell.</em>, 36(10):1936–1949, 2014.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-elreedy2019novel" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id42">32</a><span class="fn-bracket">]</span></span>
+<p>Dina Elreedy, Amir F. Atiya, and Samir I. Shaheen. A Novel Active Learning Regression Framework for Balancing the Exploration-Exploitation Trade-Off. <em>Entropy</em>, 21(7):651, 2019.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-jose2023regression" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id43">1</a>,<a role="doc-backlink" href="#id44">2</a>,<a role="doc-backlink" href="#id45">3</a>)</span>
+<p>Ashna Jose, João Paulo Almeida de Mendonça, Emilie Devijver, Noël Jakse, Valérie Monbet, and Roberta Poloni. Regression Tree-based Active Learning. <em>Data Min. Knowl. Discov.</em>, 38:420–460, 2024.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hacohen2022active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id46">34</a><span class="fn-bracket">]</span></span>
+<p>Guy Hacohen, Avihu Dekel, and Daphna Weinshall. Active Learning on a Budget: Opposite Strategies Suit High and Low Budgets. In <em>Int. Conf. Mach. Learn.</em>, 8175–8195. 2022.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bae2025uncertainty" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id47">35</a><span class="fn-bracket">]</span></span>
+<p>Wonho Bae, Gabriel L Oliveira, and Danica J Sutherland. Uncertainty Herding: One Active Learning Method for All Label Budgets. In <em>Int. Conf. Learn. Represent.</em> 2025.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-settles2009active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id48">1</a>,<a role="doc-backlink" href="#id49">2</a>,<a role="doc-backlink" href="#id50">3</a>)</span>
+<p>Burr Settles. Active learning literature survey. Technical Report 1648, University of Wisconsin, Department of Computer Science, 2009.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wang2018uncertainty" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id51">37</a><span class="fn-bracket">]</span></span>
+<p>Hanmo Wang, Xiaojun Chang, Lei Shi, Yi Yang, and Yi-Dong Shen. Uncertainty Sampling for Action Recognition via Maximizing Expected Average Precision. In <em>Int. Jt. Conf. Artif. Intell.</em>, 964–970. 2018.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kapoor2007selective" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id52">38</a><span class="fn-bracket">]</span></span>
+<p>Ashish Kapoor, Eric Horvitz, and Sumit Basu. Selective Supervision: Guiding Supervised Learning with Decision-Theoretic Active Learning. In <em>Int. Jt. Conf. Artif. Intell.</em>, 877–882. 2007.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-margineantu2005active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id53">39</a><span class="fn-bracket">]</span></span>
+<p>Dragos D Margineantu. Active Cost-Sensitive Learning. In <em>Int. Jt. Conf. Artif. Intell.</em>, 1622–1623. 2005.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-joshi2009multi" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id54">40</a><span class="fn-bracket">]</span></span>
+<p>Ajay J Joshi, Fatih Porikli, and Nikolaos Papanikolopoulos. Multi-class Active Learning for Image Classification. In <em>IEEE/CVF Conf. Comput. Vis. Pattern Recognit.</em>, 2372–2379. 2009.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-liu2023active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id55">1</a>,<a role="doc-backlink" href="#id56">2</a>,<a role="doc-backlink" href="#id57">3</a>,<a role="doc-backlink" href="#id58">4</a>)</span>
+<p>Sanmin Liu, Shan Xue, Jia Wu, Chuan Zhou, Jian Yang, Zhao Li, and Jie Cao. Online Active Learning for Drifting Data Streams. <em>IEEE Trans. Neural Netw. Learn. Syst.</em>, 34(1):186–200, 2023.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ienco2014high" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id59">42</a><span class="fn-bracket">]</span></span>
+<p>Dino Ienco, Indrė Žliobaitė, and Bernhard Pfahringer. High density-focused uncertainty sampling for active learning over evolving stream data. In <em>Int. Workshop Big Data Streams Heterog. Source Min. Algorithms Syst. Program. Models Appl.</em>, 133–148. 2014.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-zliobaite2014active" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id60">1</a>,<a role="doc-backlink" href="#id62">2</a>,<a role="doc-backlink" href="#id63">3</a>,<a role="doc-backlink" href="#id64">4</a>)</span>
+<p>Indrė Žliobaitė, Albert Bifet, Bernhard Pfahringer, and Geoffrey Holmes. Active Learning With Drifting Streaming Data. <em>IEEE Trans. Neural Netw. Learn. Syst.</em>, 25(1):27–39, 2014.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kottke2015probalistic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id61">44</a><span class="fn-bracket">]</span></span>
+<p>Daniel Kottke, Georg Krempl, and Myra Spiliopoulou. Probabilistic Active Learning in Datastreams. In <em>Adv. Intell. Data Anal.</em>, 145–157. 2015.</p>
+</aside>
+</aside>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutorials/21_stream_batch_with_pool_al.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Batch-stream Active Learning with Pool-based Query Strategies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sphinx_gallery_examples/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Visualizations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pool-based-active-learning">Pool-based Active Learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stream-based-active-learning">Stream-based Active Learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/generated/strategy_overview.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deep Active Learning with Self-training &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "tex2jax_ignore|mathjax_ignore|document", "processClass": "tex2jax_process|mathjax_process|math|output_area"}})</script>
+    <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/tutorials/08_pool_ssl';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/generated/tutorials/08_pool_ssl.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Deep Active Learning by Fine-tuning DINOv2" href="01_deep_pool_al_with_skorch.html" />
+    <link rel="prev" title="Deep Active Learning with a Frozen Vision Transformer" href="05_pool_al_with_self_supervised_learning.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../tutorials.html" class="nav-link">In-depth Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Deep Active Learning with Self-training</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Deep-Active-Learning-with-Self-training">
+<h1>Deep Active Learning with Self-training<a class="headerlink" href="#Deep-Active-Learning-with-Self-training" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/scikit-activeml/scikit-activeml.github.io/blob/gh-pages/development/generated/tutorials_colab//08_pool_ssl.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<blockquote>
+<div><p><strong>Google Colab:</strong> If imports fail after installation, select <strong>Runtime → Restart session</strong>, then run the notebook again.</p>
+</div></blockquote>
+<p>Compare active learning with and without self-training at the same acquired-label budgets. A frozen DINOv2 model embeds <a class="reference external" href="https://huggingface.co/datasets/ethz/food101">Food-101</a> images, and logistic regression learns from the acquired labels. The self-training variant can also use confident predictions as temporary labels, called pseudo-labels. The worked example keeps them apart from acquired labels and delays self-training until acquisition six. Read <a class="reference internal" href="00_pool_getting_started.html"><span class="doc">the pool-based
+introduction</span></a> and <a class="reference internal" href="05_pool_al_with_self_supervised_learning.html"><span class="doc">the frozen embedding tutorial</span></a> first.</p>
+<section id="Setup">
+<h2>Setup<a class="headerlink" href="#Setup" title="Link to this heading">#</a></h2>
+<p>Uncomment the installation command if packages are missing. The first run downloads Food-101 and pretrained weights, including for quick execution. Later runs can reuse Hugging Face’s data, weight, and embedding caches. Set <code class="docutils literal notranslate"><span class="pre">HF_HOME</span></code> before launching the notebook to select their location. Run cells in order from a fresh kernel, especially when changing the estimator backend.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !pip install "scikit-activeml[opt]" torch torchvision tqdm datasets transformers</span>
+</pre></div>
+</div>
+</div>
+<section id="Choose-the-Workload">
+<h3>Choose the Workload<a class="headerlink" href="#Choose-the-Workload" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">QUICK_RUN=False</span></code> selects the reference experiment. Both modes run all seven query methods, each with and without self-training.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Reference run</p></th>
+<th class="head"><p>Quick run</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pool/assessment images</p></td>
+<td><p>75,750 / 25,250</p></td>
+<td><p>2,000 / 500</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repetitions</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>Acquisitions</p></td>
+<td><p>20 × 100</p></td>
+<td><p>8 × 50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initial/final acquired labels</p></td>
+<td><p>0 / 2,000</p></td>
+<td><p>0 / 400</p></td>
+</tr>
+<tr class="row-even"><td><p>Confidence threshold</p></td>
+<td><p>0.95</p></td>
+<td><p>0.95</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">QUICK_RUN</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">USE_GPU</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">USE_CUML</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">RANDOM_STATE</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">missing_label</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+<span class="n">embedding_batch_size</span> <span class="o">=</span> <span class="mi">64</span>
+
+<span class="k">if</span> <span class="n">QUICK_RUN</span><span class="p">:</span>
+    <span class="n">pool_limit</span> <span class="o">=</span> <span class="mi">2000</span>
+    <span class="n">test_limit</span> <span class="o">=</span> <span class="mi">500</span>
+    <span class="n">n_reps</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">query_batch_size</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">pool_limit</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">test_limit</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">n_reps</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">query_batch_size</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">USE_CUML=False</span></code> to use scikit-learn directly. Without cuML, the notebook also uses scikit-learn. Restart the kernel after changing this setting, because cuML must be activated before estimator imports.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="c1"># Before its first successful fit (no labels or one class), the classifier</span>
+<span class="c1"># predicts from class counts and warns. The zero-label start intends this.</span>
+<span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="s2">"The 'estimator' could not be fitted"</span><span class="p">,</span>
+    <span class="s2">"Since the 'estimator' could not be fitted"</span><span class="p">,</span>
+<span class="p">]:</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">USE_CUML</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">cuml.accel</span>
+
+        <span class="n">cuml</span><span class="o">.</span><span class="n">accel</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">log_level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">ceil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib_inline.backend_inline</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_matplotlib_formats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_progress_bars</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise_distances</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.semi_supervised</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelfTrainingClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SklearnClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.pool</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">UncertaintySampling</span><span class="p">,</span>
+    <span class="n">RandomSampling</span><span class="p">,</span>
+    <span class="n">CoreSet</span><span class="p">,</span>
+    <span class="n">TypiClust</span><span class="p">,</span>
+    <span class="n">DropQuery</span><span class="p">,</span>
+    <span class="n">ProbCover</span><span class="p">,</span>
+    <span class="n">Falcun</span><span class="p">,</span>
+    <span class="n">SubSamplingWrapper</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_func</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoImageProcessor</span><span class="p">,</span> <span class="n">Dinov2Model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"figure.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"axes.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"xtick.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"ytick.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+        <span class="s2">"figure.titlesize"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+        <span class="s2">"legend.fontsize"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">set_matplotlib_formats</span><span class="p">(</span><span class="s2">"retina"</span><span class="p">)</span>
+
+<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">USE_GPU</span> <span class="ow">and</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+<span class="n">disable_progress_bars</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Embed-Food-101-Images-with-DINOv2">
+<h2>Embed Food-101 Images with DINOv2<a class="headerlink" href="#Embed-Food-101-Images-with-DINOv2" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">`facebook/dinov2-small</span></code> &lt;<a class="reference external" href="https://huggingface.co/docs/transformers/en/model_doc/dinov2">https://huggingface.co/docs/transformers/en/model_doc/dinov2</a>&gt;`__ supplies one fixed 384-dimensional CLS embedding per image. Acquired and pseudo-labels never update the image model. The <code class="docutils literal notranslate"><span class="pre">train</span></code> split supplies the pool, and <code class="docutils literal notranslate"><span class="pre">validation</span></code> is held out for scoring as <code class="docutils literal notranslate"><span class="pre">X_test</span></code> and <code class="docutils literal notranslate"><span class="pre">y_test_true</span></code>. It never enters fitting, pseudo-labeling, or querying.</p>
+<p>Quick execution shuffles and selects rows within each split before decoding images, without consulting labels. Metadata retains all 101 classes. The reference run uses every image in its original split order. Dataset labels simulate the oracle. <a class="reference external" href="https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/">Food-101’s training split contains noisy labels</a>, so an acquired benchmark label is not guaranteed to be correct.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"ethz/food101"</span><span class="p">)</span>
+<span class="n">class_names</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"train"</span><span class="p">]</span><span class="o">.</span><span class="n">features</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">names</span>
+<span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">QUICK_RUN</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">pool_limit</span><span class="p">),</span> <span class="p">(</span><span class="s2">"validation"</span><span class="p">,</span> <span class="n">test_limit</span><span class="p">)):</span>
+        <span class="n">ds</span><span class="p">[</span><span class="n">split</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ds</span><span class="p">[</span><span class="n">split</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">split</span><span class="p">]))))</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="Extract-Fixed-Image-Features">
+<h3>Extract Fixed Image Features<a class="headerlink" href="#Extract-Fixed-Image-Features" title="Link to this heading">#</a></h3>
+<p>The processor resizes and normalizes each image. DINOv2 returns CLS and patch tokens, and <code class="docutils literal notranslate"><span class="pre">[:,</span> <span class="pre">0]</span></code> selects the CLS token with shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">384)</span></code>. <code class="docutils literal notranslate"><span class="pre">eval()</span></code> disables training behavior and <code class="docutils literal notranslate"><span class="pre">torch.inference_mode()</span></code> prevents gradient tracking. The helper reads only images, so neither oracle nor assessment labels influence extraction. The mapped cache retains labels and embeddings and drops decoded images after extraction, avoiding another image-encoding step.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span> <span class="o">=</span> <span class="n">AutoImageProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">"facebook/dinov2-small"</span><span class="p">,</span> <span class="n">use_fast</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">embedding_model</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Dinov2Model</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"facebook/dinov2-small"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">batch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return one fixed CLS embedding per image, without reading labels."""</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="n">batch</span><span class="p">[</span><span class="s2">"image"</span><span class="p">],</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+        <span class="n">embeddings</span> <span class="o">=</span> <span class="n">embedding_model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span><span class="o">.</span><span class="n">last_hidden_state</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"emb"</span><span class="p">:</span> <span class="n">embeddings</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()}</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Dataset.map</span></code> processes batches in one process and can reuse a matching cached transformation. Model loading and embedding/cache reads are timed together, separately from active learning. All methods and both classifier variants reuse the resulting NumPy arrays.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># One process owns the model, including when it runs on a GPU.</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+    <span class="n">embed</span><span class="p">,</span>
+    <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="n">embedding_batch_size</span><span class="p">,</span>
+    <span class="n">num_proc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">remove_columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"image"</span><span class="p">],</span>
+    <span class="n">load_from_cache_file</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">X_pool</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"train"</span><span class="p">][</span><span class="s2">"emb"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_pool_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"train"</span><span class="p">][</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"validation"</span><span class="p">][</span><span class="s2">"emb"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_test_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"validation"</span><span class="p">][</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Separate-Acquired-Labels,-Pseudo-labels,-and-Assessment-Data">
+<h3>Separate Acquired Labels, Pseudo-labels, and Assessment Data<a class="headerlink" href="#Separate-Acquired-Labels,-Pseudo-labels,-and-Assessment-Data" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object</p></th>
+<th class="head"><p>Reference shape</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">X_pool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(75750,</span> <span class="pre">384)</span></code></p></td>
+<td><p>Fixed features for querying and training, including self-training.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y_pool_true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(75750,)</span></code></p></td>
+<td><p>Dataset labels revealed only at queried indices.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(75750,)</span></code></p></td>
+<td><p>Acquired labels, with <code class="docutils literal notranslate"><span class="pre">-1</span></code> for unknown entries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clf.estimator_.transduction_</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(75750,)</span></code> after self-training</p></td>
+<td><p>Internal acquired and pseudo-labels, with <code class="docutils literal notranslate"><span class="pre">-1</span></code> for remaining unknowns.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">X_test</span></code>, <code class="docutils literal notranslate"><span class="pre">y_test_true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(25250,</span> <span class="pre">384)</span></code>, <code class="docutils literal notranslate"><span class="pre">(25250,)</span></code></p></td>
+<td><p>Held-out assessment data used only for scoring.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">query_idx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(100,)</span></code></p></td>
+<td><p>Queried indices in the complete pool.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Suppose <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">[3,</span> <span class="pre">7,</span> <span class="pre">-1,</span> <span class="pre">-1]</span></code>, and the model predicts class 7 with probability <code class="docutils literal notranslate"><span class="pre">0.97</span></code> for row 2 and class 3 with probability <code class="docutils literal notranslate"><span class="pre">0.92</span></code> for row 3. At threshold <code class="docutils literal notranslate"><span class="pre">0.95</span></code>, one self-training round adds only row 2, giving internal labels <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">7,</span> <span class="pre">7,</span> <span class="pre">-1]</span></code>. The acquired vector stays <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">7,</span> <span class="pre">-1,</span> <span class="pre">-1]</span></code>: two acquired labels and one pseudo-label. Row 2 remains eligible for an oracle query, whose label replaces the temporary prediction in the next fit. Candidate wrappers return full-pool indices,
+preserving this alignment.</p>
+</section>
+</section>
+<section id="Pair-Repetitions-with-Independent-Random-Seeds">
+<h2>Pair Repetitions with Independent Random Seeds<a class="headerlink" href="#Pair-Repetitions-with-Independent-Random-Seeds" title="Link to this heading">#</a></h2>
+<p>Each method and variant receives matching classifier, query, and candidate seeds within a repetition. Fresh objects and acquired-label vectors isolate runs. Repetitions vary acquisition on the same pool and assessment split. Once variants acquire different samples, their later unlabeled pools and candidate subsets can diverge despite matching seeds. Solver and device differences can also affect probabilities and choices.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">repetition_seeds</span><span class="p">(</span><span class="n">repetition</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Separate classifier, strategy, and candidate-subsampling randomness."""</span>
+    <span class="n">sequence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">([</span><span class="n">RANDOM_STATE</span><span class="p">,</span> <span class="n">repetition</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span> <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="n">sequence</span><span class="o">.</span><span class="n">generate_state</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Create-Classifiers-and-Query-Strategies">
+<h2>Create Classifiers and Query Strategies<a class="headerlink" href="#Create-Classifiers-and-Query-Strategies" title="Link to this heading">#</a></h2>
+<p>Both variants use logistic regression on frozen embeddings. The inner <code class="docutils literal notranslate"><span class="pre">SklearnClassifier</span></code> excludes missing labels and retains the class vocabulary. Without acquired labels it uses uniform probabilities over 101 classes. With only one observed class, it can fall back to class frequencies until logistic regression has enough classes to fit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">`SelfTrainingClassifier</span></code> &lt;<a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html">https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html</a>&gt;`__ repeatedly fits available labels and adds predictions whose largest probability is strictly above <code class="docutils literal notranslate"><span class="pre">0.95</span></code>. The outer wrapper uses <code class="docutils literal notranslate"><span class="pre">include_unlabeled_samples=True</span></code> so this estimator receives the full pool with its required missing marker <code class="docutils literal notranslate"><span class="pre">-1</span></code>. Every fit rebuilds temporary pseudo-labels from the acquired labels. They stay inside the estimator and never modify
+<code class="docutils literal notranslate"><span class="pre">y</span></code> or the annotation budget. A confident wrong prediction can reinforce an error.</p>
+<p>The factories below make the classifier and method choices explicit. <code class="docutils literal notranslate"><span class="pre">UncertaintySampling</span></code> requests oracle labels for least-confident samples, while self-training accepts confident predictions as temporary labels. Feature-based methods use the fixed embeddings directly. Only ProbCover normalizes them to unit length first, as the authors’ code does, because its default ball radii assume such features.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_classifier</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">random_state</span><span class="p">,</span> <span class="n">use_self_training</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">base_clf</span> <span class="o">=</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+        <span class="n">classifier_factory_functions</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="n">random_state</span><span class="p">),</span>
+        <span class="n">classes</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span>
+        <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">use_self_training</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">base_clf</span>
+    <span class="k">return</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+        <span class="n">SelfTrainingClassifier</span><span class="p">(</span><span class="n">estimator</span><span class="o">=</span><span class="n">base_clf</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">include_unlabeled_samples</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">classes</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span>
+        <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">logreg_regularization</span><span class="p">(</span><span class="n">alpha</span><span class="p">):</span>
+    <span class="c1"># scikit-learn 1.10 replaced `C` by `alpha = 1 / C`.</span>
+    <span class="k">if</span> <span class="s2">"alpha"</span> <span class="ow">in</span> <span class="n">LogisticRegression</span><span class="p">()</span><span class="o">.</span><span class="n">get_params</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"alpha"</span><span class="p">:</span> <span class="n">alpha</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"C"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">}</span>
+
+
+<span class="n">classifier_factory_functions</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"LogisticRegression"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">LogisticRegression</span><span class="p">(</span>
+        <span class="n">tol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span>
+        <span class="n">max_iter</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">logreg_regularization</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<span class="n">query_strategy_factory_functions</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"RandomSampling"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">RandomSampling</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+    <span class="s2">"UncertaintySampling"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">UncertaintySampling</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+    <span class="s2">"CoreSet"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">CoreSet</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+    <span class="s2">"TypiClust"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">TypiClust</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+    <span class="s2">"DropQuery"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">DropQuery</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+    <span class="s2">"ProbCover"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">ProbCover</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+        <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+        <span class="c1"># Its default ball radii assume features of unit length.</span>
+        <span class="n">distance_func</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">pairwise_distances</span><span class="p">(</span><span class="n">normalize</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span>
+    <span class="p">),</span>
+    <span class="s2">"Falcun"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">seed</span><span class="p">:</span> <span class="n">Falcun</span><span class="p">(</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_query_strategy</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">random_state</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">query_strategy_factory_functions</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="n">random_state</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Set-the-Comparison-Budget">
+<h2>Set the Comparison Budget<a class="headerlink" href="#Set-the-Comparison-Budget" title="Link to this heading">#</a></h2>
+<p>The reference run evaluates 21 checkpoints from zero through 2,000 acquired labels. Quick execution evaluates nine checkpoints through 400. Pseudo-labels never add to these budgets. <code class="docutils literal notranslate"><span class="pre">SubSamplingWrapper(max_candidates=0.1)</span></code> considers a random 10% of the remaining unlabeled pool, rounded up. <code class="docutils literal notranslate"><span class="pre">exclude_non_subsample=True</span></code> limits a strategy to retained candidates and acquired samples, while the following fit receives the complete pool. Self-training can therefore use any unannotated pool row,
+including one excluded from the current query.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">classifier_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">classifier_factory_functions</span><span class="p">)</span>
+<span class="n">query_strategy_names</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"RandomSampling"</span><span class="p">,</span>
+    <span class="s2">"UncertaintySampling"</span><span class="p">,</span>
+    <span class="s2">"CoreSet"</span><span class="p">,</span>
+    <span class="s2">"TypiClust"</span><span class="p">,</span>
+    <span class="s2">"DropQuery"</span><span class="p">,</span>
+    <span class="s2">"ProbCover"</span><span class="p">,</span>
+    <span class="s2">"Falcun"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">label_budget</span> <span class="o">=</span> <span class="n">n_cycles</span> <span class="o">*</span> <span class="n">query_batch_size</span>
+<span class="k">if</span> <span class="n">label_budget</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_pool</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The annotation budget exceeds the acquisition pool."</span><span class="p">)</span>
+<span class="n">smallest_unlabeled_pool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_pool</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">n_cycles</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">query_batch_size</span>
+<span class="k">if</span> <span class="n">ceil</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">smallest_unlabeled_pool</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">query_batch_size</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The candidate subsample is smaller than a query batch."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Run-the-Paired-Comparisons">
+<h2>Run the Paired Comparisons<a class="headerlink" href="#Run-the-Paired-Comparisons" title="Link to this heading">#</a></h2>
+<p>Each run starts with an all-missing <code class="docutils literal notranslate"><span class="pre">y</span></code>. Each acquisition queries indices, copies those oracle labels into <code class="docutils literal notranslate"><span class="pre">y</span></code>, fits, and scores the assessment split. <code class="docutils literal notranslate"><span class="pre">call_func</span></code> forwards supported query arguments, and <code class="docutils literal notranslate"><span class="pre">fit_clf=False</span></code> reuses the current fit. The final acquired batch is also fitted and scored.</p>
+<p>Self-training follows <code class="docutils literal notranslate"><span class="pre">min(max(0,</span> <span class="pre">cycle</span> <span class="pre">-</span> <span class="pre">5),</span> <span class="pre">5)</span></code>: the first five acquisitions use supervised fits. After acquisition six, self-training allows one internal round, increasing to at most five rounds after acquisition ten. Pseudo-labels remain temporary labels and never enter the acquired-label budget.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">clf_name</span> <span class="ow">in</span> <span class="n">classifier_names</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">use_self_training</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">qs_name</span> <span class="ow">in</span> <span class="n">query_strategy_names</span><span class="p">:</span>
+            <span class="n">accuracies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">n_reps</span><span class="p">,</span> <span class="n">n_cycles</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="n">variant</span> <span class="o">=</span> <span class="s2">"self-training"</span> <span class="k">if</span> <span class="n">use_self_training</span> <span class="k">else</span> <span class="s2">"supervised"</span>
+            <span class="k">with</span> <span class="n">tqdm</span><span class="p">(</span>
+                <span class="n">total</span><span class="o">=</span><span class="n">n_reps</span> <span class="o">*</span> <span class="n">n_cycles</span><span class="p">,</span>
+                <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">qs_name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">variant</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span>
+                <span class="n">ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">ncols</span><span class="o">=</span><span class="mi">79</span><span class="p">,</span>
+                <span class="n">mininterval</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+                <span class="n">leave</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span> <span class="k">as</span> <span class="n">progress</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">repetition</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_reps</span><span class="p">):</span>
+                    <span class="n">clf_seed</span><span class="p">,</span> <span class="n">strategy_seed</span><span class="p">,</span> <span class="n">subsample_seed</span> <span class="o">=</span> <span class="n">repetition_seeds</span><span class="p">(</span>
+                        <span class="n">repetition</span>
+                    <span class="p">)</span>
+                    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_pool</span><span class="p">),</span> <span class="n">missing_label</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+                    <span class="n">clf</span> <span class="o">=</span> <span class="n">create_classifier</span><span class="p">(</span>
+                        <span class="n">clf_name</span><span class="p">,</span> <span class="n">clf_seed</span><span class="p">,</span> <span class="n">use_self_training</span>
+                    <span class="p">)</span>
+                    <span class="n">qs</span> <span class="o">=</span> <span class="n">SubSamplingWrapper</span><span class="p">(</span>
+                        <span class="n">query_strategy</span><span class="o">=</span><span class="n">create_query_strategy</span><span class="p">(</span>
+                            <span class="n">qs_name</span><span class="p">,</span> <span class="n">strategy_seed</span>
+                        <span class="p">),</span>
+                        <span class="n">missing_label</span><span class="o">=</span><span class="n">missing_label</span><span class="p">,</span>
+                        <span class="n">random_state</span><span class="o">=</span><span class="n">subsample_seed</span><span class="p">,</span>
+                        <span class="n">exclude_non_subsample</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">max_candidates</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+                    <span class="n">accuracies</span><span class="p">[</span><span class="n">repetition</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test_true</span><span class="p">)</span>
+
+                    <span class="k">for</span> <span class="n">cycle</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_cycles</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                        <span class="n">query_idx</span> <span class="o">=</span> <span class="n">call_func</span><span class="p">(</span>
+                            <span class="n">qs</span><span class="o">.</span><span class="n">query</span><span class="p">,</span>
+                            <span class="n">X</span><span class="o">=</span><span class="n">X_pool</span><span class="p">,</span>
+                            <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span>
+                            <span class="n">batch_size</span><span class="o">=</span><span class="n">query_batch_size</span><span class="p">,</span>
+                            <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span>
+                            <span class="n">update</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                            <span class="n">fit_clf</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="n">y</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_pool_true</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="n">use_self_training</span><span class="p">:</span>
+                            <span class="n">clf</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span>
+                                <span class="n">max_iter</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">cycle</span> <span class="o">-</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+                            <span class="p">)</span>
+                        <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_pool</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+                        <span class="n">accuracies</span><span class="p">[</span><span class="n">repetition</span><span class="p">,</span> <span class="n">cycle</span><span class="p">]</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span>
+                            <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test_true</span>
+                        <span class="p">)</span>
+                        <span class="n">progress</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">clf_name</span><span class="p">,</span> <span class="n">use_self_training</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)</span>
+            <span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracies</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+RandomSampling (supervised): 100%|#############| 60/60 [00:04&lt;00:00, 13.57it/s]
+UncertaintySampling (supervised): 100%|########| 60/60 [00:05&lt;00:00, 11.25it/s]
+CoreSet (supervised): 100%|####################| 60/60 [00:20&lt;00:00,  2.97it/s]
+TypiClust (supervised): 100%|##################| 60/60 [00:32&lt;00:00,  1.83it/s]
+DropQuery (supervised): 100%|##################| 60/60 [00:20&lt;00:00,  2.86it/s]
+ProbCover (supervised): 100%|##################| 60/60 [00:48&lt;00:00,  1.25it/s]
+Falcun (supervised): 100%|#####################| 60/60 [00:09&lt;00:00,  6.52it/s]
+RandomSampling (self-training): 100%|##########| 60/60 [00:39&lt;00:00,  1.52it/s]
+UncertaintySampling (self-training): 100%|#####| 60/60 [00:42&lt;00:00,  1.42it/s]
+CoreSet (self-training): 100%|#################| 60/60 [00:54&lt;00:00,  1.11it/s]
+TypiClust (self-training): 100%|###############| 60/60 [01:08&lt;00:00,  1.15s/it]
+DropQuery (self-training): 100%|###############| 60/60 [00:58&lt;00:00,  1.03it/s]
+ProbCover (self-training): 100%|###############| 60/60 [01:23&lt;00:00,  1.40s/it]
+Falcun (self-training): 100%|##################| 60/60 [00:46&lt;00:00,  1.30it/s]
+</pre></div></div>
+</div>
+</section>
+<section id="Compare-Learning-Curves">
+<h2>Compare Learning Curves<a class="headerlink" href="#Compare-Learning-Curves" title="Link to this heading">#</a></h2>
+<p>Colors identify query strategies. Dotted lines use supervised fitting and solid lines use self-training. Legend values average all evaluated budgets, including the initial model, for the supervised and self-training variants.</p>
+<p>The lower panel shows self-training’s gain at matching repetitions and budgets. Lines average repetitions, with one sample standard deviation (<code class="docutils literal notranslate"><span class="pre">ddof=1</span></code>) shown as light bands. Gains are paired before aggregation. The bands describe variation on this fixed split, rather than confidence intervals.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">label_counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_cycles</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">query_batch_size</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+
+<span class="n">strategy_colors</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"RandomSampling"</span><span class="p">:</span> <span class="s2">"#7A7A7A"</span><span class="p">,</span>
+    <span class="s2">"UncertaintySampling"</span><span class="p">:</span> <span class="s2">"#0072B2"</span><span class="p">,</span>
+    <span class="s2">"CoreSet"</span><span class="p">:</span> <span class="s2">"#E66100"</span><span class="p">,</span>
+    <span class="s2">"TypiClust"</span><span class="p">:</span> <span class="s2">"#CC79A7"</span><span class="p">,</span>
+    <span class="s2">"DropQuery"</span><span class="p">:</span> <span class="s2">"#D4A017"</span><span class="p">,</span>
+    <span class="s2">"ProbCover"</span><span class="p">:</span> <span class="s2">"#6A3D9A"</span><span class="p">,</span>
+    <span class="s2">"Falcun"</span><span class="p">:</span> <span class="s2">"#C62828"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">strategy_labels</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"RandomSampling"</span><span class="p">:</span> <span class="s2">"Random sampling"</span><span class="p">,</span>
+    <span class="s2">"UncertaintySampling"</span><span class="p">:</span> <span class="s2">"Uncertainty sampling"</span><span class="p">,</span>
+    <span class="s2">"CoreSet"</span><span class="p">:</span> <span class="s2">"CoreSet"</span><span class="p">,</span>
+    <span class="s2">"TypiClust"</span><span class="p">:</span> <span class="s2">"TypiClust"</span><span class="p">,</span>
+    <span class="s2">"DropQuery"</span><span class="p">:</span> <span class="s2">"DropQuery"</span><span class="p">,</span>
+    <span class="s2">"ProbCover"</span><span class="p">:</span> <span class="s2">"ProbCover"</span><span class="p">,</span>
+    <span class="s2">"Falcun"</span><span class="p">:</span> <span class="s2">"FALCUN"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">clf_name</span> <span class="ow">in</span> <span class="n">classifier_names</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_accuracy</span><span class="p">,</span> <span class="n">ax_gain</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+        <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">8.2</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span>
+    <span class="p">)</span>
+    <span class="n">method_handles</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">qs_name</span> <span class="ow">in</span> <span class="n">query_strategy_names</span><span class="p">:</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">strategy_colors</span><span class="p">[</span><span class="n">qs_name</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">use_self_training</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]:</span>
+            <span class="n">accuracies</span> <span class="o">=</span> <span class="n">results</span><span class="p">[(</span><span class="n">clf_name</span><span class="p">,</span> <span class="n">use_self_training</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)]</span>
+            <span class="n">mean</span> <span class="o">=</span> <span class="n">accuracies</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">std</span> <span class="o">=</span> <span class="n">accuracies</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">ax_accuracy</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">label_counts</span><span class="p">,</span>
+                <span class="n">mean</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span> <span class="k">if</span> <span class="n">use_self_training</span> <span class="k">else</span> <span class="s2">":"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">ax_accuracy</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+                <span class="n">label_counts</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">std</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">mean</span> <span class="o">+</span> <span class="n">std</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">supervised</span> <span class="o">=</span> <span class="n">results</span><span class="p">[(</span><span class="n">clf_name</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)]</span>
+        <span class="n">self_training</span> <span class="o">=</span> <span class="n">results</span><span class="p">[(</span><span class="n">clf_name</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)]</span>
+        <span class="n">method_handles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Line2D</span><span class="p">(</span>
+                <span class="p">[],</span>
+                <span class="p">[],</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">strategy_labels</span><span class="p">[</span><span class="n">qs_name</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">supervised</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">self_training</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">gains</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">results</span><span class="p">[(</span><span class="n">clf_name</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)]</span>
+            <span class="o">-</span> <span class="n">results</span><span class="p">[(</span><span class="n">clf_name</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">qs_name</span><span class="p">)]</span>
+        <span class="p">)</span>
+        <span class="n">mean_gain</span> <span class="o">=</span> <span class="n">gains</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">std_gain</span> <span class="o">=</span> <span class="n">gains</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">ax_gain</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label_counts</span><span class="p">,</span> <span class="n">mean_gain</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+        <span class="n">ax_gain</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+            <span class="n">label_counts</span><span class="p">,</span>
+            <span class="n">mean_gain</span> <span class="o">-</span> <span class="n">std_gain</span><span class="p">,</span>
+            <span class="n">mean_gain</span> <span class="o">+</span> <span class="n">std_gain</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">ax_accuracy</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Food-101: </span><span class="si">{</span><span class="n">clf_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Held-out accuracy"</span><span class="p">)</span>
+    <span class="n">ax_gain</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ax_gain</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Paired gain from self-training"</span><span class="p">,</span>
+        <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Labeled pool samples"</span><span class="p">,</span>
+        <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Accuracy difference"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax_accuracy</span><span class="p">,</span> <span class="n">ax_gain</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">ax_accuracy</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="n">handles</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Supervised"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">(</span>
+                <span class="p">[],</span> <span class="p">[],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Self-training"</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">,</span>
+        <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="n">handles</span><span class="o">=</span><span class="n">method_handles</span><span class="p">,</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"outside upper center"</span><span class="p">,</span>
+        <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Mean accuracy: supervised / self-training"</span><span class="p">,</span>
+        <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/generated_tutorials_08_pool_ssl_27_0.png" class="no-scaled-link" src="../../_images/generated_tutorials_08_pool_ssl_27_0.png" style="width: 731px; height: 828px;" />
+</div>
+</div>
+</section>
+<section id="Adapt-the-Comparison">
+<h2>Adapt the Comparison<a class="headerlink" href="#Adapt-the-Comparison" title="Link to this heading">#</a></h2>
+<p>The confidence threshold controls which predictions become temporary labels. A threshold of <code class="docutils literal notranslate"><span class="pre">0.95</span></code> can admit few predictions with 101 classes and a small acquired-label budget. Changing it can reinforce errors. Choose it with separate validation data rather than this assessment split.</p>
+<p>Keep the split, acquired-label budgets, and seeds paired when comparing annotation efficiency. Vary the activation delay or maximum internal rounds to study self-training. <a class="reference internal" href="04_pool_simple_evaluation_study.html"><span class="doc">The evaluation tutorial</span></a> shows how to extend comparisons beyond one split.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05_pool_al_with_self_supervised_learning.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Deep Active Learning with a Frozen Vision Transformer</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="01_deep_pool_al_with_skorch.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Deep Active Learning by Fine-tuning DINOv2</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Setup">Setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Choose-the-Workload">Choose the Workload</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Embed-Food-101-Images-with-DINOv2">Embed Food-101 Images with DINOv2</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Extract-Fixed-Image-Features">Extract Fixed Image Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Separate-Acquired-Labels,-Pseudo-labels,-and-Assessment-Data">Separate Acquired Labels, Pseudo-labels, and Assessment Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Pair-Repetitions-with-Independent-Random-Seeds">Pair Repetitions with Independent Random Seeds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-Classifiers-and-Query-Strategies">Create Classifiers and Query Strategies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Set-the-Comparison-Budget">Set the Comparison Budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-Paired-Comparisons">Run the Paired Comparisons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Compare-Learning-Curves">Compare Learning Curves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Adapt-the-Comparison">Adapt the Comparison</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/generated/tutorials/08_pool_ssl.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

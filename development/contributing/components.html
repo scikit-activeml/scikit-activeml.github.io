@@ -1,0 +1,1291 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Developing Components &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'contributing/components';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/contributing/components.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Documentation and Examples" href="documentation.html" />
+    <link rel="prev" title="Contributing" href="../contributing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Developing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation.html">Documentation and Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maintainers.html">Maintainer Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../contributing.html" class="nav-link">Contributing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Developing Components</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="developing-components">
+<h1>Developing Components<a class="headerlink" href="#developing-components" title="Link to this heading">#</a></h1>
+<p>This page covers the code in <code class="docutils literal notranslate"><span class="pre">skactiveml</span></code>. Query strategies decide which
+samples, and with multiple annotators which annotators, to ask for labels.
+Classifiers and regressors learn from partially labeled data, so that an
+active learning cycle can start with zero labels. <a class="reference internal" href="../concepts.html"><span class="doc">Concepts</span></a> explains
+the pool-based and stream-based scenarios and the single-annotator and
+multi-annotator settings.</p>
+<p>The figure shows the base classes in <code class="docutils literal notranslate"><span class="pre">skactiveml.base</span></code>. Lines connect each
+class to the class it inherits from. Gray boxes are scikit-learn classes,
+which appear for identification only and do not imply endorsement. Select a
+class to open its API reference.</p>
+<div class="inline-figure docutils container">
+<svg xmlns="http://www.w3.org/2000/svg"
+     class="skaml-structure" width="553" height="704" viewBox="0 0 553 704"
+     aria-labelledby="structure-title structure-description">
+  <title id="structure-title">Base classes of scikit-activeml</title>
+  <desc id="structure-description">
+    An inheritance tree. scikit-learn's BaseEstimator is the root. Its
+    subclasses are SkactivemlClassifier, which also inherits ClassifierMixin,
+    SkactivemlRegressor, which also inherits RegressorMixin, QueryStrategy,
+    and BudgetManager. ClassFrequencyEstimator inherits from
+    SkactivemlClassifier, and ProbabilisticRegressor from SkactivemlRegressor.
+    QueryStrategy has the subclasses PoolQueryStrategy and
+    SingleAnnotatorStreamQueryStrategy. PoolQueryStrategy has the subclasses
+    SingleAnnotatorPoolQueryStrategy and MultiAnnotatorPoolQueryStrategy.
+    SingleAnnotatorStreamQueryStrategy uses a BudgetManager. Each class links
+    to its API reference.
+  </desc>
+
+  <!-- The page "Developing Components" embeds this file inline, so that text
+       and frames follow the theme colors. Fallbacks apply when the file is
+       opened directly. Style rules and ids carry a prefix because they apply
+       to the whole page. Colors follow concepts-pool.svg. Released
+       documentation loads scikit-activeml-structure.png from master, so that
+       file stays unchanged. -->
+  <defs>
+    <style>
+      .skaml-structure {
+        font-family: var(--pst-font-family-monospace, monospace);
+        font-size: 18px;
+        fill: var(--pst-color-text-base, #222832);
+      }
+      .skaml-structure a { text-decoration: none; }
+      .skaml-structure-class {
+        fill: #07aee6; fill-opacity: .12;
+        stroke: #07aee6; stroke-opacity: .6; stroke-width: 1.5;
+      }
+      .skaml-structure-external {
+        fill: var(--pst-color-surface, #f3f4f5);
+        stroke: var(--pst-color-border, #d1d5da);
+        stroke-width: 1.5;
+      }
+      .skaml-structure a:hover rect,
+      .skaml-structure a:focus rect { stroke-opacity: 1; stroke-width: 2.5; }
+      .skaml-structure-tag { font-size: 15px; }
+      .skaml-structure-note {
+        font-family: var(--pst-font-family-base, system-ui, sans-serif);
+        font-size: 16px;
+        fill: var(--pst-color-text-muted, #48566b);
+      }
+      .skaml-structure-line {
+        fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linejoin: round;
+      }
+      .skaml-structure-uses { stroke-dasharray: 7 5; }
+    </style>
+    <marker id="structure-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 4 L0 8 L2.5 4 Z" fill="#8c8c8c"/>
+    </marker>
+  </defs>
+
+  <!-- Each class connects to the class it inherits from. -->
+  <path class="skaml-structure-line" d="M36 64 V662 M36 100 H60 M36 216 H60 M36 332 H60 M36 662 H60"/>
+  <path class="skaml-structure-line" d="M76 122 V158 M76 158 H100"/>
+  <path class="skaml-structure-line" d="M76 238 V274 M76 274 H100"/>
+  <path class="skaml-structure-line" d="M76 354 V564 M76 390 H100 M76 564 H100"/>
+  <path class="skaml-structure-line" d="M116 412 V506 M116 448 H140 M116 506 H140"/>
+  <path class="skaml-structure-line" d="M319 100 H355"/>
+  <path class="skaml-structure-line" d="M308 216 H344"/>
+  <path class="skaml-structure-line skaml-structure-uses" d="M160 586 V638" marker-end="url(#structure-arrow)"/>
+  <text class="skaml-structure-note" x="172" y="619">uses</text>
+
+  <a href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html">
+    <rect class="skaml-structure-external" x="20" y="20" width="181" height="44" rx="10"/>
+    <text x="38" y="48">BaseEstimator</text>
+  </a>
+  <text class="skaml-structure-note" x="215" y="48">scikit-learn</text>
+  <a href="../generated/api/skactiveml.base.SkactivemlClassifier.html">
+    <rect class="skaml-structure-class" x="60" y="78" width="259" height="44" rx="10"/>
+    <text x="78" y="106">SkactivemlClassifier</text>
+  </a>
+  <a href="https://scikit-learn.org/stable/modules/generated/sklearn.base.ClassifierMixin.html">
+    <rect class="skaml-structure-external" x="355" y="84" width="164" height="32" rx="8"/>
+    <text class="skaml-structure-tag" x="367" y="105">ClassifierMixin</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.ClassFrequencyEstimator.html">
+    <rect class="skaml-structure-class" x="100" y="136" width="293" height="44" rx="10"/>
+    <text x="118" y="164">ClassFrequencyEstimator</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.SkactivemlRegressor.html">
+    <rect class="skaml-structure-class" x="60" y="194" width="248" height="44" rx="10"/>
+    <text x="78" y="222">SkactivemlRegressor</text>
+  </a>
+  <a href="https://scikit-learn.org/stable/modules/generated/sklearn.base.RegressorMixin.html">
+    <rect class="skaml-structure-external" x="344" y="200" width="154" height="32" rx="8"/>
+    <text class="skaml-structure-tag" x="356" y="221">RegressorMixin</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.ProbabilisticRegressor.html">
+    <rect class="skaml-structure-class" x="100" y="252" width="282" height="44" rx="10"/>
+    <text x="118" y="280">ProbabilisticRegressor</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.QueryStrategy.html">
+    <rect class="skaml-structure-class" x="60" y="310" width="181" height="44" rx="10"/>
+    <text x="78" y="338">QueryStrategy</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.PoolQueryStrategy.html">
+    <rect class="skaml-structure-class" x="100" y="368" width="226" height="44" rx="10"/>
+    <text x="118" y="396">PoolQueryStrategy</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.SingleAnnotatorPoolQueryStrategy.html">
+    <rect class="skaml-structure-class" x="140" y="426" width="393" height="44" rx="10"/>
+    <text x="158" y="454">SingleAnnotatorPoolQueryStrategy</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.MultiAnnotatorPoolQueryStrategy.html">
+    <rect class="skaml-structure-class" x="140" y="484" width="382" height="44" rx="10"/>
+    <text x="158" y="512">MultiAnnotatorPoolQueryStrategy</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.SingleAnnotatorStreamQueryStrategy.html">
+    <rect class="skaml-structure-class" x="100" y="542" width="415" height="44" rx="10"/>
+    <text x="118" y="570">SingleAnnotatorStreamQueryStrategy</text>
+  </a>
+  <a href="../generated/api/skactiveml.base.BudgetManager.html">
+    <rect class="skaml-structure-class" x="60" y="640" width="181" height="44" rx="10"/>
+    <text x="78" y="668">BudgetManager</text>
+  </a>
+</svg>
+</div>
+<section id="general-coding-conventions">
+<h2>General Coding Conventions<a class="headerlink" href="#general-coding-conventions" title="Link to this heading">#</a></h2>
+<p>This library follows the conventions of
+<a class="reference external" href="https://scikit-learn.org/stable/developers/develop.html#coding-guidelines">scikit-learn</a>
+and the <a class="reference external" href="https://www.python.org/dev/peps/pep-0008/">PEP 8</a> style guide.
+The pre-commit hooks check the formatting with black and lint the code with
+flake8. To format and lint by hand:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>black<span class="w"> </span>skactiveml
+flake8<span class="w"> </span>skactiveml/<span class="w"> </span>--ignore<span class="o">=</span>E203,W503
+</pre></div>
+</div>
+</section>
+<section id="adding-a-component">
+<span id="contributing-adding-a-query-strategy"></span><span id="contributing-adding-a-component"></span><h2>Adding a Component<a class="headerlink" href="#adding-a-component" title="Link to this heading">#</a></h2>
+<p>A new query strategy, budget manager, classifier, or regressor needs these
+steps:</p>
+<ol class="arabic simple">
+<li><p>Implement the class in a private module of its subpackage, such as
+<code class="docutils literal notranslate"><span class="pre">skactiveml/pool/_my_strategy.py</span></code>. Derive the module name from the class
+name in snake case and use the same stem for its test module. A module
+that intentionally groups a family of classes may have a conceptual or
+acronym-based name.</p></li>
+<li><p>Import the class in the subpackage’s <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> and add it to
+<code class="docutils literal notranslate"><span class="pre">__all__</span></code>. The API reference, the example generator, and the tests find
+components through <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p></li>
+<li><p>If the class supports other target combinations than its base class
+declares, declare them in <code class="docutils literal notranslate"><span class="pre">_target_capabilities</span></code>, as
+<a class="reference internal" href="#contributing-target-semantics"><span class="std std-ref">Target Semantics and Compatibility</span></a> describes.</p></li>
+<li><p>Write the docstrings in the numpydoc style. Cite the method’s papers in a
+<code class="docutils literal notranslate"><span class="pre">References</span></code> section with numbered entries, such as <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">[1]</span></code>.</p></li>
+<li><p>Add tests. Reuse the test template of the component’s kind where one
+exists, as the sections below describe. A template requires a test named
+<code class="docutils literal notranslate"><span class="pre">test_&lt;method&gt;_param_&lt;name&gt;</span></code> for each parameter of the methods it
+checks, such as <code class="docutils literal notranslate"><span class="pre">test_init_param_random_state</span></code> or
+<code class="docutils literal notranslate"><span class="pre">test_query_param_batch_size</span></code>. For most of these methods, it also
+requires a test named after the method, such as <code class="docutils literal notranslate"><span class="pre">test_query</span></code> or
+<code class="docutils literal notranslate"><span class="pre">test_fit</span></code>. The template provides the tests for the shared parameters.
+Add the tests for your own. The sections below name the template tests
+that you must override.</p></li>
+<li><p>Query strategies only: add the papers’ BibTeX entries to
+<code class="docutils literal notranslate"><span class="pre">docs/refs.bib</span></code> and an example entry, as <a class="reference internal" href="documentation.html#contributing-examples"><span class="std std-ref">Examples</span></a>
+describes.</p></li>
+<li><p>Run the tests, check the coverage as <a class="reference internal" href="#contributing-testing"><span class="std std-ref">Testing and Code Coverage</span></a>
+describes, and build the documentation as
+<a class="reference internal" href="documentation.html#contributing-building-docs"><span class="std std-ref">Building the Documentation</span></a> describes.</p></li>
+</ol>
+</section>
+<section id="where-helpers-live">
+<h2>Where Helpers Live<a class="headerlink" href="#where-helpers-live" title="Link to this heading">#</a></h2>
+<p>Keep helper functions close to the code that uses them. A helper used in one
+file should stay in that file. If several files in one subpackage use it, put
+it in a private file in that subpackage. If several subpackages use a general
+helper and it does not import from <code class="docutils literal notranslate"><span class="pre">skactiveml.base</span></code>, put it in a clearly
+named private file under <code class="docutils literal notranslate"><span class="pre">skactiveml/utils</span></code>.</p>
+<p>Do not import helper functions or constants from <code class="docutils literal notranslate"><span class="pre">skactiveml.base</span></code>. That
+file is for base classes. If a helper must import a base class, keep it in the
+subpackage that uses it. <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/_target.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">skactiveml/stream/_target.py</span></code> are examples. Put exception classes in
+<code class="docutils literal notranslate"><span class="pre">skactiveml/exceptions.py</span></code>.</p>
+<p>A base class contains these parts:</p>
+<ul class="simple">
+<li><p>Its public contract.</p></li>
+<li><p>The methods it calls itself.</p></li>
+<li><p>Declarations with conservative defaults, such as <code class="docutils literal notranslate"><span class="pre">_target_capabilities</span></code>.</p></li>
+<li><p>Behavior that all its subclasses share.</p></li>
+<li><p>Methods that work with the state it defines, such as the label state of
+<code class="docutils literal notranslate"><span class="pre">SkactivemlClassifier</span></code>.</p></li>
+</ul>
+<p>Put other helpers, such as those that only check passed arguments or that
+need attributes only some subclasses define, in functions placed by the rules
+above. Add a query-strategy base class only when it contains behavior shared
+by its subclasses. Do not add one only to share a constant or to help tests
+find strategies.</p>
+</section>
+<section id="target-semantics-and-compatibility">
+<span id="contributing-target-semantics"></span><h2>Target Semantics and Compatibility<a class="headerlink" href="#target-semantics-and-compatibility" title="Link to this heading">#</a></h2>
+<p>Labels and target semantics have an explicit public contract. Read the
+<a class="reference internal" href="../label_formats.html"><span class="doc">Label Formats</span></a> pages before changing estimators, query strategies,
+label helpers, or multi-annotator components. In particular:</p>
+<ul class="simple">
+<li><p>Resolve the target meaning with
+<a class="reference internal" href="../generated/api/skactiveml.utils.resolve_target_spec.html#skactiveml.utils.resolve_target_spec" title="skactiveml.utils.resolve_target_spec"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_target_spec()</span></code></a>. Do not infer it from the
+array shape or the values alone. Code that only needs the number of samples
+may use the shape, such as a wrapper that treats each row of a
+two-dimensional <code class="docutils literal notranslate"><span class="pre">y</span></code> as one sample.</p></li>
+<li><p>Declare the exact target combinations a component supports in its
+<code class="docutils literal notranslate"><span class="pre">_target_capabilities</span></code>.</p></li>
+<li><p>Override <code class="docutils literal notranslate"><span class="pre">_declared_classes</span></code> in a classifier wrapper that takes its
+<code class="docutils literal notranslate"><span class="pre">classes</span></code> from a wrapped estimator, as <code class="docutils literal notranslate"><span class="pre">SlidingWindowClassifier</span></code> does,
+so that query strategies see this vocabulary before fitting.</p></li>
+<li><p>Keep the fitted <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code> on estimators and wrappers that retain a
+fitted target specification. Query strategies resolve the specification in
+each query and do not retain it.</p></li>
+<li><p>Add tests for every supported target combination and for invalid or
+unsupported combinations, including ambiguous two-dimensional labels and
+complete-row requirements for multi-label data.</p></li>
+<li><p>Operate on encoded labels for multi-label data, because each label output
+may declare its own binary class vocabulary, such as
+<code class="docutils literal notranslate"><span class="pre">[[&quot;no&quot;,</span> <span class="pre">&quot;yes&quot;],</span> <span class="pre">[&quot;off&quot;,</span> <span class="pre">&quot;on&quot;]]</span></code>.</p></li>
+</ul>
+<p>When adding multi-label support to a pool strategy:</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">query_default_params_clf_multilabel</span></code> in its test setup. The template
+then runs the shared contract for custom class vocabularies.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">test_multilabel_contracts.py</span></code> in <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/tests/</span></code>, add the
+strategy to the inventory group that matches its use of probabilities, and
+add its test class to <code class="docutils literal notranslate"><span class="pre">DEFAULT_VOCABULARY_FIXTURE</span></code>. If the strategy needs
+auxiliary inputs for the vocabulary contract, override
+<code class="docutils literal notranslate"><span class="pre">_multilabel_custom_vocabulary_params</span></code> in its test class and list the
+test class with the reason in <code class="docutils literal notranslate"><span class="pre">SPECIALIZED_VOCABULARY_FIXTURE</span></code> instead.</p></li>
+<li><p>A strategy that uses the classifier’s probabilities needs a
+<code class="docutils literal notranslate"><span class="pre">SklearnClassifier</span></code> in its multi-label test parameters, so that the tests
+can vary its <code class="docutils literal notranslate"><span class="pre">proba_format</span></code>. It must reject probabilities with the wrong
+number of outputs, for example with <code class="docutils literal notranslate"><span class="pre">_canonicalize_multilabel_probas</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml/utils/_validation.py</span></code>.</p></li>
+<li><p>Tag at least one of its example entries <code class="docutils literal notranslate"><span class="pre">multi-label</span></code>, as
+<a class="reference internal" href="documentation.html#contributing-tags"><span class="std std-ref">Tags and Example Setup</span></a> describes.</p></li>
+<li><p>Add the strategy to the <a class="reference internal" href="../label_formats/multilabel.html#multilabel-strategy-inventory"><span class="std std-ref">multi-label strategy inventory</span></a>, which groups the strategies by their use
+of multi-label data.</p></li>
+</ul>
+</section>
+<section id="query-strategies">
+<h2>Query Strategies<a class="headerlink" href="#query-strategies" title="Link to this heading">#</a></h2>
+<p>All query strategies inherit from <a class="reference internal" href="../generated/api/skactiveml.base.QueryStrategy.html#skactiveml.base.QueryStrategy" title="skactiveml.base.QueryStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">QueryStrategy</span></code></a>,
+which inherits from scikit-learn’s <code class="docutils literal notranslate"><span class="pre">BaseEstimator</span></code>. Its optional
+<code class="docutils literal notranslate"><span class="pre">random_state</span></code> parameter controls reproducibility, and the abstract
+<code class="docutils literal notranslate"><span class="pre">query</span></code> method contains the sample selection.</p>
+<ul class="simple">
+<li><p>Draw all random numbers from <code class="docutils literal notranslate"><span class="pre">self.random_state_</span></code>, including the seeds of
+sub-estimators. <code class="docutils literal notranslate"><span class="pre">_validate_data</span></code> sets it from <code class="docutils literal notranslate"><span class="pre">random_state</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code> only stores its arguments. The documentation build and the
+tests create each strategy with <code class="docutils literal notranslate"><span class="pre">None</span></code> for every required argument and
+read its <code class="docutils literal notranslate"><span class="pre">_target_capabilities</span></code>, so this property must accept <code class="docutils literal notranslate"><span class="pre">None</span></code>
+values.</p></li>
+</ul>
+<section id="criteria-for-new-query-strategies">
+<span id="contributing-strategy-criteria"></span><h3>Criteria for New Query Strategies<a class="headerlink" href="#criteria-for-new-query-strategies" title="Link to this heading">#</a></h3>
+<p>We add a query strategy if it meets these criteria:</p>
+<ul class="simple">
+<li><p>A peer-reviewed publication, such as a conference or journal paper,
+describes the method. An arXiv preprint with more than 30 citations on
+Google Scholar also qualifies.</p></li>
+<li><p>Its implementation comes with tests that cover every line.</p></li>
+<li><p>It comes with an example for the documentation.</p></li>
+</ul>
+<p>Open a feature request before you start, so that the maintainers can confirm
+that the strategy fits the library. For other preprints, the feature request
+explains why the method belongs in the library, for example with comparisons
+against strategies in scikit-activeml. The maintainers decide.</p>
+</section>
+<section id="single-annotator-pool-based-query-strategies">
+<h3>Single-annotator Pool-based Query Strategies<a class="headerlink" href="#single-annotator-pool-based-query-strategies" title="Link to this heading">#</a></h3>
+<p>These strategies live in <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/</span></code>, inherit from
+<a class="reference internal" href="../generated/api/skactiveml.base.SingleAnnotatorPoolQueryStrategy.html#skactiveml.base.SingleAnnotatorPoolQueryStrategy" title="skactiveml.base.SingleAnnotatorPoolQueryStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingleAnnotatorPoolQueryStrategy</span></code></a>, and implement
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code> and <code class="docutils literal notranslate"><span class="pre">query</span></code>. The base class documents the full signature of
+<code class="docutils literal notranslate"><span class="pre">query</span></code>. <code class="docutils literal notranslate"><span class="pre">UncertaintySampling</span></code> and <code class="docutils literal notranslate"><span class="pre">RandomSampling</span></code> show the complete
+flow with and without an estimator.</p>
+<ul class="simple">
+<li><p>Use the standard parameter names where they apply: <code class="docutils literal notranslate"><span class="pre">missing_label</span></code>
+(<code class="docutils literal notranslate"><span class="pre">np.nan</span></code> by default), <code class="docutils literal notranslate"><span class="pre">random_state</span></code>, <code class="docutils literal notranslate"><span class="pre">prior</span></code> for prior
+probabilities, <code class="docutils literal notranslate"><span class="pre">method</span></code> for a class that implements several methods, and
+<code class="docutils literal notranslate"><span class="pre">cost_matrix</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> takes <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, with <code class="docutils literal notranslate"><span class="pre">missing_label</span></code> for the unlabeled
+samples, and optionally <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">return_utilities</span></code>. The <code class="docutils literal notranslate"><span class="pre">candidates</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code> for the unlabeled
+samples in <code class="docutils literal notranslate"><span class="pre">X</span></code>, indices of samples in <code class="docutils literal notranslate"><span class="pre">X</span></code>, or a separate feature
+matrix.</p></li>
+<li><p>Get the candidate samples with <code class="docutils literal notranslate"><span class="pre">self._transform_candidates</span></code>. It also
+returns their indices in <code class="docutils literal notranslate"><span class="pre">X</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a separate feature matrix.
+If the strategy needs candidates from <code class="docutils literal notranslate"><span class="pre">X</span></code>, pass
+<code class="docutils literal notranslate"><span class="pre">enforce_mapping=True</span></code>, so that it raises a <code class="docutils literal notranslate"><span class="pre">MappingError</span></code> for a
+separate feature matrix.</p></li>
+<li><p>Pass the resolved target type to <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> and
+<code class="docutils literal notranslate"><span class="pre">self._transform_candidates</span></code>. A strategy with an estimator passes
+<code class="docutils literal notranslate"><span class="pre">target_spec.target_type</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> returns the indices of the selected samples. They index <code class="docutils literal notranslate"><span class="pre">X</span></code> if
+<code class="docutils literal notranslate"><span class="pre">candidates</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> or an index array, and <code class="docutils literal notranslate"><span class="pre">candidates</span></code> if it is a
+feature matrix. If requested, <code class="docutils literal notranslate"><span class="pre">query</span></code> also returns the utilities with one
+row per selection of the batch. Samples that are not candidates, including
+the labeled ones, get the utility <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> exactly once for the structural validation of
+<code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. Target resolution is a separate step and may come first.</p></li>
+<li><p>If the strategy takes one estimator that it may refit, use
+<code class="docutils literal notranslate"><span class="pre">_fit_and_resolve_estimator_target_spec</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml/pool/_target.py</span></code>. It validates the estimator and returns
+<code class="docutils literal notranslate"><span class="pre">(estimator,</span> <span class="pre">target_spec)</span></code>. If refitting is requested, such as with
+<code class="docutils literal notranslate"><span class="pre">fit_clf=True</span></code>, the estimator is a fitted clone.</p></li>
+<li><p>A strategy that uses no estimator for <code class="docutils literal notranslate"><span class="pre">y</span></code> takes the target type from a
+<code class="docutils literal notranslate"><span class="pre">target_type</span></code> parameter if it supports multi-label data, as
+<a class="reference internal" href="../label_formats/resolution.html"><span class="doc">Resolution and Errors</span></a> describes. It resolves the parameter with
+<code class="docutils literal notranslate"><span class="pre">self._resolve_query_target_type(y)</span></code>.</p></li>
+<li><p>Compute the utilities in a separate public function. A naive batch strategy
+uses <code class="docutils literal notranslate"><span class="pre">simple_batch</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code> to select the batch and set
+the utilities.</p></li>
+</ul>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/tests</span></code> and reuse
+<code class="docutils literal notranslate"><span class="pre">TemplateSingleAnnotatorPoolQueryStrategy</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_query_strategy</span></code>. Set <code class="docutils literal notranslate"><span class="pre">qs_class</span></code>,
+<code class="docutils literal notranslate"><span class="pre">init_default_params</span></code>, and, depending on the task,
+<code class="docutils literal notranslate"><span class="pre">query_default_params_clf</span></code> or <code class="docutils literal notranslate"><span class="pre">query_default_params_reg</span></code> in the template
+setup. Then add these tests:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">test_query_param_clf</span></code> or <code class="docutils literal notranslate"><span class="pre">test_query_param_reg</span></code>, if <code class="docutils literal notranslate"><span class="pre">query</span></code> takes
+<code class="docutils literal notranslate"><span class="pre">clf</span></code> or <code class="docutils literal notranslate"><span class="pre">reg</span></code>. Override the template’s test and call it with the
+strategy’s invalid estimators as <code class="docutils literal notranslate"><span class="pre">test_cases</span></code>, or with
+<code class="docutils literal notranslate"><span class="pre">test_cases=[]</span></code> if the strategy accepts every estimator. Otherwise, the
+template raises a <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_query</span></code>, which checks the strategy’s results. The template requires
+it but does not provide it.</p></li>
+</ul>
+</section>
+<section id="single-annotator-stream-based-query-strategies">
+<h3>Single-annotator Stream-based Query Strategies<a class="headerlink" href="#single-annotator-stream-based-query-strategies" title="Link to this heading">#</a></h3>
+<p>These strategies live in <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/</span></code>, inherit from
+<a class="reference internal" href="../generated/api/skactiveml.base.SingleAnnotatorStreamQueryStrategy.html#skactiveml.base.SingleAnnotatorStreamQueryStrategy" title="skactiveml.base.SingleAnnotatorStreamQueryStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingleAnnotatorStreamQueryStrategy</span></code></a>, and implement
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, <code class="docutils literal notranslate"><span class="pre">query</span></code>, and <code class="docutils literal notranslate"><span class="pre">update</span></code>. Each strategy handles its budget
+internally or through a budget manager.</p>
+<ul class="simple">
+<li><p>Use the standard parameter names <code class="docutils literal notranslate"><span class="pre">random_state</span></code>, <code class="docutils literal notranslate"><span class="pre">budget</span></code> for the share
+of labels the strategy may query, and <code class="docutils literal notranslate"><span class="pre">budget_manager</span></code>.</p></li>
+<li><p>A strategy that takes <code class="docutils literal notranslate"><span class="pre">clf</span></code> declares single-output classification as its
+only target combination. A strategy that uses no labels declares the three
+task-agnostic combinations: single-output and multi-label classification,
+and single-output regression.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> takes the <code class="docutils literal notranslate"><span class="pre">candidates</span></code> and returns the indices of the queried
+candidates and, if <code class="docutils literal notranslate"><span class="pre">return_utilities</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the utilities of all
+candidates. A strategy that uses a classifier also takes <code class="docutils literal notranslate"><span class="pre">clf</span></code> and
+optionally <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_weight</span></code>, and <code class="docutils literal notranslate"><span class="pre">fit_clf</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> must not change the state of the strategy, including <code class="docutils literal notranslate"><span class="pre">budget</span></code>,
+<code class="docutils literal notranslate"><span class="pre">budget_manager</span></code>, and <code class="docutils literal notranslate"><span class="pre">random_state</span></code>, so that several samples can be
+assessed with the same state. Only its first call creates the state it
+needs, such as <code class="docutils literal notranslate"><span class="pre">random_state_</span></code> and <code class="docutils literal notranslate"><span class="pre">budget_manager_</span></code>. <code class="docutils literal notranslate"><span class="pre">update</span></code>
+advances the state.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">query</span></code>, call <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> and check <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> only
+once. Call <code class="docutils literal notranslate"><span class="pre">_validate_X_y_sample_weight</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml/stream/_validation.py</span></code>, followed by
+<code class="docutils literal notranslate"><span class="pre">_fit_and_resolve_clf_target_spec</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/_target.py</span></code>.
+The target helper returns <code class="docutils literal notranslate"><span class="pre">(clf,</span> <span class="pre">target_spec)</span></code>, with a fitted clone when
+<code class="docutils literal notranslate"><span class="pre">fit_clf=True</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update</span></code> takes the <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, the <code class="docutils literal notranslate"><span class="pre">queried_indices</span></code>, typically
+returned by <code class="docutils literal notranslate"><span class="pre">query</span></code>, and <code class="docutils literal notranslate"><span class="pre">budget_manager_param_dict</span></code> with further
+parameters for the budget manager. A strategy without a budget manager
+accepts and ignores this dictionary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update</span></code> must also work before the first <code class="docutils literal notranslate"><span class="pre">query</span></code>. It validates its
+input before it changes the state, so that invalid input leaves the state
+unchanged. Check <code class="docutils literal notranslate"><span class="pre">candidates</span></code> with <code class="docutils literal notranslate"><span class="pre">check_array</span></code>, then call
+<code class="docutils literal notranslate"><span class="pre">_validate_budget_update</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml/utils/_validation.py</span></code> with
+<code class="docutils literal notranslate"><span class="pre">candidates</span></code> and <code class="docutils literal notranslate"><span class="pre">queried_indices</span></code>. A strategy with a budget manager
+also passes <code class="docutils literal notranslate"><span class="pre">budget_manager_param_dict</span></code>. A strategy without one
+validates its budget with <code class="docutils literal notranslate"><span class="pre">self._validate_budget()</span></code>. <code class="docutils literal notranslate"><span class="pre">update</span></code> must not
+set <code class="docutils literal notranslate"><span class="pre">n_features_in_</span></code>.</p></li>
+</ul>
+<p>A query strategy with a budget manager calls <code class="docutils literal notranslate"><span class="pre">_validate_budget_manager</span></code>
+from <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/_validation.py</span></code> in every <code class="docutils literal notranslate"><span class="pre">_validate_data</span></code> and
+<code class="docutils literal notranslate"><span class="pre">update</span></code> call. On first use, <code class="docutils literal notranslate"><span class="pre">_validate_budget_manager</span></code> creates the
+working copy <code class="docutils literal notranslate"><span class="pre">budget_manager_</span></code> with <code class="docutils literal notranslate"><span class="pre">check_budget_manager</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code>:</p>
+<ul class="simple">
+<li><p>With only a <code class="docutils literal notranslate"><span class="pre">budget</span></code>, it creates the default budget manager with this
+budget.</p></li>
+<li><p>With only a <code class="docutils literal notranslate"><span class="pre">budget_manager</span></code>, it uses a copy of it.</p></li>
+<li><p>With neither, it creates the default budget manager with its default
+budget.</p></li>
+<li><p>With both, it uses the budget manager and warns if the budgets differ.</p></li>
+</ul>
+<p>Later calls apply changes of <code class="docutils literal notranslate"><span class="pre">budget</span></code> to a default <code class="docutils literal notranslate"><span class="pre">budget_manager_</span></code>. The
+strategy’s <code class="docutils literal notranslate"><span class="pre">update</span></code> forwards the call with <code class="docutils literal notranslate"><span class="pre">call_func</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code>, which passes only the arguments that the budget manager
+accepts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">budget_manager_param_dict</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">budget_manager_param_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">call_func</span><span class="p">(</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">budget_manager_</span><span class="o">.</span><span class="n">update</span><span class="p">,</span>
+    <span class="n">candidates</span><span class="o">=</span><span class="n">candidates</span><span class="p">,</span>
+    <span class="n">queried_indices</span><span class="o">=</span><span class="n">queried_indices</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">budget_manager_param_dict</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/tests</span></code> and reuse
+<code class="docutils literal notranslate"><span class="pre">TemplateSingleAnnotatorStreamQueryStrategy</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_query_strategy</span></code>. Set <code class="docutils literal notranslate"><span class="pre">qs_class</span></code>,
+<code class="docutils literal notranslate"><span class="pre">init_default_params</span></code>, and <code class="docutils literal notranslate"><span class="pre">query_default_params_clf</span></code> in the template
+setup. The stream tests use <code class="docutils literal notranslate"><span class="pre">query_default_params_clf</span></code> for every strategy,
+including those that support regression. Then override these tests:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">test_query_param_clf</span></code>, if <code class="docutils literal notranslate"><span class="pre">query</span></code> takes <code class="docutils literal notranslate"><span class="pre">clf</span></code>, as for pool
+strategies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_query</span></code>, which calls the template’s test with the
+<code class="docutils literal notranslate"><span class="pre">expected_output</span></code> and <code class="docutils literal notranslate"><span class="pre">expected_utilities</span></code> of the strategy.</p></li>
+</ul>
+<p>If the default budget manager’s <code class="docutils literal notranslate"><span class="pre">update</span></code> needs more arguments, such as the
+<code class="docutils literal notranslate"><span class="pre">utilities</span></code>, set them in <code class="docutils literal notranslate"><span class="pre">self.update_params[&quot;budget_manager_param_dict&quot;]</span></code>
+after the template setup, as <code class="docutils literal notranslate"><span class="pre">test_stream_probabilistic_al.py</span></code> does.</p>
+</section>
+<section id="multi-annotator-pool-based-query-strategies">
+<h3>Multi-annotator Pool-based Query Strategies<a class="headerlink" href="#multi-annotator-pool-based-query-strategies" title="Link to this heading">#</a></h3>
+<p>These strategies live in <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/multiannotator/</span></code>, inherit from
+<a class="reference internal" href="../generated/api/skactiveml.base.MultiAnnotatorPoolQueryStrategy.html#skactiveml.base.MultiAnnotatorPoolQueryStrategy" title="skactiveml.base.MultiAnnotatorPoolQueryStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiAnnotatorPoolQueryStrategy</span></code></a>, and implement
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code> and <code class="docutils literal notranslate"><span class="pre">query</span></code>. They select sample–annotator pairs.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> takes <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, where <code class="docutils literal notranslate"><span class="pre">y[i,</span> <span class="pre">j]</span></code> holds the label of
+annotator <code class="docutils literal notranslate"><span class="pre">j</span></code> for sample <code class="docutils literal notranslate"><span class="pre">i</span></code>, and optionally <code class="docutils literal notranslate"><span class="pre">candidates</span></code>,
+<code class="docutils literal notranslate"><span class="pre">annotators</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, and <code class="docutils literal notranslate"><span class="pre">return_utilities</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">candidates</span></code> work as in pool strategies. Without them, every sample
+with an unlabeled sample–annotator pair is a candidate. The <code class="docutils literal notranslate"><span class="pre">annotators</span></code>
+are <code class="docutils literal notranslate"><span class="pre">None</span></code> for all annotators, indices of the available annotators, or a
+boolean array of shape <code class="docutils literal notranslate"><span class="pre">(n_candidates,</span> <span class="pre">n_annotators)</span></code> that marks the
+candidate pairs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> returns one row per selected pair with the index of the sample,
+indexed as in pool strategies, and the index of the annotator. If
+requested, it also returns the utilities with one row per selection of the
+batch. Labeled pairs get the utility <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> and check <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> only once. Fit a
+clone of the classifier if <code class="docutils literal notranslate"><span class="pre">fit_clf</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p>A strategy that combines a single-annotator strategy with an estimate of
+the annotators’ performance defines an aggregation function, evaluates the
+performance for each sample–annotator pair, and uses the
+<code class="docutils literal notranslate"><span class="pre">SingleAnnotatorWrapper</span></code>.</p></li>
+<li><p>A greedy strategy computes the utilities in a separate function and uses
+<code class="docutils literal notranslate"><span class="pre">simple_batch</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code> to select the batch.</p></li>
+</ul>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/pool/multiannotator/tests</span></code> and use
+<code class="docutils literal notranslate"><span class="pre">unittest.TestCase</span></code>. Test the constructor and query parameters explicitly
+and keep the query-result contract for sample–annotator pairs covered by the
+existing neighboring tests.</p>
+</section>
+</section>
+<section id="budget-managers">
+<h2>Budget Managers<a class="headerlink" href="#budget-managers" title="Link to this heading">#</a></h2>
+<p>Budget managers live in <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/budgetmanager/</span></code>, inherit from
+<a class="reference internal" href="../generated/api/skactiveml.base.BudgetManager.html#skactiveml.base.BudgetManager" title="skactiveml.base.BudgetManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">BudgetManager</span></code></a>, and implement <code class="docutils literal notranslate"><span class="pre">__init__</span></code>,
+<code class="docutils literal notranslate"><span class="pre">query_by_utility</span></code>, and <code class="docutils literal notranslate"><span class="pre">update</span></code>. Stream strategies use them as the
+previous section describes.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">query_by_utility</span></code> takes the candidates’ <code class="docutils literal notranslate"><span class="pre">utilities</span></code> from the query
+strategy and returns the indices of the candidates to query as a list. It
+checks the <code class="docutils literal notranslate"><span class="pre">utilities</span></code> and the <code class="docutils literal notranslate"><span class="pre">budget</span></code> with <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update</span></code> takes the <code class="docutils literal notranslate"><span class="pre">candidates</span></code> and the <code class="docutils literal notranslate"><span class="pre">queried_indices</span></code> and
+advances the state, as the <code class="docutils literal notranslate"><span class="pre">update</span></code> of a query strategy does. Before it
+changes the state, it checks them with <code class="docutils literal notranslate"><span class="pre">_validate_budget_update</span></code> from
+<code class="docutils literal notranslate"><span class="pre">skactiveml/utils/_validation.py</span></code>, without <code class="docutils literal notranslate"><span class="pre">check_array</span></code>, and validates
+the <code class="docutils literal notranslate"><span class="pre">budget</span></code> with <code class="docutils literal notranslate"><span class="pre">self._validate_data(np.array([]))</span></code>. Some budget
+managers take more arguments, such as the
+<code class="docutils literal notranslate"><span class="pre">utilities</span></code> of <code class="docutils literal notranslate"><span class="pre">BalancedIncrementalQuantileFilter</span></code>.</p></li>
+<li><p>Both <code class="docutils literal notranslate"><span class="pre">query_by_utility</span></code> and <code class="docutils literal notranslate"><span class="pre">update</span></code> create the state needed for
+querying when called first. After that, <code class="docutils literal notranslate"><span class="pre">query_by_utility</span></code> leaves the
+acquisition state unchanged, including counters, thresholds, histories,
+and the random state. Repeated queries with the same utilities and
+parameters return the same indices until <code class="docutils literal notranslate"><span class="pre">update</span></code> advances the state.</p></li>
+</ul>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/stream/budgetmanager/tests</span></code> and reuse
+<code class="docutils literal notranslate"><span class="pre">TemplateBudgetManager</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_budget_manager</span></code>.
+Set <code class="docutils literal notranslate"><span class="pre">bm_class</span></code>, <code class="docutils literal notranslate"><span class="pre">init_default_params</span></code>, and <code class="docutils literal notranslate"><span class="pre">query_by_utility_params</span></code> in
+the template setup. Then override <code class="docutils literal notranslate"><span class="pre">test_query_by_utility</span></code>, which calls the
+template’s test with the <code class="docutils literal notranslate"><span class="pre">expected_output</span></code> of the budget manager. The
+template checks the state contract for both initialization paths.</p>
+</section>
+<section id="classifiers">
+<h2>Classifiers<a class="headerlink" href="#classifiers" title="Link to this heading">#</a></h2>
+<p>Classifiers live in <code class="docutils literal notranslate"><span class="pre">skactiveml.classifier</span></code>, and classifiers that learn from
+multiple annotators in <code class="docutils literal notranslate"><span class="pre">skactiveml.classifier.multiannotator</span></code>. They inherit
+from <a class="reference internal" href="../generated/api/skactiveml.base.SkactivemlClassifier.html#skactiveml.base.SkactivemlClassifier" title="skactiveml.base.SkactivemlClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">SkactivemlClassifier</span></code></a> and implement
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, <code class="docutils literal notranslate"><span class="pre">fit</span></code>, <code class="docutils literal notranslate"><span class="pre">predict_proba</span></code>, and, if needed, <code class="docutils literal notranslate"><span class="pre">predict</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ParzenWindowClassifier</span></code> shows the complete flow.</p>
+<ul class="simple">
+<li><p>Use the standard parameter names <code class="docutils literal notranslate"><span class="pre">classes</span></code>, <code class="docutils literal notranslate"><span class="pre">missing_label</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cost_matrix</span></code>, which requires <code class="docutils literal notranslate"><span class="pre">classes</span></code>, and <code class="docutils literal notranslate"><span class="pre">random_state</span></code>. Only
+classifiers that support multi-label classification take <code class="docutils literal notranslate"><span class="pre">target_type</span></code>,
+as <a class="reference internal" href="../label_formats/multilabel.html"><span class="doc">Multi-label Classification</span></a> describes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fit</span></code> takes <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> with <code class="docutils literal notranslate"><span class="pre">missing_label</span></code> for missing labels, and
+optionally <code class="docutils literal notranslate"><span class="pre">sample_weight</span></code> with the shape of <code class="docutils literal notranslate"><span class="pre">y</span></code>. <code class="docutils literal notranslate"><span class="pre">y</span></code> has the shape
+<code class="docutils literal notranslate"><span class="pre">(n_samples,)</span></code> for single-output classification and
+<code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_outputs)</span></code> for multi-label classification. Multi-annotator
+classifiers expect <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_annotators)</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">fit</span></code>, use <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> to check the standard parameters of
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code> and <code class="docutils literal notranslate"><span class="pre">fit</span></code>. It returns the labels encoded as class indices,
+with <code class="docutils literal notranslate"><span class="pre">-1</span></code> for missing labels, and sets <code class="docutils literal notranslate"><span class="pre">classes_</span></code>, <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cost_matrix_</span></code>, and <code class="docutils literal notranslate"><span class="pre">random_state_</span></code>. If <code class="docutils literal notranslate"><span class="pre">classes</span></code> is given, the
+classifier can be fitted on samples that all have missing labels. It then
+predicts uniform class-membership probabilities. Handle missing labels in
+all other cases too.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">predict_proba</span></code>, check that the classifier is fitted and check the
+number of features with <code class="docutils literal notranslate"><span class="pre">check_n_features</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code>. A
+<a class="reference internal" href="../generated/api/skactiveml.base.ClassFrequencyEstimator.html#skactiveml.base.ClassFrequencyEstimator" title="skactiveml.base.ClassFrequencyEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassFrequencyEstimator</span></code></a> inherits
+<code class="docutils literal notranslate"><span class="pre">predict_proba</span></code> and implements <code class="docutils literal notranslate"><span class="pre">predict_freq</span></code> instead.</p></li>
+<li><p>The base class implements <code class="docutils literal notranslate"><span class="pre">predict</span></code> through <code class="docutils literal notranslate"><span class="pre">predict_proba</span></code> and
+<code class="docutils literal notranslate"><span class="pre">score</span></code> as the mean accuracy. An override of <code class="docutils literal notranslate"><span class="pre">predict</span></code> must handle
+imbalanced costs and missing labels. An override of <code class="docutils literal notranslate"><span class="pre">score</span></code> checks its
+parameters and that the classifier is fitted.</p></li>
+</ul>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/classifier/tests</span></code> and reuse a template from
+<code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_estimator</span></code>: <code class="docutils literal notranslate"><span class="pre">TemplateSkactivemlClassifier</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">TemplateClassFrequencyEstimator</span></code> for a <code class="docutils literal notranslate"><span class="pre">ClassFrequencyEstimator</span></code>. Set
+<code class="docutils literal notranslate"><span class="pre">estimator_class</span></code>, <code class="docutils literal notranslate"><span class="pre">init_default_params</span></code>, <code class="docutils literal notranslate"><span class="pre">fit_default_params</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">predict_default_params</span></code> in the template setup, then adjust the generated
+tests as needed. The tests of multi-annotator classifiers live in
+<code class="docutils literal notranslate"><span class="pre">skactiveml/classifier/multiannotator/tests</span></code>. They combine
+<code class="docutils literal notranslate"><span class="pre">TemplateMultiAnnotatorClassifier</span></code> with <code class="docutils literal notranslate"><span class="pre">TemplateEstimator</span></code> and also set
+<code class="docutils literal notranslate"><span class="pre">target_contract_estimator_factory</span></code> and <code class="docutils literal notranslate"><span class="pre">target_contract_fit_params</span></code> in
+<code class="docutils literal notranslate"><span class="pre">setUp</span></code>.</p>
+</section>
+<section id="regressors">
+<h2>Regressors<a class="headerlink" href="#regressors" title="Link to this heading">#</a></h2>
+<p>Regressors live in <code class="docutils literal notranslate"><span class="pre">skactiveml.regressor</span></code>. They inherit from
+<a class="reference internal" href="../generated/api/skactiveml.base.SkactivemlRegressor.html#skactiveml.base.SkactivemlRegressor" title="skactiveml.base.SkactivemlRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SkactivemlRegressor</span></code></a> and implement <code class="docutils literal notranslate"><span class="pre">__init__</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fit</span></code>, and <code class="docutils literal notranslate"><span class="pre">predict</span></code>.</p>
+<ul class="simple">
+<li><p>Use the standard parameter names <code class="docutils literal notranslate"><span class="pre">missing_label</span></code> and <code class="docutils literal notranslate"><span class="pre">random_state</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fit</span></code> takes <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> of shape <code class="docutils literal notranslate"><span class="pre">(n_samples,)</span></code> with <code class="docutils literal notranslate"><span class="pre">missing_label</span></code>
+for missing labels, and optionally <code class="docutils literal notranslate"><span class="pre">sample_weight</span></code> with the shape of
+<code class="docutils literal notranslate"><span class="pre">y</span></code>. Regressors reject labels with several columns.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">fit</span></code>, use <code class="docutils literal notranslate"><span class="pre">self._validate_data</span></code> to check the standard parameters of
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code> and <code class="docutils literal notranslate"><span class="pre">fit</span></code>. A regressor fitted on samples that all have
+missing labels predicts zero. Handle missing labels in all other cases too.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">predict</span></code>, check that the regressor is fitted and check the number of
+features with <code class="docutils literal notranslate"><span class="pre">check_n_features</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.utils</span></code>. <code class="docutils literal notranslate"><span class="pre">predict</span></code>
+returns an array of shape <code class="docutils literal notranslate"><span class="pre">(n_samples,)</span></code>. A
+<a class="reference internal" href="../generated/api/skactiveml.base.ProbabilisticRegressor.html#skactiveml.base.ProbabilisticRegressor" title="skactiveml.base.ProbabilisticRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilisticRegressor</span></code></a> inherits <code class="docutils literal notranslate"><span class="pre">predict</span></code> and
+implements <code class="docutils literal notranslate"><span class="pre">predict_target_distribution</span></code> instead.</p></li>
+<li><p>The base class implements <code class="docutils literal notranslate"><span class="pre">score</span></code> as the R² score. An override checks its
+parameters and that the regressor is fitted.</p></li>
+</ul>
+<p>The tests live in <code class="docutils literal notranslate"><span class="pre">skactiveml/regressor/tests</span></code> and reuse
+<code class="docutils literal notranslate"><span class="pre">TemplateSkactivemlRegressor</span></code> from <code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_estimator</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">TemplateProbabilisticRegressor</span></code> for a <code class="docutils literal notranslate"><span class="pre">ProbabilisticRegressor</span></code>.
+Set <code class="docutils literal notranslate"><span class="pre">estimator_class</span></code>, <code class="docutils literal notranslate"><span class="pre">init_default_params</span></code>, <code class="docutils literal notranslate"><span class="pre">fit_default_params</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">predict_default_params</span></code> in the template setup, then adjust the generated
+tests as needed.</p>
+</section>
+<section id="testing-and-code-coverage">
+<span id="contributing-testing"></span><h2>Testing and Code Coverage<a class="headerlink" href="#testing-and-code-coverage" title="Link to this heading">#</a></h2>
+<p>CI requires that the tests cover every line of <code class="docutils literal notranslate"><span class="pre">skactiveml</span></code>, both with the
+oldest supported and with the newest available versions of the optional
+dependencies. Code that depends on a library version must be covered under
+both. To list the lines that the tests miss, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span><span class="w"> </span>--cov-report<span class="o">=</span>term-missing:skip-covered
+</pre></div>
+</div>
+<p>CI checks this coverage with the optional dependencies, PyTorch, and a Java
+runtime installed. Without the optional dependencies, the tests leave out the
+skorch, River, and CapyMOA integrations, so check that the lines you changed
+are covered and let CI check the rest. The coverage of the published branches
+is on <a class="reference external" href="https://app.codecov.io/gh/scikit-activeml/scikit-activeml">Codecov</a>.</p>
+<p>Keep test helpers in the narrowest module that owns them. A helper used by one
+test module stays in that module. Put broadly reused assertions and fixture
+helpers in <code class="docutils literal notranslate"><span class="pre">skactiveml.tests.utils</span></code>. Put inherited query-strategy contract
+behavior in <code class="docutils literal notranslate"><span class="pre">skactiveml.tests.template_query_strategy</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../contributing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Contributing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="documentation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Documentation and Examples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-coding-conventions">General Coding Conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-component">Adding a Component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-helpers-live">Where Helpers Live</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target-semantics-and-compatibility">Target Semantics and Compatibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-strategies">Query Strategies</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#criteria-for-new-query-strategies">Criteria for New Query Strategies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-annotator-pool-based-query-strategies">Single-annotator Pool-based Query Strategies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-annotator-stream-based-query-strategies">Single-annotator Stream-based Query Strategies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-annotator-pool-based-query-strategies">Multi-annotator Pool-based Query Strategies</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#budget-managers">Budget Managers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifiers">Classifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regressors">Regressors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-and-code-coverage">Testing and Code Coverage</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/contributing/components.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

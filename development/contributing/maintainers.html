@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Maintainer Notes &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'contributing/maintainers';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/contributing/maintainers.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Licenses" href="../licenses.html" />
+    <link rel="prev" title="Documentation and Examples" href="documentation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="components.html">Developing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation.html">Documentation and Examples</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Maintainer Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../contributing.html" class="nav-link">Contributing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Maintainer Notes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="maintainer-notes">
+<h1>Maintainer Notes<a class="headerlink" href="#maintainer-notes" title="Link to this heading">#</a></h1>
+<p>These notes describe the parts of the build and release process that most
+contributions do not touch.</p>
+<section id="documentation-generator">
+<span id="contributing-generator"></span><h2>Documentation Generator<a class="headerlink" href="#documentation-generator" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code> calls the functions in <code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate.py</span></code> before
+Sphinx reads the sources. They write the API reference, the example scripts
+from the JSON entries, the Visualizations pages, the Strategy Overview, the
+tutorial pages with their Colab copies, and a copy of the README for the start
+page to <code class="docutils literal notranslate"><span class="pre">docs/generated/</span></code>. They also write the version switcher to
+<code class="docutils literal notranslate"><span class="pre">docs/_static/switcher.json</span></code>.</p>
+<ul class="simple">
+<li><p>The Visualizations pages come from <code class="docutils literal notranslate"><span class="pre">visualizations.rst.jinja</span></code> and
+<code class="docutils literal notranslate"><span class="pre">visualization_section.rst.jinja</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_templates/</span></code>, which share the
+macros in <code class="docutils literal notranslate"><span class="pre">visualization_macros.rst.jinja</span></code>. The legend of each group comes
+from <code class="docutils literal notranslate"><span class="pre">VISUALIZATION_LEGENDS</span></code> in
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/visualization_legends.py</span></code>. The build shows it on these
+pages and between each example’s code and its animation.</p></li>
+<li><p>The Strategy Overview notes that the target types of <code class="docutils literal notranslate"><span class="pre">SubSamplingWrapper</span></code>
+and <code class="docutils literal notranslate"><span class="pre">ParallelUtilityEstimationWrapper</span></code> depend on the wrapped strategy.
+The batch selection of <code class="docutils literal notranslate"><span class="pre">SubSamplingWrapper</span></code> does too.
+<code class="docutils literal notranslate"><span class="pre">get_strategy_metadata</span></code> and <code class="docutils literal notranslate"><span class="pre">json_data_to_strategy_table</span></code> in
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate.py</span></code> name these wrappers. Add a new generic
+wrapper there.</p></li>
+<li><p>The filter groups of the Strategy Overview come from <code class="docutils literal notranslate"><span class="pre">OVERVIEW_FILTERS</span></code> in
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate.py</span></code>. <code class="docutils literal notranslate"><span class="pre">docs/_static/filter_examples.js</span></code> matches
+each group against the metadata of the entries, so a new group needs a rule
+there too.
+Each option shows a pictogram from <code class="docutils literal notranslate"><span class="pre">docs/_static/strategy_filters/</span></code>. The
+README figure <code class="docutils literal notranslate"><span class="pre">docs/logos/query-strategy-properties.svg</span></code> repeats these
+pictograms, so update it together with them.</p></li>
+<li><p>After the build, <code class="docutils literal notranslate"><span class="pre">docs/_ext/copy_sphinx_gallery_notebooks.py</span></code> prepares the
+example notebooks offered for download. It renders their legends as HTML
+and replaces the final <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> cell with a player for the animation.
+Its copies for Colab in <code class="docutils literal notranslate"><span class="pre">generated/sphinx_gallery_notebooks/</span></code> of the
+build output also uncomment the installation command.</p></li>
+</ul>
+</section>
+<section id="readme">
+<h2>README<a class="headerlink" href="#readme" title="Link to this heading">#</a></h2>
+<p>The README is the project’s front page on GitHub and PyPI, and the start page
+of the documentation includes it.</p>
+<ul>
+<li><p>Its images use paths relative to the repository, such as
+<code class="docutils literal notranslate"><span class="pre">docs/logos/readme_pool.gif</span></code>, so that GitHub shows the images of the
+branch or tag a reader views. For PyPI,
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/clean_readme_for_pypi.py</span></code> turns them into raw GitHub URLs
+at the release tag. So commit changed images before you tag a release.
+For the documentation,
+<code class="docutils literal notranslate"><span class="pre">generate_documentation_readme</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate.py</span></code> maps
+them to the build’s own files and turns the links to the latest
+documentation into links within the build.</p></li>
+<li><p>PyPI cannot collapse the two code snippets of the animations. Between the
+<code class="docutils literal notranslate"><span class="pre">code_snippets_start</span></code> and <code class="docutils literal notranslate"><span class="pre">code_snippets_end</span></code> markers,
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/clean_readme_for_pypi.py</span></code> replaces them with links named
+by their summaries, which lead to the README on GitHub at the release tag.</p></li>
+<li><p>The two animations come from <code class="docutils literal notranslate"><span class="pre">docs/readme_pool.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">docs/readme_stream.py</span></code>. Each script runs the README’s code snippet with
+added plotting code, so that the animation shows the snippet’s run. When a
+snippet changes, change its script in the same way. The scripts need the
+packages of the README’s installation commands: PyTorch, torchvision, the
+<code class="docutils literal notranslate"><span class="pre">opt</span></code> extra, datasets, sentence-transformers, and transformers. They
+download datasets and models from Hugging Face, and a GPU makes them fast.
+Run them from <code class="docutils literal notranslate"><span class="pre">docs/</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>docs
+python<span class="w"> </span>readme_pool.py
+python<span class="w"> </span>readme_stream.py
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="releases">
+<span id="contributing-releases"></span><h2>Releases<a class="headerlink" href="#releases" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">master</span></code> holds the latest release, and <code class="docutils literal notranslate"><span class="pre">development</span></code> collects the changes
+for the next one. The changelog is the
+<a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml/releases">Releases page</a>.
+To publish a release from <code class="docutils literal notranslate"><span class="pre">development</span></code>:</p>
+<ol class="arabic">
+<li><p>On <code class="docutils literal notranslate"><span class="pre">development</span></code>, merge the open dependabot pull requests, which raise
+the caps in <code class="docutils literal notranslate"><span class="pre">requirements_max.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">requirements_opt_max.txt</span></code>.
+Update the <code class="docutils literal notranslate"><span class="pre">version</span></code> in <code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code> and <code class="docutils literal notranslate"><span class="pre">__version__</span></code> in
+<code class="docutils literal notranslate"><span class="pre">skactiveml/__init__.py</span></code>. If the authors change, update
+<code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code>, the <code class="docutils literal notranslate"><span class="pre">author</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>, and the citation in
+the README together.</p></li>
+<li><p>Check the package that PyPI will receive. These commands write
+<code class="docutils literal notranslate"><span class="pre">README-pypi.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">dist/</span></code>, which you delete afterwards:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+python<span class="w"> </span>docs/_scripts/clean_readme_for_pypi.py<span class="w"> </span>README.rst<span class="w"> </span>README-pypi.rst
+python<span class="w"> </span>-m<span class="w"> </span>build
+twine<span class="w"> </span>check<span class="w"> </span>dist/*
+</pre></div>
+</div>
+</li>
+<li><p>Merge <code class="docutils literal notranslate"><span class="pre">development</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code> and wait until the checks of the
+merge commit pass.</p></li>
+<li><p>Draft a release on GitHub with <code class="docutils literal notranslate"><span class="pre">master</span></code> as its target. Create the tag
+<code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> in the release form, without a prefix such as <code class="docutils literal notranslate"><span class="pre">v</span></code> or a suffix
+such as <code class="docutils literal notranslate"><span class="pre">rc1</span></code>. Write the release notes as described below. Publish the
+release, not as a pre-release, as soon as the checks pass, and push
+nothing else to <code class="docutils literal notranslate"><span class="pre">master</span></code> until the documentation build has cloned it.</p></li>
+<li><p>Merge <code class="docutils literal notranslate"><span class="pre">master</span></code> back into <code class="docutils literal notranslate"><span class="pre">development</span></code>, so that both branches contain
+the release.</p></li>
+<li><p>Check that the publishing run succeeded, that PyPI shows <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> with
+the README’s images, that the release workflow of the documentation
+repository succeeded, and that the version switcher lists <code class="docutils literal notranslate"><span class="pre">X.Y</span></code>.</p></li>
+</ol>
+<p>Start the release notes with <em>Generate release notes</em> in the release form,
+which lists the merged pull requests by their titles. Replace each title with
+the one-line release note of its pull request, and leave out the notes
+“None”. Group the notes by category, such as Bug Fixes, Documentation, and
+Requirements, and start with breaking changes. Credit the author and the pull
+request of each note, as the earlier releases do.</p>
+<p>A patch release can also start from <code class="docutils literal notranslate"><span class="pre">master</span></code>. Branch from <code class="docutils literal notranslate"><span class="pre">master</span></code>, add
+the fixes and update the versions as in step 1, and check the package as in
+step 2. Then merge the branch into <code class="docutils literal notranslate"><span class="pre">master</span></code> through a pull request, wait
+until the checks of the merge commit pass, and continue with step 4. Step 5
+brings the fixes into <code class="docutils literal notranslate"><span class="pre">development</span></code>. The documentation workflow always
+builds <code class="docutils literal notranslate"><span class="pre">master</span></code>, so it cannot publish the documentation of a patch release
+for an older version line.</p>
+<p>Publishing the release runs <code class="docutils literal notranslate"><span class="pre">.github/workflows/python-publish.yml</span></code>. It sets
+<code class="docutils literal notranslate"><span class="pre">__version__</span></code> from the tag, writes <code class="docutils literal notranslate"><span class="pre">README-pypi.rst</span></code> with the images
+pinned to the tag, and uploads the package to PyPI. PyPI accepts each version
+only once. If the run fails before the upload, rerun it instead of creating
+the release again. If a wrong package was uploaded, yank it on PyPI and
+publish a new version.</p>
+<p>Then the run asks the documentation repository
+<a class="reference external" href="https://github.com/scikit-activeml/scikit-activeml.github.io">scikit-activeml.github.io</a>
+to build the documentation of the release. Its workflow <code class="docutils literal notranslate"><span class="pre">release.yml</span></code>
+clones <code class="docutils literal notranslate"><span class="pre">master</span></code>, not the tag. The workflow names the documentation after
+the highest tag of the repository and deploys it to <code class="docutils literal notranslate"><span class="pre">latest</span></code> and to
+<code class="docutils literal notranslate"><span class="pre">X.Y</span></code>. It and the version switcher in <code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate.py</span></code> handle
+only lightweight tags of the form <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> with single-digit <code class="docutils literal notranslate"><span class="pre">Y</span></code> and <code class="docutils literal notranslate"><span class="pre">Z</span></code>.
+The release form creates lightweight tags.</p>
+<p>The workflows <code class="docutils literal notranslate"><span class="pre">main.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">development.yml</span></code> of the documentation
+repository rebuild <code class="docutils literal notranslate"><span class="pre">latest</span></code> from <code class="docutils literal notranslate"><span class="pre">master</span></code> and <code class="docutils literal notranslate"><span class="pre">development</span></code> from
+<code class="docutils literal notranslate"><span class="pre">development</span></code>. They run on the <code class="docutils literal notranslate"><span class="pre">repository_dispatch</span></code> events
+<code class="docutils literal notranslate"><span class="pre">build_docs_latest</span></code> and <code class="docutils literal notranslate"><span class="pre">build_docs_development</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">.github/workflows/main.yml</span></code> of this repository sends on each push to
+<code class="docutils literal notranslate"><span class="pre">master</span></code> or <code class="docutils literal notranslate"><span class="pre">development</span></code>, without waiting for the tests. <code class="docutils literal notranslate"><span class="pre">release.yml</span></code>
+runs on the event <code class="docutils literal notranslate"><span class="pre">release</span></code>. The deploy jobs of the three workflows share
+one concurrency group. When a deploy queues while another one waits, GitHub
+cancels the waiting one, so check the Actions tab of the documentation
+repository after merges and releases. To rebuild, rerun a run there, or send
+an event with a token that has write access to the documentation repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">REPO</span><span class="o">=</span>scikit-activeml/scikit-activeml.github.io
+curl<span class="w"> </span>--fail<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: token &lt;token&gt;"</span><span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.github.com/repos/<span class="nv">$REPO</span>/dispatches<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"event_type": "build_docs_development"}'</span>
+</pre></div>
+</div>
+<p>The workflows of this repository use three secrets:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PYPI_API_TOKEN</span></code> uploads the package to PyPI.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DOCS_PAT</span></code> sends the events to the documentation repository and needs
+write access to it. The workflows send the events without <code class="docutils literal notranslate"><span class="pre">--fail</span></code>, so
+an expired token leaves the runs green while the documentation stops
+updating.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CODECOV_TOKEN</span></code> uploads the coverage. A failed upload fails the run.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="documentation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Documentation and Examples</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../licenses.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Licenses</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-generator">Documentation Generator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#readme">README</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#releases">Releases</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/contributing/maintainers.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

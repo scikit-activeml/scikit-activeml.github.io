@@ -1,0 +1,516 @@
+#################
+Strategy Overview
+#################
+
+Each table entry is a query strategy, a variant, or a wrapped configuration. Its API class links to the API reference and to examples that use the class. The :doc:`Concepts </concepts>` page defines the learning setting: task, target type, and annotation type. Two further properties describe how a strategy selects samples:
+
+* **Selection principle:** informativeness-based strategies select samples for which the model is uncertain. Representativeness-based strategies select samples that represent the data distribution, for example via clustering or density estimation. Hybrid strategies combine both. Baselines, such as random sampling, serve as reference points. Wrappers take the principle of the strategy they wrap.
+* **Pool batching:** top-k batches contain the samples with the highest utilities. Diverse batches also avoid redundant samples. Random batches select samples at random. A few strategies select one sample per query. Stream strategies decide for each arriving sample instead.
+
+The :doc:`Visualizations </generated/sphinx_gallery_examples/index>` catalog groups examples by the setup they demonstrate.
+
+.. raw:: html
+
+   <section id="strategy-filters" class="strategy-filters strategy-filters-collapsed" aria-labelledby="strategy-filter-title" aria-describedby="strategy-filter-hint" hidden>
+     <div class="strategy-filter-header">
+       <h2 id="strategy-filter-title" class="strategy-filter-title">Filter Strategies</h2>
+       <button type="button" id="clear-strategy-filters" class="strategy-filter-button">Clear all</button>
+       <button type="button" id="toggle-strategy-filters" class="strategy-filter-button strategy-filter-toggle" aria-expanded="false" aria-controls="strategy-filter-body">Show filters</button>
+     </div>
+     <p id="strategy-filter-summary" class="strategy-filter-summary"></p>
+     <div id="strategy-filter-body" class="strategy-filter-body">
+       <p id="strategy-filter-hint" class="strategy-filter-hint">Choose your intended setup, or leave a group on Any. Pool batching options apply to pool strategies. With multiple annotators, a batch contains sample–annotator pairs. Dimmed options match no entries together with your other choices.</p>
+       <span id="strategy-filter-empty-note" hidden>Matches no entries together with your other choices.</span>
+       <fieldset class="strategy-filter-group" data-filter="task">
+         <legend>Task</legend>
+         <div class="strategy-filter-options">
+           <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-task-any">
+             <input type="radio" name="strategy-task" id="strategy-filter-task-any" value="" checked>
+             <span>Any</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-task-classification">
+             <input type="radio" name="strategy-task" id="strategy-filter-task-classification" value="classification">
+             <img class="dark-light" src="../_static/strategy_filters/task-classification.svg" alt="" width="120" height="64">
+             <span>Classification</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-task-regression">
+             <input type="radio" name="strategy-task" id="strategy-filter-task-regression" value="regression">
+             <img class="dark-light" src="../_static/strategy_filters/task-regression.svg" alt="" width="120" height="64">
+             <span>Regression</span>
+           </label>
+         </div>
+       </fieldset>
+       <fieldset class="strategy-filter-group" data-filter="target">
+         <legend>Target Type</legend>
+         <div class="strategy-filter-options">
+           <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-target-any">
+             <input type="radio" name="strategy-target" id="strategy-filter-target-any" value="" checked>
+             <span>Any</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-target-single-output">
+             <input type="radio" name="strategy-target" id="strategy-filter-target-single-output" value="single-output">
+             <img class="dark-light" src="../_static/strategy_filters/target-single-output.svg" alt="" width="120" height="64">
+             <span>Single-output</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-target-multi-label">
+             <input type="radio" name="strategy-target" id="strategy-filter-target-multi-label" value="multi-label">
+             <img class="dark-light" src="../_static/strategy_filters/target-multi-label.svg" alt="" width="120" height="64">
+             <span>Multi-label</span>
+           </label>
+         </div>
+       </fieldset>
+       <fieldset class="strategy-filter-group" data-filter="annotators">
+         <legend>Annotation Type</legend>
+         <div class="strategy-filter-options">
+           <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-annotators-any">
+             <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-any" value="" checked>
+             <span>Any</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-annotators-single-annotator">
+             <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-single-annotator" value="single-annotator">
+             <img class="dark-light" src="../_static/strategy_filters/annotators-single.svg" alt="" width="120" height="64">
+             <span>Single annotator</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-annotators-multi-annotator">
+             <input type="radio" name="strategy-annotators" id="strategy-filter-annotators-multi-annotator" value="multi-annotator">
+             <img class="dark-light" src="../_static/strategy_filters/annotators-multi.svg" alt="" width="120" height="64">
+             <span>Multiple annotators</span>
+           </label>
+         </div>
+       </fieldset>
+       <fieldset class="strategy-filter-group" data-filter="principle">
+         <legend>Selection Principle</legend>
+         <div class="strategy-filter-options">
+           <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-principle-any">
+             <input type="radio" name="strategy-principle" id="strategy-filter-principle-any" value="" checked>
+             <span>Any</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-principle-informativeness">
+             <input type="radio" name="strategy-principle" id="strategy-filter-principle-informativeness" value="informativeness">
+             <img class="dark-light" src="../_static/strategy_filters/principle-informativeness.svg" alt="" width="120" height="64">
+             <span>Informa&shy;tiveness</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-principle-representativeness">
+             <input type="radio" name="strategy-principle" id="strategy-filter-principle-representativeness" value="representativeness">
+             <img class="dark-light" src="../_static/strategy_filters/principle-representativeness.svg" alt="" width="120" height="64">
+             <span>Representa&shy;tiveness</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-principle-hybrid">
+             <input type="radio" name="strategy-principle" id="strategy-filter-principle-hybrid" value="hybrid">
+             <img class="dark-light" src="../_static/strategy_filters/principle-hybrid.svg" alt="" width="120" height="64">
+             <span>Hybrid</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-principle-baseline">
+             <input type="radio" name="strategy-principle" id="strategy-filter-principle-baseline" value="baseline">
+             <img class="dark-light" src="../_static/strategy_filters/principle-baseline.svg" alt="" width="120" height="64">
+             <span>Baseline</span>
+           </label>
+         </div>
+       </fieldset>
+       <fieldset class="strategy-filter-group" data-filter="batch">
+         <legend>Pool Batching</legend>
+         <div class="strategy-filter-options">
+           <label class="strategy-filter-option strategy-filter-any" for="strategy-filter-batch-any">
+             <input type="radio" name="strategy-batch" id="strategy-filter-batch-any" value="" checked>
+             <span>Any</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-batch-top-k-batch">
+             <input type="radio" name="strategy-batch" id="strategy-filter-batch-top-k-batch" value="top-k-batch">
+             <img class="dark-light" src="../_static/strategy_filters/batch-top-k.svg" alt="" width="120" height="64">
+             <span>Top-k</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-batch-diverse-batch">
+             <input type="radio" name="strategy-batch" id="strategy-filter-batch-diverse-batch" value="diverse-batch">
+             <img class="dark-light" src="../_static/strategy_filters/batch-diverse.svg" alt="" width="120" height="64">
+             <span>Diverse</span>
+           </label>
+           <label class="strategy-filter-option" for="strategy-filter-batch-random-batch">
+             <input type="radio" name="strategy-batch" id="strategy-filter-batch-random-batch" value="random-batch">
+             <img class="dark-light" src="../_static/strategy_filters/batch-random.svg" alt="" width="120" height="64">
+             <span>Random</span>
+           </label>
+         </div>
+       </fieldset>
+     </div>
+     <p id="tag-filter-status" class="strategy-filter-status" role="status" aria-atomic="true"></p>
+   </section>
+
+.. raw:: html
+
+   <span id="pool-based-al-strategies"></span>
+   <span id="classification"></span>
+   <span id="baseline"></span>
+   <span id="hybrid"></span>
+   <span id="informativeness"></span>
+   <span id="representativeness"></span>
+   <span id="wrapper"></span>
+   <span id="regression"></span>
+   <span id="pool-based-al-strategies-for-regression"></span>
+   <span id="multi-annotator-learning"></span>
+   <span id="pool-based-al-strategies-for-mulitple-annotators"></span>
+
+Pool-based Active Learning
+--------------------------
+
+.. list-table:: 
+   :header-rows: 1
+   :class: strategy-table stacked-table
+   :widths: 30 19 1 36 14
+
+   * - Method
+     - API class
+     - Filter data
+     - Properties
+     - Reference
+   * - Active Learning with Cost Embedding (ALCE)
+     - :doc:`CostEmbeddingAL </generated/api/skactiveml.pool.CostEmbeddingAL>`
+     - ``{"api_class": "skactiveml.pool.CostEmbeddingAL", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`huang2016novel`
+   * - Batch Active Learning by Diverse Gradient Embedding (BADGE)
+     - :doc:`Badge </generated/api/skactiveml.pool.Badge>`
+     - ``{"api_class": "skactiveml.pool.Badge", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`ash2020deep`
+   * - Batch Bayesian Active Learning by Disagreement (BatchBALD)
+     - :doc:`BatchBALD </generated/api/skactiveml.pool.BatchBALD>`
+     - ``{"api_class": "skactiveml.pool.BatchBALD", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`houlsby2011bayesian`, :footcite:t:`kirsch2019batchbald`
+   * - Batch Density-Diversity-Distribution-Distance Sampling (Batch4DS)
+     - :doc:`FourDs </generated/api/skactiveml.pool.FourDs>`
+     - ``{"api_class": "skactiveml.pool.FourDs", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`reitmaier2013let`
+   * - Bayesian Active Learning by Disagreement (BALD)
+     - :doc:`GreedyBALD </generated/api/skactiveml.pool.GreedyBALD>`
+     - ``{"api_class": "skactiveml.pool.GreedyBALD", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`houlsby2011bayesian`
+   * - Clustering Uncertainty-weighted Embeddings (CLUE)
+     - :doc:`Clue </generated/api/skactiveml.pool.Clue>`
+     - ``{"api_class": "skactiveml.pool.Clue", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`prabhu2021active`
+   * - Contrastive Active Learning (CAL)
+     - :doc:`ContrastiveAL </generated/api/skactiveml.pool.ContrastiveAL>`
+     - ``{"api_class": "skactiveml.pool.ContrastiveAL", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`margatina2021active`
+   * - Core Set
+     - :doc:`CoreSet </generated/api/skactiveml.pool.CoreSet>`
+     - ``{"api_class": "skactiveml.pool.CoreSet", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`sener2018active`
+   * - Core Set + Greedy Selection
+     - :doc:`SingleAnnotatorWrapper </generated/api/skactiveml.pool.multiannotator.SingleAnnotatorWrapper>`
+     - ``{"api_class": "skactiveml.pool.multiannotator.SingleAnnotatorWrapper", "capabilities": [["classification", "single-output", "multi-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multiple annotators` :bdg:`Diverse batch`
+     - :footcite:t:`sener2018active`
+   * - Density-Diversity-Distribution-Distance Sampling (4DS)
+     - :doc:`FourDs </generated/api/skactiveml.pool.FourDs>`
+     - ``{"api_class": "skactiveml.pool.FourDs", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`reitmaier2013let`
+   * - Density-weighted Uncertainty Sampling (DWUS)
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`donmez2007dual`
+   * - Discriminative Active Learning (DAL)
+     - :doc:`DiscriminativeAL </generated/api/skactiveml.pool.DiscriminativeAL>`
+     - ``{"api_class": "skactiveml.pool.DiscriminativeAL", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`gissin2019discriminative`
+   * - Dropout Query (DropQuery)
+     - :doc:`DropQuery </generated/api/skactiveml.pool.DropQuery>`
+     - ``{"api_class": "skactiveml.pool.DropQuery", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`gupte2024revisiting`
+   * - Dual Strategy for Active Learning (DUAL)
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["single-sample"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Single-sample only`
+       
+       The DUAL recipe selects one sample per cycle.
+     - :footcite:t:`donmez2007dual`
+   * - Epistemic Uncertainty Sampling (EpisUS)
+     - :doc:`EpistemicUncertaintySampling </generated/api/skactiveml.pool.EpistemicUncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.EpistemicUncertaintySampling", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`nguyen2019epistemic`
+   * - Expected Model Change
+     - :doc:`ExpectedModelChangeMaximization </generated/api/skactiveml.pool.ExpectedModelChangeMaximization>`
+     - ``{"api_class": "skactiveml.pool.ExpectedModelChangeMaximization", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`cai2013maximizing`
+   * - Expected Model Output Change
+     - :doc:`ExpectedModelOutputChange </generated/api/skactiveml.pool.ExpectedModelOutputChange>`
+     - ``{"api_class": "skactiveml.pool.ExpectedModelOutputChange", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`kading2018active`
+   * - Expected Model Variance Reduction
+     - :doc:`ExpectedModelVarianceReduction </generated/api/skactiveml.pool.ExpectedModelVarianceReduction>`
+     - ``{"api_class": "skactiveml.pool.ExpectedModelVarianceReduction", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`cohn1996active`
+   * - Fast Active Learning by Contrastive UNcertainty (FALCUN)
+     - :doc:`Falcun </generated/api/skactiveml.pool.Falcun>`
+     - ``{"api_class": "skactiveml.pool.Falcun", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`gilhuber2024falcun`
+   * - Greedy Sampling on the Feature Space (GSx)
+     - :doc:`GreedySamplingX </generated/api/skactiveml.pool.GreedySamplingX>`
+     - ``{"api_class": "skactiveml.pool.GreedySamplingX", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`wu2019active`
+   * - Greedy Sampling on the Target Space (GSy)
+     - :doc:`GreedySamplingTarget </generated/api/skactiveml.pool.GreedySamplingTarget>`
+     - ``{"api_class": "skactiveml.pool.GreedySamplingTarget", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`wu2019active`
+   * - Improved Greedy Sampling (GSi)
+     - :doc:`GreedySamplingTarget </generated/api/skactiveml.pool.GreedySamplingTarget>`
+     - ``{"api_class": "skactiveml.pool.GreedySamplingTarget", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`wu2019active`
+   * - Interval Estimation Threshold
+     - :doc:`IntervalEstimationThreshold </generated/api/skactiveml.pool.multiannotator.IntervalEstimationThreshold>`
+     - ``{"api_class": "skactiveml.pool.multiannotator.IntervalEstimationThreshold", "capabilities": [["classification", "single-output", "multi-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multiple annotators` :bdg:`Top-k batch`
+     - :footcite:t:`donmez2009efficiently`
+   * - Label Cardinality Inconsistency (LCI)
+     - :doc:`LabelCardinalityInconsistency </generated/api/skactiveml.pool.LabelCardinalityInconsistency>`
+     - ``{"api_class": "skactiveml.pool.LabelCardinalityInconsistency", "capabilities": [["classification", "multi-label", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`wang2019multi`
+   * - MaxHerding
+     - :doc:`MaxHerding </generated/api/skactiveml.pool.MaxHerding>`
+     - ``{"api_class": "skactiveml.pool.MaxHerding", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`bae2024generalized`
+   * - Maximum Loss Reduction with Maximal Confidence (MMC)
+     - :doc:`MaxLossReductionMaxConfidence </generated/api/skactiveml.pool.MaxLossReductionMaxConfidence>`
+     - ``{"api_class": "skactiveml.pool.MaxLossReductionMaxConfidence", "capabilities": [["classification", "multi-label", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`yang2009effective`
+   * - Monte-Carlo Expected Error Reduction (EER) with Log-Loss
+     - :doc:`MonteCarloEER </generated/api/skactiveml.pool.MonteCarloEER>`
+     - ``{"api_class": "skactiveml.pool.MonteCarloEER", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`roy2001toward`
+   * - Monte-Carlo Expected Error Reduction (EER) with Misclassification-Loss
+     - :doc:`MonteCarloEER </generated/api/skactiveml.pool.MonteCarloEER>`
+     - ``{"api_class": "skactiveml.pool.MonteCarloEER", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`roy2001toward`
+   * - Multi-class Probabilistic Active Learning (McPAL)
+     - :doc:`ProbabilisticAL </generated/api/skactiveml.pool.ProbabilisticAL>`
+     - ``{"api_class": "skactiveml.pool.ProbabilisticAL", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`kottke2016multi`
+   * - Parallel Utility Estimation Wrapper
+     - :doc:`ParallelUtilityEstimationWrapper </generated/api/skactiveml.pool.ParallelUtilityEstimationWrapper>`
+     - ``{"api_class": "skactiveml.pool.ParallelUtilityEstimationWrapper", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "wrapper", "batch": ["single-sample"], "conditional": true}``
+     - :bdg-secondary:`Wrapper` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Single-sample only`
+       
+       Target type support depends on wrapped strategy.
+     - 
+   * - Probability Coverage (ProbCover)
+     - :doc:`ProbCover </generated/api/skactiveml.pool.ProbCover>`
+     - ``{"api_class": "skactiveml.pool.ProbCover", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`yehuda2022active`
+   * - Query-by-Committee (QBC) with Empirical Variance
+     - :doc:`QueryByCommittee </generated/api/skactiveml.pool.QueryByCommittee>`
+     - ``{"api_class": "skactiveml.pool.QueryByCommittee", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`seung1992query`, :footcite:t:`burbidge2007active`
+   * - Query-by-Committee (QBC) with Kullback-Leibler Divergence
+     - :doc:`QueryByCommittee </generated/api/skactiveml.pool.QueryByCommittee>`
+     - ``{"api_class": "skactiveml.pool.QueryByCommittee", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`seung1992query`, :footcite:t:`mccallum1998employing`
+   * - Query-by-Committee (QBC) with Variation Ratios
+     - :doc:`QueryByCommittee </generated/api/skactiveml.pool.QueryByCommittee>`
+     - ``{"api_class": "skactiveml.pool.QueryByCommittee", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`seung1992query`, :footcite:t:`beluch2018power`
+   * - Query-by-Committee (QBC) with Vote Entropy
+     - :doc:`QueryByCommittee </generated/api/skactiveml.pool.QueryByCommittee>`
+     - ``{"api_class": "skactiveml.pool.QueryByCommittee", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`seung1992query`, :footcite:t:`engelson1996minimizing`
+   * - Querying Informative and Representative Examples (QUIRE)
+     - :doc:`Quire </generated/api/skactiveml.pool.Quire>`
+     - ``{"api_class": "skactiveml.pool.Quire", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`huang2010active`, :footcite:t:`huang2014active`
+   * - Random Sampling
+     - :doc:`RandomSampling </generated/api/skactiveml.pool.RandomSampling>`
+     - ``{"api_class": "skactiveml.pool.RandomSampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "baseline", "batch": ["random-batch"], "conditional": false}``
+     - :bdg-secondary:`Baseline` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Random batch`
+     - 
+   * - Random Sampling
+     - :doc:`SingleAnnotatorWrapper </generated/api/skactiveml.pool.multiannotator.SingleAnnotatorWrapper>`
+     - ``{"api_class": "skactiveml.pool.multiannotator.SingleAnnotatorWrapper", "capabilities": [["classification", "single-output", "multi-annotator"]], "principle": "baseline", "batch": ["random-batch"], "conditional": false}``
+     - :bdg-secondary:`Baseline` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multiple annotators` :bdg:`Random batch`
+     - 
+   * - Regression Based Kullback Leibler Divergence Maximization
+     - :doc:`KLDivergenceMaximization </generated/api/skactiveml.pool.KLDivergenceMaximization>`
+     - ``{"api_class": "skactiveml.pool.KLDivergenceMaximization", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`elreedy2019novel`
+   * - Regression Tree Based Active Learning (RT-AL) with Diversity Selection
+     - :doc:`RegressionTreeBasedAL </generated/api/skactiveml.pool.RegressionTreeBasedAL>`
+     - ``{"api_class": "skactiveml.pool.RegressionTreeBasedAL", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`jose2023regression`
+   * - Regression Tree Based Active Learning (RT-AL) with Random Selection
+     - :doc:`RegressionTreeBasedAL </generated/api/skactiveml.pool.RegressionTreeBasedAL>`
+     - ``{"api_class": "skactiveml.pool.RegressionTreeBasedAL", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["random-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Random batch`
+       
+       Random selection within tree leaves.
+     - :footcite:t:`jose2023regression`
+   * - Regression Tree Based Active Learning (RT-AL) with Representativity Selection
+     - :doc:`RegressionTreeBasedAL </generated/api/skactiveml.pool.RegressionTreeBasedAL>`
+     - ``{"api_class": "skactiveml.pool.RegressionTreeBasedAL", "capabilities": [["regression", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Regression` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`jose2023regression`
+   * - Sub-sampling Wrapper
+     - :doc:`SubSamplingWrapper </generated/api/skactiveml.pool.SubSamplingWrapper>`
+     - ``{"api_class": "skactiveml.pool.SubSamplingWrapper", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "wrapper", "batch": ["diverse-batch", "random-batch", "top-k-batch"], "conditional": true}``
+     - :bdg-secondary:`Wrapper` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator`
+       
+       Batch rule depends on wrapped strategy. Target type support depends on wrapped strategy.
+     - 
+   * - Typical Clustering (TypiClust)
+     - :doc:`TypiClust </generated/api/skactiveml.pool.TypiClust>`
+     - ``{"api_class": "skactiveml.pool.TypiClust", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "representativeness", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Representativeness` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`hacohen2022active`
+   * - Uncertainty Herding (UHerding)
+     - :doc:`UHerding </generated/api/skactiveml.pool.UHerding>`
+     - ``{"api_class": "skactiveml.pool.UHerding", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": ["diverse-batch"], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Diverse batch`
+     - :footcite:t:`bae2025uncertainty`
+   * - Uncertainty Sampling (US) with Entropy
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`settles2009active`
+   * - Uncertainty Sampling (US) with Least-Confidence
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`settles2009active`
+   * - Uncertainty Sampling (US) with Margin
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`settles2009active`
+   * - Uncertainty Sampling with Expected Average Precision (USAP)
+     - :doc:`UncertaintySampling </generated/api/skactiveml.pool.UncertaintySampling>`
+     - ``{"api_class": "skactiveml.pool.UncertaintySampling", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`wang2018uncertainty`
+   * - Value of Information (VOI)
+     - :doc:`ValueOfInformationEER </generated/api/skactiveml.pool.ValueOfInformationEER>`
+     - ``{"api_class": "skactiveml.pool.ValueOfInformationEER", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`kapoor2007selective`
+   * - Value of Information (VOI) on Labeled Samples
+     - :doc:`ValueOfInformationEER </generated/api/skactiveml.pool.ValueOfInformationEER>`
+     - ``{"api_class": "skactiveml.pool.ValueOfInformationEER", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`margineantu2005active`
+   * - Value of Information (VOI) on Unlabeled Samples
+     - :doc:`ValueOfInformationEER </generated/api/skactiveml.pool.ValueOfInformationEER>`
+     - ``{"api_class": "skactiveml.pool.ValueOfInformationEER", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": ["top-k-batch"], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator` :bdg:`Top-k batch`
+     - :footcite:t:`joshi2009multi`
+
+
+.. raw:: html
+
+   <span id="stream-based-al-strategies"></span>
+
+Stream-based Active Learning
+----------------------------
+
+.. list-table:: 
+   :header-rows: 1
+   :class: strategy-table stacked-table
+   :widths: 30 19 1 36 14
+
+   * - Method
+     - API class
+     - Filter data
+     - Properties
+     - Reference
+   * - Cognitive Dual-Query Strategy with Fixed-Uncertainty
+     - :doc:`CognitiveDualQueryStrategyFixUn </generated/api/skactiveml.stream.CognitiveDualQueryStrategyFixUn>`
+     - ``{"api_class": "skactiveml.stream.CognitiveDualQueryStrategyFixUn", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`liu2023active`
+   * - Cognitive Dual-Query Strategy with Random Sampling
+     - :doc:`CognitiveDualQueryStrategyRan </generated/api/skactiveml.stream.CognitiveDualQueryStrategyRan>`
+     - ``{"api_class": "skactiveml.stream.CognitiveDualQueryStrategyRan", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`liu2023active`
+   * - Cognitive Dual-Query Strategy with Randomized-Variable-Uncertainty
+     - :doc:`CognitiveDualQueryStrategyRanVarUn </generated/api/skactiveml.stream.CognitiveDualQueryStrategyRanVarUn>`
+     - ``{"api_class": "skactiveml.stream.CognitiveDualQueryStrategyRanVarUn", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`liu2023active`
+   * - Cognitive Dual-Query Strategy with Variable-Uncertainty
+     - :doc:`CognitiveDualQueryStrategyVarUn </generated/api/skactiveml.stream.CognitiveDualQueryStrategyVarUn>`
+     - ``{"api_class": "skactiveml.stream.CognitiveDualQueryStrategyVarUn", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`liu2023active`
+   * - Density Based Active Learning for Data Streams
+     - :doc:`StreamDensityBasedAL </generated/api/skactiveml.stream.StreamDensityBasedAL>`
+     - ``{"api_class": "skactiveml.stream.StreamDensityBasedAL", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`ienco2014high`
+   * - Fixed-Uncertainty
+     - :doc:`FixedUncertainty </generated/api/skactiveml.stream.FixedUncertainty>`
+     - ``{"api_class": "skactiveml.stream.FixedUncertainty", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`zliobaite2014active`
+   * - Periodic Sampling
+     - :doc:`PeriodicSampling </generated/api/skactiveml.stream.PeriodicSampling>`
+     - ``{"api_class": "skactiveml.stream.PeriodicSampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "baseline", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Baseline` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator`
+     - 
+   * - Probabilistic Active Learning in Datastreams
+     - :doc:`StreamProbabilisticAL </generated/api/skactiveml.stream.StreamProbabilisticAL>`
+     - ``{"api_class": "skactiveml.stream.StreamProbabilisticAL", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`kottke2015probalistic`
+   * - Randomized-Variable-Uncertainty
+     - :doc:`RandomVariableUncertainty </generated/api/skactiveml.stream.RandomVariableUncertainty>`
+     - ``{"api_class": "skactiveml.stream.RandomVariableUncertainty", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`zliobaite2014active`
+   * - Split
+     - :doc:`Split </generated/api/skactiveml.stream.Split>`
+     - ``{"api_class": "skactiveml.stream.Split", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "hybrid", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Hybrid` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`zliobaite2014active`
+   * - Stream Random Sampling
+     - :doc:`StreamRandomSampling </generated/api/skactiveml.stream.StreamRandomSampling>`
+     - ``{"api_class": "skactiveml.stream.StreamRandomSampling", "capabilities": [["classification", "multi-label", "single-annotator"], ["classification", "single-output", "single-annotator"], ["regression", "single-output", "single-annotator"]], "principle": "baseline", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Baseline` :bdg:`Classification` :bdg:`Regression` :bdg:`Single-output` :bdg:`Multi-label` :bdg:`Single annotator`
+     - 
+   * - Variable-Uncertainty
+     - :doc:`VariableUncertainty </generated/api/skactiveml.stream.VariableUncertainty>`
+     - ``{"api_class": "skactiveml.stream.VariableUncertainty", "capabilities": [["classification", "single-output", "single-annotator"]], "principle": "informativeness", "batch": [], "conditional": false}``
+     - :bdg-secondary:`Informativeness` :bdg:`Classification` :bdg:`Single-output` :bdg:`Single annotator`
+     - :footcite:t:`zliobaite2014active`
+
+
+References
+----------
+.. footbibliography::

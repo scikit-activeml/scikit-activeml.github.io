@@ -1,0 +1,168 @@
+
+
+.. _sphx_glr_generated_sphinx_gallery_examples_4-stream:
+
+
+Stream-based Active Learning: Classification
+============================================
+
+.. raw:: html
+
+   <span id="stream-based-al-strategies"></span>
+
+One annotator gives one class label per queried sample. Samples arrive in
+sequence, and the strategy decides within its budget whether to request each
+sample's label. The upper plot shows the arriving samples over time and the
+classifier's decision boundary. The middle plot shows each sample's utility
+and whether its label was queried. The lower plots compare the share of
+queried labels with the budget and show the test accuracy of this run.
+
+.. raw:: html
+
+   <div class="visualization-legend">
+   <p class="visualization-legend-title kicker">Legend</p>
+   <ul class="visualization-legend-items">
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmE3OGQ2Ii8+PC9zdmc+" width="32" height="20" alt="">Unlabeled sample of class 0</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWJhZjdhIi8+PC9zdmc+" width="32" height="20" alt="">Unlabeled sample of class 1</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iNC41IiBmaWxsPSIjMmE3OGQ2IiBzdHJva2U9IiMyMjI4MzIiLz48L3N2Zz4=" width="32" height="20" alt="">Labeled sample of class 0</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iNC41IiBmaWxsPSIjMWJhZjdhIiBzdHJva2U9IiMyMjI4MzIiLz48L3N2Zz4=" width="32" height="20" alt="">Labeled sample of class 1</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMCIgcj0iNyIgZmlsbD0iI2ViNjgzNCIgZmlsbC1vcGFjaXR5PSIwLjI4IiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Label queried since the previous frame</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTUgMTAgSDI3IiBzdHJva2U9IiMyMjI4MzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLW9wYWNpdHk9IjEiLz48L3N2Zz4=" width="32" height="20" alt="">Decision boundary over time</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTYgMTYgVjExIiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xMCAxNiBWNyIgc3Ryb2tlPSIjOGM2YmIxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgMTYgVjUiIHN0cm9rZT0iIzhjNmJiMSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE4IDE2IFY5IiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMiAxNiBWNiIgc3Ryb2tlPSIjOGM2YmIxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjYgMTYgVjEyIiBzdHJva2U9IiM4YzZiYjEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Utility, label not queried</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTYgMTYgVjExIiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xMCAxNiBWNyIgc3Ryb2tlPSIjZWI2ODM0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgMTYgVjUiIHN0cm9rZT0iI2ViNjgzNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE4IDE2IFY5IiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMiAxNiBWNiIgc3Ryb2tlPSIjZWI2ODM0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjYgMTYgVjEyIiBzdHJva2U9IiNlYjY4MzQiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="20" alt="">Utility, label queried</li>
+   <li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMyIDIwIj48cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjE5IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDFkNWRhIi8+PHBhdGggZD0iTTUgMTAgSDI3IiBzdHJva2U9IiM4YzhjOGMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PC9zdmc+" width="32" height="20" alt="">Budget of the strategy</li>
+   </ul>
+   <p class="visualization-legend-note">The learning curve shows a single run on a small synthetic dataset. Runs with other data or seeds can give noticeably different curves.</p>
+   </div>
+
+.. container:: visualization-cards
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-CognitiveDualQueryStrategyFixUn-Cognitive_Dual-Query_Strategy_with_Fixed-Uncertainty.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-CognitiveDualQueryStrategyRan-Cognitive_Dual-Query_Strategy_with_Random_Sampling.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-CognitiveDualQueryStrategyRanVarUn-Cognitive_Dual-Query_Strategy_with_Randomized-Variable-Uncertainty.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-CognitiveDualQueryStrategyVarUn-Cognitive_Dual-Query_Strategy_with_Variable-Uncertainty.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-StreamDensityBasedAL-Density_Based_Active_Learning_for_Data_Streams.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-FixedUncertainty-Fixed-Uncertainty.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-PeriodicSampling-Periodic_Sampling.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-StreamProbabilisticAL-Probabilistic_Active_Learning_in_Datastreams.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-RandomVariableUncertainty-Randomized-Variable-Uncertainty.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-Split-Split.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-StreamRandomSampling-Stream_Random_Sampling.py
+
+
+
+   .. container:: visualization-card
+
+      .. minigallery::
+
+         generated/examples/4-stream/plot-VariableUncertainty-Variable-Uncertainty.py
+
+
+
+
+
+
+.. toctree::
+   :hidden:
+
+
+   /generated/sphinx_gallery_examples/4-stream/plot-CognitiveDualQueryStrategyFixUn-Cognitive_Dual-Query_Strategy_with_Fixed-Uncertainty
+
+   /generated/sphinx_gallery_examples/4-stream/plot-CognitiveDualQueryStrategyRan-Cognitive_Dual-Query_Strategy_with_Random_Sampling
+
+   /generated/sphinx_gallery_examples/4-stream/plot-CognitiveDualQueryStrategyRanVarUn-Cognitive_Dual-Query_Strategy_with_Randomized-Variable-Uncertainty
+
+   /generated/sphinx_gallery_examples/4-stream/plot-CognitiveDualQueryStrategyVarUn-Cognitive_Dual-Query_Strategy_with_Variable-Uncertainty
+
+   /generated/sphinx_gallery_examples/4-stream/plot-StreamDensityBasedAL-Density_Based_Active_Learning_for_Data_Streams
+
+   /generated/sphinx_gallery_examples/4-stream/plot-FixedUncertainty-Fixed-Uncertainty
+
+   /generated/sphinx_gallery_examples/4-stream/plot-PeriodicSampling-Periodic_Sampling
+
+   /generated/sphinx_gallery_examples/4-stream/plot-StreamProbabilisticAL-Probabilistic_Active_Learning_in_Datastreams
+
+   /generated/sphinx_gallery_examples/4-stream/plot-RandomVariableUncertainty-Randomized-Variable-Uncertainty
+
+   /generated/sphinx_gallery_examples/4-stream/plot-Split-Split
+
+   /generated/sphinx_gallery_examples/4-stream/plot-StreamRandomSampling-Stream_Random_Sampling
+
+   /generated/sphinx_gallery_examples/4-stream/plot-VariableUncertainty-Variable-Uncertainty
+
+

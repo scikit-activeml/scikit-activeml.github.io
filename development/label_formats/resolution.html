@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Resolution and Errors &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'label_formats/resolution';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/label_formats/resolution.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contributing" href="../contributing.html" />
+    <link rel="prev" title="Multiple Annotators" href="multiannotator.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../generated/api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="values.html">Label Values and Missing Labels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multilabel.html">Multi-label Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiannotator.html">Multiple Annotators</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Resolution and Errors</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../label_formats.html" class="nav-link">Label Formats</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Resolution and Errors</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="resolution-and-errors">
+<span id="label-resolution"></span><h1>Resolution and Errors<a class="headerlink" href="#resolution-and-errors" title="Link to this heading">#</a></h1>
+<p>Estimators and query strategies interpret labels in two steps. They resolve a
+target specification from the labels and declarations, and then check whether
+they support it. A specification can be valid even when a component does not
+support it.</p>
+<div class="inline-figure docutils container">
+<svg xmlns="http://www.w3.org/2000/svg"
+     class="skaml-lr" width="600" height="576" viewBox="0 0 600 576"
+     role="img" aria-labelledby="lr-title lr-description">
+  <title id="lr-title">How a component interprets labels</title>
+  <desc id="lr-description">
+    The labels y with missing_label, the declarations classes and target_type,
+    and the task and annotation type go to resolve_target_spec. A fitted
+    estimator supplies the declarations through its target_spec_. Invalid
+    labels or declarations raise a resolution error. Otherwise, the result is
+    a TargetSpec with task, target_type, annotation_type, and classes. A
+    capability check then raises a capability error if the component does not
+    support the valid specification. Otherwise, fit or query proceeds.
+  </desc>
+
+  <!-- The Resolution and Errors page embeds this file inline, so text and
+       frames follow the theme colors. Fallbacks apply when the file is
+       opened directly. Style rules and ids carry a prefix because they
+       apply to the whole page. Colors follow the concepts-*.svg panels. -->
+  <defs>
+    <style>
+      .skaml-lr {
+        font-family: var(--pst-font-family-base, system-ui, sans-serif);
+        font-size: 18px;
+        text-anchor: middle;
+        fill: var(--pst-color-text-base, #222832);
+      }
+      .skaml-lr-heading { font-size: 20px; font-weight: 600; }
+      .skaml-lr-small { font-size: 17px; fill: var(--pst-color-text-muted, #48566b); }
+      .skaml-lr-code { font-family: var(--pst-font-family-monospace, monospace); }
+      .skaml-lr-frame {
+        fill: var(--pst-color-surface, #f3f4f5);
+        stroke: var(--pst-color-border, #d1d5da);
+        stroke-width: 1.5;
+      }
+      .skaml-lr-node {
+        fill: #07aee6; fill-opacity: .12;
+        stroke: #07aee6; stroke-opacity: .6; stroke-width: 1.5;
+      }
+      .skaml-lr-spec {
+        fill: #2a7fff; fill-opacity: .1;
+        stroke: #2a7fff; stroke-opacity: .7; stroke-width: 1.5;
+      }
+      .skaml-lr-error {
+        fill: #e5534b; fill-opacity: .1;
+        stroke: #e5534b; stroke-opacity: .8; stroke-width: 1.5;
+      }
+      .skaml-lr-connection { fill: none; stroke: #8c8c8c; stroke-width: 2; }
+    </style>
+    <marker id="lr-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 4 L0 8 L2.5 4 Z" fill="#8c8c8c"/>
+    </marker>
+  </defs>
+
+  <rect class="skaml-lr-frame" x="20" y="16" width="320" height="136" rx="12"/>
+  <text class="skaml-lr-heading" x="180" y="48">Labels and declarations</text>
+  <text class="skaml-lr-code" x="180" y="82">y, missing_label</text>
+  <text class="skaml-lr-code" x="180" y="110">classes, target_type</text>
+  <text class="skaml-lr-small" x="180" y="138">task and annotation type</text>
+  <rect class="skaml-lr-frame" x="380" y="49" width="210" height="70" rx="12"/>
+  <text class="skaml-lr-heading" x="485" y="77">Fitted estimator</text>
+  <text class="skaml-lr-code" x="485" y="104">target_spec_</text>
+  <path class="skaml-lr-connection" d="M380 84 H342" marker-end="url(#lr-arrow)"/>
+
+  <path class="skaml-lr-connection" d="M180 152 V188" marker-end="url(#lr-arrow)"/>
+
+  <rect class="skaml-lr-node" x="20" y="190" width="320" height="52" rx="12"/>
+  <text class="skaml-lr-code" x="180" y="222">resolve_target_spec(...)</text>
+  <path class="skaml-lr-connection" d="M340 216 H378" marker-end="url(#lr-arrow)"/>
+  <rect class="skaml-lr-error" x="380" y="172" width="210" height="88" rx="12"/>
+  <text class="skaml-lr-heading" x="485" y="200">Resolution error</text>
+  <text class="skaml-lr-small" x="485" y="225">invalid labels</text>
+  <text class="skaml-lr-small" x="485" y="247">or declarations</text>
+
+  <path class="skaml-lr-connection" d="M180 242 V278" marker-end="url(#lr-arrow)"/>
+
+  <rect class="skaml-lr-spec" x="20" y="280" width="320" height="100" rx="12"/>
+  <text class="skaml-lr-code skaml-lr-heading" x="180" y="310">TargetSpec</text>
+  <text class="skaml-lr-code" x="180" y="340">task, target_type,</text>
+  <text class="skaml-lr-code" x="180" y="366">annotation_type, classes</text>
+
+  <path class="skaml-lr-connection" d="M180 380 V416" marker-end="url(#lr-arrow)"/>
+
+  <rect class="skaml-lr-node" x="20" y="418" width="320" height="52" rx="12"/>
+  <text class="skaml-lr-heading" x="180" y="450">Capability check</text>
+  <path class="skaml-lr-connection" d="M340 444 H378" marker-end="url(#lr-arrow)"/>
+  <rect class="skaml-lr-error" x="380" y="409" width="210" height="70" rx="12"/>
+  <text class="skaml-lr-heading" x="485" y="438">Capability error</text>
+  <text class="skaml-lr-small" x="485" y="464">valid but unsupported</text>
+
+  <path class="skaml-lr-connection" d="M180 470 V506" marker-end="url(#lr-arrow)"/>
+
+  <rect class="skaml-lr-frame" x="20" y="508" width="320" height="52" rx="12"/>
+  <text x="180" y="540"><tspan class="skaml-lr-code">fit(...)</tspan> or <tspan class="skaml-lr-code">query(...)</tspan></text>
+</svg>
+<p>The two steps raise the errors in the red boxes. The component determines
+the task and annotation type, and a fitted estimator supplies the
+declarations through its <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code>.</p>
+</div>
+<section id="target-specification">
+<h2>Target Specification<a class="headerlink" href="#target-specification" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../generated/api/skactiveml.utils.resolve_target_spec.html#skactiveml.utils.resolve_target_spec" title="skactiveml.utils.resolve_target_spec"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_target_spec()</span></code></a> uses <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">task</span></code>,
+<code class="docutils literal notranslate"><span class="pre">target_type</span></code>, <code class="docutils literal notranslate"><span class="pre">annotation_type</span></code>, <code class="docutils literal notranslate"><span class="pre">missing_label</span></code>, and any declared class
+vocabularies to return an immutable <a class="reference internal" href="../generated/api/skactiveml.utils.TargetSpec.html#skactiveml.utils.TargetSpec" title="skactiveml.utils.TargetSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetSpec</span></code></a>
+with four fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">task</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;classification&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;regression&quot;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">target_type</span></code></dt><dd><p>The resolved value <code class="docutils literal notranslate"><span class="pre">&quot;single-output&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;multi-label&quot;</span></code>. A resolved
+specification never contains <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">annotation_type</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;single-annotator&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;multi-annotator&quot;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">classes</span></code></dt><dd><p>The normalized class vocabulary for classification, stored as a tuple or
+a tuple of tuples. For regression, this is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p>After a successful fit, classifiers and regressors store the resolved
+specification in <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code>. Use its <code class="docutils literal notranslate"><span class="pre">target_type</span></code> and
+<code class="docutils literal notranslate"><span class="pre">annotation_type</span></code> to interpret training labels and its <code class="docutils literal notranslate"><span class="pre">classes</span></code> for the
+normalized classification vocabulary.</p>
+</section>
+<section id="declarations">
+<h2>Declarations<a class="headerlink" href="#declarations" title="Link to this heading">#</a></h2>
+<p>Only components that interpret <code class="docutils literal notranslate"><span class="pre">y</span></code> themselves and support multi-label
+classification have a <code class="docutils literal notranslate"><span class="pre">target_type</span></code> constructor parameter: classifiers such
+as <a class="reference internal" href="../generated/api/skactiveml.classifier.ParzenWindowClassifier.html#skactiveml.classifier.ParzenWindowClassifier" title="skactiveml.classifier.ParzenWindowClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParzenWindowClassifier</span></code></a> and pool strategies
+that use no estimator for <code class="docutils literal notranslate"><span class="pre">y</span></code>, such as
+<a class="reference internal" href="../generated/api/skactiveml.pool.RandomSampling.html#skactiveml.pool.RandomSampling" title="skactiveml.pool.RandomSampling"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomSampling</span></code></a>. Strategies that receive an estimator
+take the target type from it, and pool wrappers leave it to the strategy they
+wrap. Stream strategies that use no labels, such as
+<a class="reference internal" href="../generated/api/skactiveml.stream.StreamRandomSampling.html#skactiveml.stream.StreamRandomSampling" title="skactiveml.stream.StreamRandomSampling"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamRandomSampling</span></code></a>, need none. All other
+components support single-output labels only. A class’s docstring states
+whether it accepts <code class="docutils literal notranslate"><span class="pre">target_type</span></code>. The default, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, resolves
+unambiguous single-output inputs.</p>
+<p>Query strategies resolve the specification on each call. If you pass a fitted
+estimator, its <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code> determines how the strategy interprets <code class="docutils literal notranslate"><span class="pre">y</span></code>,
+and the strategy checks <code class="docutils literal notranslate"><span class="pre">y</span></code> against it. For single-output classification,
+single-annotator pool strategies expect one label per sample even when a
+fitted classifier was trained on several annotators’ labels (see
+<a class="reference internal" href="multiannotator.html#multiple-annotators"><span class="std std-ref">Multiple Annotators</span></a>). Multi-label queries retain one label per output
+for each sample. Strategies do not retain a specification between queries.</p>
+<p>An unfitted estimator declares how to interpret <code class="docutils literal notranslate"><span class="pre">y</span></code> through its
+<code class="docutils literal notranslate"><span class="pre">missing_label</span></code> and, for classifiers, <code class="docutils literal notranslate"><span class="pre">classes</span></code> and, where available,
+<code class="docutils literal notranslate"><span class="pre">target_type</span></code>, which are resolved together with <code class="docutils literal notranslate"><span class="pre">y</span></code>. A
+<a class="reference internal" href="../generated/api/skactiveml.classifier.SlidingWindowClassifier.html#skactiveml.classifier.SlidingWindowClassifier" title="skactiveml.classifier.SlidingWindowClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">SlidingWindowClassifier</span></code></a> without <code class="docutils literal notranslate"><span class="pre">classes</span></code>
+declares the classes of its <code class="docutils literal notranslate"><span class="pre">estimator</span></code>. A strategy that fits a classifier,
+e.g., with <code class="docutils literal notranslate"><span class="pre">fit_clf=True</span></code>, first checks that the classifier supports
+single-annotator labels, then fits a clone and uses its <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code>. A
+target specification that the strategy does not support may therefore be
+rejected only after training.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<p>Errors occur at two stages:</p>
+<ul class="simple">
+<li><p>Resolution rejects invalid labels or declarations, such as labels outside
+the declared <code class="docutils literal notranslate"><span class="pre">classes</span></code>, an unknown <code class="docutils literal notranslate"><span class="pre">target_type</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">target_type=&quot;multi-label&quot;</span></code> for regression. The
+<a class="reference internal" href="values.html"><span class="doc">Label Values and Missing Labels</span></a> page lists the rules for labels. Correct the labels or the
+declaration.</p></li>
+<li><p>Capability checking rejects a valid specification that the component cannot
+use. The error reports the requested specification and supported
+combinations. Choose a component that supports the specification.</p></li>
+</ul>
+<p>Single-annotator query strategies check their capability against the
+single-annotator prediction specification of a fitted multi-annotator
+classifier (see <a class="reference internal" href="multiannotator.html#multiple-annotators"><span class="std std-ref">Multiple Annotators</span></a>).</p>
+</section>
+<section id="stream-query-strategies">
+<span id="label-resolution-stream"></span><h2>Stream Query Strategies<a class="headerlink" href="#stream-query-strategies" title="Link to this heading">#</a></h2>
+<p>Stream query strategies that use a classifier support only single-output
+single-annotator classification and have no <code class="docutils literal notranslate"><span class="pre">target_type</span></code> parameter. They
+resolve the classifier and <code class="docutils literal notranslate"><span class="pre">y</span></code> as pool query strategies do: given labels
+<code class="docutils literal notranslate"><span class="pre">y</span></code> must match the single-annotator prediction specification of the
+classifier, an unfitted classifier contributes its declarations, and with
+<code class="docutils literal notranslate"><span class="pre">fit_clf=True</span></code> the fitted clone’s <code class="docutils literal notranslate"><span class="pre">target_spec_</span></code> applies. A multi-label
+classifier is therefore rejected with a capability error, whereas a fitted
+multi-annotator classifier passes, see <a class="reference internal" href="multiannotator.html#multiple-annotators"><span class="std std-ref">Multiple Annotators</span></a>.</p>
+<p>Passed labels are validated even with <code class="docutils literal notranslate"><span class="pre">fit_clf=False</span></code>. This rejects some
+calls accepted by earlier versions, including label matrices, invalid missing
+labels, and labels outside the fitted class vocabulary. For example, a
+classifier fitted on a shorter window without declared <code class="docutils literal notranslate"><span class="pre">classes</span></code> may not
+know every class in the supplied history. Declare the full <code class="docutils literal notranslate"><span class="pre">classes</span></code> before
+fitting, refit the classifier on the supplied labels, or use <code class="docutils literal notranslate"><span class="pre">fit_clf=True</span></code>
+with a compatible classifier and class declaration. If the strategy does not
+use training labels when <code class="docutils literal notranslate"><span class="pre">fit_clf=False</span></code>, omit the optional <code class="docutils literal notranslate"><span class="pre">y</span></code> argument.</p>
+<p><a class="reference internal" href="../generated/api/skactiveml.stream.StreamRandomSampling.html#skactiveml.stream.StreamRandomSampling" title="skactiveml.stream.StreamRandomSampling"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamRandomSampling</span></code></a> and
+<a class="reference internal" href="../generated/api/skactiveml.stream.PeriodicSampling.html#skactiveml.stream.PeriodicSampling" title="skactiveml.stream.PeriodicSampling"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicSampling</span></code></a> use only candidates and a budget.
+They support single-output classification, multi-label classification, and
+regression without inspecting labels. Budget managers use utilities to decide
+which queries fit the budget.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Examples of rejected multi-label classifiers</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">A fitted multi-label classifier is rejected:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">SGDClassifier</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.multioutput</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiOutputClassifier</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SklearnClassifier</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.stream</span><span class="w"> </span><span class="kn">import</span> <span class="n">VariableUncertainty</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_clf</span> <span class="o">=</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">MultiOutputClassifier</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">SGDClassifier</span><span class="p">(</span><span class="n">loss</span><span class="o">=</span><span class="s2">"log_loss"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span>    <span class="n">classes</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">missing_label</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">stream_X</span><span class="p">,</span> <span class="n">stream_y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_qs</span> <span class="o">=</span> <span class="n">VariableUncertainty</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_qs</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>  
+<span class="gp">... </span>    <span class="n">candidates</span><span class="o">=</span><span class="n">stream_X</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">stream_clf</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">stream_X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">stream_y</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">ValueError</span>: <span class="n">VariableUncertainty does not support target capability ...</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The same check rejects an unfitted classifier with a declared multi-label
+vocabulary, including when <code class="docutils literal notranslate"><span class="pre">y</span></code> is absent:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unfitted_clf</span> <span class="o">=</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">MultiOutputClassifier</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">SGDClassifier</span><span class="p">(</span><span class="n">loss</span><span class="o">=</span><span class="s2">"log_loss"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span>    <span class="n">classes</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">missing_label</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stream_qs</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>  
+<span class="gp">... </span>    <span class="n">candidates</span><span class="o">=</span><span class="n">stream_X</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">unfitted_clf</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">ValueError</span>: <span class="n">VariableUncertainty does not support target capability ...</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multiannotator.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multiple Annotators</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../contributing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contributing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target-specification">Target Specification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declarations">Declarations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stream-query-strategies">Stream Query Strategies</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/label_formats/resolution.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
