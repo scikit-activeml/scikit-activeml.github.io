@@ -1,0 +1,42 @@
+﻿AlfaMix
+=======
+
+.. currentmodule:: skactiveml.pool
+
+.. autoclass:: skactiveml.pool.AlfaMix
+   :no-members:
+   :no-inherited-members:
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AlfaMix.query
+   
+      ~AlfaMix.get_metadata_routing
+      ~AlfaMix.get_params
+      ~AlfaMix.set_params
+   
+   
+
+   
+   
+   
+
+
+
+
+.. automethod:: skactiveml.pool.AlfaMix.query
+
+.. automethod:: skactiveml.pool.AlfaMix.get_metadata_routing
+.. automethod:: skactiveml.pool.AlfaMix.get_params
+.. automethod:: skactiveml.pool.AlfaMix.set_params
+
+
+.. _sphx_glr_backref_skactiveml.pool.AlfaMix:
+
+.. minigallery:: skactiveml.pool.AlfaMix
+   :add-heading: Examples Using ``skactiveml.pool.AlfaMix``

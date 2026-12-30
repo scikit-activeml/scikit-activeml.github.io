@@ -1,0 +1,1648 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Pool-based Multi-label Active Learning: Getting Started &#8212; scikit-activeml development documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../_static/strategy_filters.css?v=d7502253" />
+    <link rel="stylesheet" type="text/css" href="../../_static/notebooks.css?v=7a0716f4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pages.css?v=cf461f50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/visualizations.css?v=09521bc0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=249f3023"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script onload="require.config({&quot;paths&quot;: {&quot;@jupyter-widgets/base&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/base7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/controls7&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;, &quot;@jupyter-widgets/html-manager/dist/libembed-amd&quot;: &quot;https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd&quot;}});" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script data-jupyter-widgets-cdn-only="" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.15/dist/embed-amd.js"></script>
+    <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "tex2jax_ignore|mathjax_ignore|document", "processClass": "tex2jax_process|mathjax_process|math|output_area"}})</script>
+    <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/tutorials/30_pool_multilabel_getting_started';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scikit-activeml.github.io/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="../../_static/filter_examples.js?v=eac14175"></script>
+    <link rel="canonical" href="https://scikit-activeml.github.io/development/generated/tutorials/30_pool_multilabel_getting_started.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pool-based Active Learning with Multiple Annotators: Getting Started" href="10_multiple_annotators_getting_started.html" />
+    <link rel="prev" title="Pool-based Active Learning for Regression: Getting Started" href="02_pool_regression_getting_started.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="development" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/scikit-activeml-logo.png" class="logo__image only-light" alt="scikit-activeml development documentation - Home"/>
+    <img src="../../_static/scikit-activeml-logo-dark.png" class="logo__image only-dark pst-js-only" alt="scikit-activeml development documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../strategy_overview.html">
+    Strategies
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../sphinx_gallery_examples/index.html">
+    Visualizations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/skactiveml.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../label_formats.html">
+    Label Formats
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../licenses.html">
+    Licenses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/scikit-activeml/scikit-activeml/releases">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scikit-activeml/scikit-activeml" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/scikit-activeml" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../tutorials.html" class="nav-link">In-depth Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Pool-based Multi-label Active Learning: Getting Started</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Pool-based-Multi-label-Active-Learning:-Getting-Started">
+<h1>Pool-based Multi-label Active Learning: Getting Started<a class="headerlink" href="#Pool-based-Multi-label-Active-Learning:-Getting-Started" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/scikit-activeml/scikit-activeml.github.io/blob/gh-pages/development/generated/tutorials_colab//30_pool_multilabel_getting_started.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<blockquote>
+<div><p><strong>Google Colab:</strong> If imports fail after installation, select <strong>Runtime → Restart session</strong>, then run the notebook again.</p>
+</div></blockquote>
+<p>A recording can contain several bird species, so its label is a vector of presence and absence indicators. Use frozen BirdSet audio embeddings to compare five multi-label query strategies. The workflow keeps missing labels distinct from observed negatives and acquires whole label rows. F1-macro, top-1 accuracy, and mean average precision assess different aspects of the resulting predictions. Read the <a class="reference internal" href="00_pool_getting_started.html"><span class="doc">pool-based introduction</span></a> for the query loop and the
+<a class="reference internal" href="05_pool_al_with_self_supervised_learning.html"><span class="doc">frozen-embedding tutorial</span></a> for separating feature extraction from repeated fitting. Familiarity with PyTorch modules is useful here.</p>
+<section id="Setup">
+<h2>Setup<a class="headerlink" href="#Setup" title="Link to this heading">#</a></h2>
+<p>Uncomment the next cell if dependencies are missing. The notebook reuses <code class="docutils literal notranslate"><span class="pre">BirdSet_BASEAL</span></code> or downloads the archive from its <a class="reference external" href="https://zenodo.org/records/19340660">Zenodo record</a>. The default subset is <code class="docutils literal notranslate"><span class="pre">HSN_BASEAL</span></code>. Its Perch v2 vectors are already computed, so no audio loading or encoder execution is needed. Follow the record’s citation instructions for BirdSet, Perch v2, and the subset’s upstream source in <code class="docutils literal notranslate"><span class="pre">metadata.csv</span></code> when reusing the data.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !pip install "scikit-activeml[opt]" torch tqdm</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Configure-the-Experiment">
+<h2>Configure the Experiment<a class="headerlink" href="#Configure-the-Experiment" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">QUICK_RUN</span> <span class="pre">=</span> <span class="pre">False</span></code> selects the published reference experiment. Set it to <code class="docutils literal notranslate"><span class="pre">True</span></code> for fewer rows, shorter training, and fewer repetitions. Both use all five strategies.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Reference run (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></th>
+<th class="head"><p>Quick run (<code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pool samples</p></td>
+<td><p>All 6,600 HSN rows</p></td>
+<td><p>Up to 2,000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Assessment samples</p></td>
+<td><p>All 1,800 HSN rows</p></td>
+<td><p>Up to 500</p></td>
+</tr>
+<tr class="row-even"><td><p>Methods</p></td>
+<td><p>Random, CoreSet, UHerding, LCI, MMC</p></td>
+<td><p>Same five methods</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initially labeled rows</p></td>
+<td><p>150</p></td>
+<td><p>64</p></td>
+</tr>
+<tr class="row-even"><td><p>Acquisitions</p></td>
+<td><p>8 batches of 75</p></td>
+<td><p>4 batches of 32</p></td>
+</tr>
+<tr class="row-odd"><td><p>Final labeled rows</p></td>
+<td><p>750</p></td>
+<td><p>192</p></td>
+</tr>
+<tr class="row-even"><td><p>Repetitions</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Epochs per fit</p></td>
+<td><p>15</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Query candidates</p></td>
+<td><p>Up to 2,000</p></td>
+<td><p>Up to 256</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DATA_ROOT</span></code> locates the export and <code class="docutils literal notranslate"><span class="pre">DATASET_NAME</span></code> selects its subset. <code class="docutils literal notranslate"><span class="pre">ASSESSMENT_SPLIT</span> <span class="pre">=</span> <span class="pre">&quot;validation&quot;</span></code> uses the export’s fixed held-out split. Optional row caps select reproducible subsets within the original splits, without filtering by positive-label count. <code class="docutils literal notranslate"><span class="pre">MAX_CANDIDATES</span></code> limits query computation separately from the annotation budget.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">QUICK_RUN</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">USE_GPU</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">DATA_ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"BirdSet_BASEAL"</span><span class="p">)</span>
+<span class="n">DATASET_NAME</span> <span class="o">=</span> <span class="s2">"HSN_BASEAL"</span>
+<span class="n">ASSESSMENT_SPLIT</span> <span class="o">=</span> <span class="s2">"validation"</span>
+<span class="n">BASE_SEED</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">SELECTED_STRATEGIES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"Random"</span><span class="p">,</span>
+    <span class="s2">"CoreSet"</span><span class="p">,</span>
+    <span class="s2">"UHerding"</span><span class="p">,</span>
+    <span class="s2">"LCI"</span><span class="p">,</span>
+    <span class="s2">"MMC"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">if</span> <span class="n">QUICK_RUN</span><span class="p">:</span>
+    <span class="n">POOL_LIMIT</span> <span class="o">=</span> <span class="mi">2000</span>
+    <span class="n">ASSESSMENT_LIMIT</span> <span class="o">=</span> <span class="mi">500</span>
+    <span class="n">INITIAL_LABELS</span> <span class="o">=</span> <span class="mi">64</span>
+    <span class="n">QUERY_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">32</span>
+    <span class="n">N_CYCLES</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">N_REPETITIONS</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">MODEL_MAX_EPOCHS</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">MAX_CANDIDATES</span> <span class="o">=</span> <span class="mi">256</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">POOL_LIMIT</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">ASSESSMENT_LIMIT</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">INITIAL_LABELS</span> <span class="o">=</span> <span class="mi">150</span>
+    <span class="n">QUERY_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">75</span>
+    <span class="n">N_CYCLES</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">N_REPETITIONS</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">MODEL_MAX_EPOCHS</span> <span class="o">=</span> <span class="mi">15</span>
+    <span class="n">MAX_CANDIDATES</span> <span class="o">=</span> <span class="mi">2000</span>
+
+<span class="n">SEEDS</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">BASE_SEED</span><span class="p">,</span> <span class="n">BASE_SEED</span> <span class="o">+</span> <span class="n">N_REPETITIONS</span><span class="p">)</span>
+<span class="n">LABELS_FILENAME</span> <span class="o">=</span> <span class="s2">"labels.csv"</span>
+<span class="n">EMBEDDING_SUBDIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"embeddings"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"perch_v2"</span>
+<span class="n">LABEL_SEPARATOR</span> <span class="o">=</span> <span class="s2">";"</span>
+<span class="n">ZENODO_RECORD_URL</span> <span class="o">=</span> <span class="s2">"https://zenodo.org/api/records/19340660"</span>
+<span class="n">ZENODO_ARCHIVE_NAME</span> <span class="o">=</span> <span class="s2">"BirdSet_BASEAL.zip"</span>
+<span class="n">MODEL_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">MODEL_LEARNING_RATE</span> <span class="o">=</span> <span class="mf">0.01</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Represent-Label-Vectors">
+<h2>Represent Label Vectors<a class="headerlink" href="#Represent-Label-Vectors" title="Link to this heading">#</a></h2>
+<p>For four classes, <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">0]</span></code> records the first and third as present and the others as absent according to the reference. Declare binary vocabularies <code class="docutils literal notranslate"><span class="pre">classes=[[0,</span> <span class="pre">1],</span> <span class="pre">...,</span> <span class="pre">[0,</span> <span class="pre">1]]</span></code> and <code class="docutils literal notranslate"><span class="pre">target_type=&quot;multi-label&quot;</span></code> on the classifier. Query strategies that use the classifier take this declaration from it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Label row</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">0]</span></code></p></td>
+<td><p>Observed, with two positives and two negatives.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p>Observed, with no positive in the task vocabulary.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[MISSING_LABEL,</span> <span class="pre">MISSING_LABEL,</span> <span class="pre">MISSING_LABEL,</span> <span class="pre">MISSING_LABEL]</span></code></p></td>
+<td><p>Unobserved sample.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">MISSING_LABEL,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p>Partially observed, unsupported in this workflow.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An all-zero row supplies training information and costs one annotation request. In this export an empty label list means that no retained class is assigned to the recording, rather than establishing that no bird is audible. See <a class="reference internal" href="../../label_formats/multilabel.html"><span class="doc">label format for multi-label classification</span></a> for the library’s conventions. <code class="docutils literal notranslate"><span class="pre">Y_train</span></code> is the simulated oracle and <code class="docutils literal notranslate"><span class="pre">Y_known</span></code> holds acquired rows. Querying row 12 performs <code class="docutils literal notranslate"><span class="pre">Y_known[12]</span> <span class="pre">=</span> <span class="pre">Y_train[12]</span></code> and increases the sample
+budget by one, regardless of its positive-label count. Zero never denotes a missing label.</p>
+</section>
+<section id="Import-Dependencies">
+<h2>Import Dependencies<a class="headerlink" href="#Import-Dependencies" title="Link to this heading">#</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib_inline.backend_inline</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_matplotlib_formats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">average_precision_score</span><span class="p">,</span> <span class="n">f1_score</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkorchClassifier</span><span class="p">,</span> <span class="n">SklearnClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.pool</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CoreSet</span><span class="p">,</span>
+    <span class="n">LabelCardinalityInconsistency</span><span class="p">,</span>
+    <span class="n">MaxLossReductionMaxConfidence</span><span class="p">,</span>
+    <span class="n">RandomSampling</span><span class="p">,</span>
+    <span class="n">SubSamplingWrapper</span><span class="p">,</span>
+    <span class="n">UHerding</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skactiveml.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">MISSING_LABEL</span><span class="p">,</span> <span class="n">call_func</span><span class="p">,</span> <span class="n">is_labeled</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">skorch.callbacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">LRScheduler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim.lr_scheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">CosineAnnealingLR</span>
+
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"figure.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"axes.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+        <span class="s2">"xtick.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"ytick.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"legend.fontsize"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s2">"figure.titlesize"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">set_matplotlib_formats</span><span class="p">(</span><span class="s2">"retina"</span><span class="p">)</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">USE_GPU</span> <span class="ow">and</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Obtain-and-Load-the-BirdSet-Export">
+<h2>Obtain and Load the BirdSet Export<a class="headerlink" href="#Obtain-and-Load-the-BirdSet-Export" title="Link to this heading">#</a></h2>
+<p>Check for labels and embeddings at <code class="docutils literal notranslate"><span class="pre">DATA_ROOT</span> <span class="pre">/</span> <span class="pre">DATASET_NAME</span></code> and reuse them if present. Otherwise, resolve the archive URL from Zenodo, download it, and extract it beside <code class="docutils literal notranslate"><span class="pre">DATA_ROOT</span></code>. A quick run also downloads the complete archive when no export is available. Row limits reduce the vectors loaded into memory, rather than the download size.</p>
+<p>The HSN export contains 6,600 training rows, 1,800 validation rows, 1,536 features per vector, and 19 class columns. Derive <code class="docutils literal notranslate"><span class="pre">class_names</span></code> from all train and assessment metadata before applying row caps, treating the vocabulary as known task metadata. A class with no positives in a quick subset keeps its output column.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Access</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">X_train</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_pool,</span> <span class="pre">n_features)</span></code></p></td>
+<td><p>Pool features for fitting and querying.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Y_train</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_pool,</span> <span class="pre">n_classes)</span></code></p></td>
+<td><p>Oracle, read for initial and acquired rows.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Y_known</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_pool,</span> <span class="pre">n_classes)</span></code></p></td>
+<td><p>Observed and fully missing rows for fitting and querying.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">X_assessment</span></code>, <code class="docutils literal notranslate"><span class="pre">Y_assessment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_assessment,</span> <span class="pre">n_features)</span></code>, <code class="docutils literal notranslate"><span class="pre">(n_assessment,</span> <span class="pre">n_classes)</span></code></p></td>
+<td><p>Held-out data for evaluation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">class_names</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_classes,)</span></code></p></td>
+<td><p>Class represented by each output column.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Select capped rows within their original splits using seed 42 and then load only those vectors. Keep the original row order and retain recordings with empty label lists.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ensure_birdset_baseal_data</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">data_root</span><span class="o">=</span><span class="n">DATA_ROOT</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Download and extract the BirdSet export if it is not available yet."""</span>
+    <span class="n">dataset_dir</span> <span class="o">=</span> <span class="n">data_root</span> <span class="o">/</span> <span class="n">dataset_name</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">LABELS_FILENAME</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">EMBEDDING_SUBDIR</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">dataset_dir</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">ZENODO_RECORD_URL</span><span class="p">))</span>
+    <span class="n">file_info</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">record</span><span class="p">[</span><span class="s2">"files"</span><span class="p">]</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">==</span> <span class="n">ZENODO_ARCHIVE_NAME</span>
+    <span class="p">)</span>
+    <span class="n">archive_path</span> <span class="o">=</span> <span class="n">data_root</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">ZENODO_ARCHIVE_NAME</span>
+    <span class="n">archive_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">tqdm</span><span class="p">(</span>
+        <span class="n">unit</span><span class="o">=</span><span class="s2">"B"</span><span class="p">,</span>
+        <span class="n">unit_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="n">ZENODO_ARCHIVE_NAME</span><span class="p">,</span>
+        <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span>
+        <span class="n">ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">mininterval</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">ncols</span><span class="o">=</span><span class="mi">79</span><span class="p">,</span>
+        <span class="n">leave</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">progress</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">n_blocks</span><span class="p">,</span> <span class="n">block_size</span><span class="p">,</span> <span class="n">total_size</span><span class="p">):</span>
+            <span class="n">progress</span><span class="o">.</span><span class="n">total</span> <span class="o">=</span> <span class="n">total_size</span>
+            <span class="n">progress</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">n_blocks</span> <span class="o">*</span> <span class="n">block_size</span> <span class="o">-</span> <span class="n">progress</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span>
+            <span class="n">file_info</span><span class="p">[</span><span class="s2">"links"</span><span class="p">][</span><span class="s2">"self"</span><span class="p">],</span> <span class="n">archive_path</span><span class="p">,</span> <span class="n">reporthook</span><span class="o">=</span><span class="n">report</span>
+        <span class="p">)</span>
+    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+        <span class="n">archive</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">data_root</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+    <span class="n">archive_path</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">dataset_dir</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_birdset_pool</span><span class="p">(</span>
+    <span class="n">dataset_name</span><span class="p">,</span>
+    <span class="n">data_root</span><span class="o">=</span><span class="n">DATA_ROOT</span><span class="p">,</span>
+    <span class="n">assessment_split</span><span class="o">=</span><span class="n">ASSESSMENT_SPLIT</span><span class="p">,</span>
+    <span class="n">pool_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">assessment_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load embeddings and label vectors of one BirdSet pool."""</span>
+    <span class="n">dataset_dir</span> <span class="o">=</span> <span class="n">data_root</span> <span class="o">/</span> <span class="n">dataset_name</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">LABELS_FILENAME</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">row</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">assessment_split</span><span class="p">)</span>
+        <span class="p">]</span>
+    <span class="n">row_labels</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span>
+            <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">row</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">LABEL_SEPARATOR</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span>
+    <span class="p">]</span>
+    <span class="n">class_names</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="nb">sorted</span><span class="p">({</span><span class="n">name</span> <span class="k">for</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">row_labels</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span>
+    <span class="p">)</span>
+    <span class="n">class_to_index</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">idx</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">class_names</span><span class="p">)}</span>
+
+    <span class="c1"># Derive the vocabulary before selecting rows or loading embeddings.</span>
+    <span class="n">n_train_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"train"</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">n_assessment_total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">-</span> <span class="n">n_train_total</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">n_train_total</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">n_assessment_total</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2"> must contain train and </span><span class="si">{</span><span class="n">assessment_split</span><span class="si">}</span><span class="s2"> rows"</span>
+        <span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">selected_indices</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">pool_limit</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">assessment_split</span><span class="p">,</span> <span class="n">assessment_limit</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="n">split_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="o">==</span> <span class="n">split</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">split_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="n">split_indices</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+                <span class="n">split_indices</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span>
+            <span class="p">)</span>
+        <span class="n">selected_indices</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">split_indices</span><span class="p">)</span>
+    <span class="c1"># Retain the original row order in both configurations.</span>
+    <span class="n">selected_indices</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">selected_indices</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">selected_indices</span><span class="p">]</span>
+    <span class="n">row_labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">row_labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">selected_indices</span><span class="p">]</span>
+
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">EMBEDDING_SUBDIR</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"filename"</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span>
+                <span class="n">desc</span><span class="o">=</span><span class="s2">"Load embeddings"</span><span class="p">,</span>
+                <span class="n">unit</span><span class="o">=</span><span class="s2">"row"</span><span class="p">,</span>
+                <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span>
+                <span class="n">ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">mininterval</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+                <span class="n">ncols</span><span class="o">=</span><span class="mi">79</span><span class="p">,</span>
+                <span class="n">leave</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sample_idx</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">row_labels</span><span class="p">):</span>
+        <span class="n">Y</span><span class="p">[</span><span class="n">sample_idx</span><span class="p">,</span> <span class="p">[</span><span class="n">class_to_index</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">is_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">row</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"train"</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_train</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">is_train</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2"> must contain train and </span><span class="si">{</span><span class="n">assessment_split</span><span class="si">}</span><span class="s2"> rows"</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"dataset_name"</span><span class="p">:</span> <span class="n">dataset_name</span><span class="p">,</span>
+        <span class="s2">"assessment_split"</span><span class="p">:</span> <span class="n">assessment_split</span><span class="p">,</span>
+        <span class="s2">"X_train"</span><span class="p">:</span> <span class="n">X</span><span class="p">[</span><span class="n">is_train</span><span class="p">],</span>
+        <span class="s2">"Y_train"</span><span class="p">:</span> <span class="n">Y</span><span class="p">[</span><span class="n">is_train</span><span class="p">],</span>
+        <span class="s2">"X_assessment"</span><span class="p">:</span> <span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">is_train</span><span class="p">],</span>
+        <span class="s2">"Y_assessment"</span><span class="p">:</span> <span class="n">Y</span><span class="p">[</span><span class="o">~</span><span class="n">is_train</span><span class="p">],</span>
+        <span class="s2">"n_train_total"</span><span class="p">:</span> <span class="n">n_train_total</span><span class="p">,</span>
+        <span class="s2">"n_assessment_total"</span><span class="p">:</span> <span class="n">n_assessment_total</span><span class="p">,</span>
+        <span class="s2">"n_features"</span><span class="p">:</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"n_classes"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">),</span>
+        <span class="s2">"class_names"</span><span class="p">:</span> <span class="n">class_names</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_dataset_summary</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+    <span class="n">train_counts</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_train"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">assessment_counts</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_assessment"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'dataset_name'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_counts</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> pool samples, "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">assessment_counts</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> assessment samples, </span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'n_classes'</span><span class="p">]</span><span class="si">}</span><span class="s2"> classes."</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Mean labels per sample: pool </span><span class="si">{</span><span class="n">train_counts</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"assessment </span><span class="si">{</span><span class="n">assessment_counts</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Assessment samples with positive labels: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">assessment_counts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Obtain or reuse the export, then load the chosen rows.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ensure_birdset_baseal_data</span><span class="p">(</span><span class="n">DATASET_NAME</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">load_birdset_pool</span><span class="p">(</span>
+    <span class="n">DATASET_NAME</span><span class="p">,</span>
+    <span class="n">pool_limit</span><span class="o">=</span><span class="n">POOL_LIMIT</span><span class="p">,</span>
+    <span class="n">assessment_limit</span><span class="o">=</span><span class="n">ASSESSMENT_LIMIT</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">BASE_SEED</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Load embeddings: 100%|##################| 8400/8400 [00:01&lt;00:00, 7717.90row/s]
+</pre></div></div>
+</div>
+<p>Mean labels per sample describe label cardinality. Only assessment rows with positive labels contribute to top-1 accuracy.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_dataset_summary</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+HSN_BASEAL: 6,600 pool samples, 1,800 assessment samples, 19 classes.
+Mean labels per sample: pool 0.52, assessment 0.52.
+Assessment samples with positive labels: 44.7%.
+</pre></div></div>
+</div>
+</section>
+<section id="Define-the-Evaluation-Metrics">
+<h2>Define the Evaluation Metrics<a class="headerlink" href="#Define-the-Evaluation-Metrics" title="Link to this heading">#</a></h2>
+<p>All three metrics use the same fixed assessment rows, with different denominators:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head"><p>Calculation and denominator</p></th>
+<th class="head"><p>Treatment of all-zero rows or classes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>F1-macro</p></td>
+<td><p>Threshold at 0.5, calculate <span class="math notranslate nohighlight">\(F1_c = 2TP_c / (2TP_c + FP_c + FN_c)\)</span> for each class, then average over all class columns.</p></td>
+<td><p>Every row can contribute false positives. A class with neither true nor predicted positives contributes zero (<code class="docutils literal notranslate"><span class="pre">zero_division=0</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Top-1 accuracy</p></td>
+<td><p>Fraction of eligible rows whose highest-scoring class is present.</p></td>
+<td><p>Only rows with at least one positive label are eligible. No eligible rows gives <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>mAP</p></td>
+<td><p>Average per-class average precision over columns with at least one positive assessment label. Average precision summarizes precision at the ranks where positives
+occur.</p></td>
+<td><p>Every row participates in each class ranking. Columns with no positives are excluded. No eligible columns gives <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a small example with classes A, B, and C:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sample</p></th>
+<th class="head"><p>Reference labels</p></th>
+<th class="head"><p>Predicted probabilities</p></th>
+<th class="head"><p>Predictions at 0.5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.8,</span> <span class="pre">0.7,</span> <span class="pre">0.1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">0]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.6,</span> <span class="pre">0.9,</span> <span class="pre">0.2]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">0]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.7,</span> <span class="pre">0.2,</span> <span class="pre">0.4]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Class A has one true positive and two false positives, giving F1 = 1/2. Class B has one true positive and one false positive, giving F1 = 2/3. Class C contributes zero, so F1-macro is <span class="math notranslate nohighlight">\((1/2 + 2/3 + 0)/3 \approx 0.389\)</span>. Top-1 accuracy is 2/2 = 1 because samples 1 and 2 have the correct highest-scoring class, while sample 3 is excluded. For both A and B, the positive sample ranks first, so mAP is (1 + 1)/2 = 1. C is excluded from that average. These predictions rank positives well while
+making errors at the fixed threshold.</p>
+<p>Rare classes and capped subsets can make metrics sensitive to a few predictions. A threshold-free metric does not guarantee lower variability than a thresholded one.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">topk_accuracy</span><span class="p">(</span><span class="n">probas</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">topk</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Top-k accuracy on samples with at least one positive label."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">topk</span> <span class="o">&lt;=</span> <span class="n">targets</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"topk must be between 1 and the number of classes"</span><span class="p">)</span>
+    <span class="n">has_label</span> <span class="o">=</span> <span class="n">targets</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">has_label</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="n">probas</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">probas</span><span class="p">[</span><span class="n">has_label</span><span class="p">],</span> <span class="n">targets</span><span class="p">[</span><span class="n">has_label</span><span class="p">]</span>
+    <span class="n">topk_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="o">-</span><span class="n">probas</span><span class="p">,</span> <span class="n">kth</span><span class="o">=</span><span class="n">topk</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="p">:</span><span class="n">topk</span><span class="p">]</span>
+    <span class="n">row_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">targets</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">targets</span><span class="p">[</span><span class="n">row_ids</span><span class="p">,</span> <span class="n">topk_idx</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">macro_map_valid_classes</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_score</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Macro-average the average precision over non-empty classes."""</span>
+    <span class="n">valid_scores</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">[:,</span> <span class="n">class_idx</span><span class="p">],</span> <span class="n">y_score</span><span class="p">[:,</span> <span class="n">class_idx</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">class_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">y_true</span><span class="p">[:,</span> <span class="n">class_idx</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">valid_scores</span><span class="p">))</span> <span class="k">if</span> <span class="n">valid_scores</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+
+<span class="n">METRIC_FUNCS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"F1-macro"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">:</span> <span class="n">f1_score</span><span class="p">(</span>
+        <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">"macro"</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span>
+    <span class="p">),</span>
+    <span class="s2">"Top-1 accuracy"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">:</span> <span class="n">topk_accuracy</span><span class="p">(</span>
+        <span class="n">y_proba</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">topk</span><span class="o">=</span><span class="mi">1</span>
+    <span class="p">),</span>
+    <span class="s2">"mAP"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">:</span> <span class="n">macro_map_valid_classes</span><span class="p">(</span>
+        <span class="n">y_true</span><span class="p">,</span> <span class="n">y_proba</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">example_targets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">example_probas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]])</span>
+<span class="n">example_predictions</span> <span class="o">=</span> <span class="p">(</span><span class="n">example_probas</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_func</span> <span class="ow">in</span> <span class="n">METRIC_FUNCS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">metric_func</span><span class="p">(</span><span class="n">example_targets</span><span class="p">,</span> <span class="n">example_predictions</span><span class="p">,</span> <span class="n">example_probas</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Worked example </span><span class="si">{</span><span class="n">metric_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Worked example F1-macro: 0.389
+Worked example Top-1 accuracy: 1.000
+Worked example mAP: 1.000
+</pre></div></div>
+</div>
+</section>
+<section id="Build-a-Neural-Classifier-with-Named-Outputs">
+<h2>Build a Neural Classifier with Named Outputs<a class="headerlink" href="#Build-a-Neural-Classifier-with-Named-Outputs" title="Link to this heading">#</a></h2>
+<p>Each class has an independent sigmoid probability of presence. These columns need not sum to one, and <code class="docutils literal notranslate"><span class="pre">[0.8,</span> <span class="pre">0.7,</span> <span class="pre">0.1]</span></code> predicts the first two classes at the 0.5 threshold. Train with <code class="docutils literal notranslate"><span class="pre">BCEWithLogitsLoss</span></code> on raw logits, which applies the binary loss without a sigmoid in the network’s forward method.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage for 32 HSN samples</p></th>
+<th class="head"><p>Shape</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Frozen Perch v2 vectors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">1536)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Linear layer, batch normalization, and ReLU</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">128)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Class logits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">19)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sigmoid probabilities</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">19)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">forward_outputs</span></code> maps the module’s tuple to named arrays. <code class="docutils literal notranslate"><span class="pre">proba</span></code> applies a sigmoid to logits, <code class="docutils literal notranslate"><span class="pre">logits</span></code> returns them unchanged, and <code class="docutils literal notranslate"><span class="pre">emb</span></code> returns the learned 128-dimensional representation. Request extras with <code class="docutils literal notranslate"><span class="pre">predict_proba(X,</span> <span class="pre">extra_outputs=[&quot;logits&quot;,</span> <span class="pre">&quot;emb&quot;])</span></code> or <code class="docutils literal notranslate"><span class="pre">predict(X,</span> <span class="pre">extra_outputs=&quot;emb&quot;)</span></code>. The first tuple entry is probabilities or predicted labels, respectively. CoreSet uses this learned representation, which changes after fitting, rather than distances in the fixed Perch
+vectors.</p>
+<p>Every <code class="docutils literal notranslate"><span class="pre">fit</span></code> initializes fresh weights and trains on all observed rows, including all-zero rows. RAdam uses learning rate 0.01 and batches of 32, with a cosine schedule over <code class="docutils literal notranslate"><span class="pre">MODEL_MAX_EPOCHS</span></code>. Incomplete training batches are dropped. There is no internal validation split or early stopping, and assessment rows do not train the model.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ClassificationModule</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_features</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="o">=</span><span class="mi">128</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_features</span><span class="p">,</span> <span class="n">n_hidden_units</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="n">n_hidden_units</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_hidden_units</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">emb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">linear_1</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_2</span><span class="p">(</span><span class="n">emb</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">logits</span><span class="p">,</span> <span class="n">emb</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_classifier</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">random_state</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a multilabel MLP probing classifier on frozen embeddings."""</span>
+    <span class="k">return</span> <span class="n">SkorchClassifier</span><span class="p">(</span>
+        <span class="n">module</span><span class="o">=</span><span class="n">ClassificationModule</span><span class="p">,</span>
+        <span class="n">criterion</span><span class="o">=</span><span class="n">nn</span><span class="o">.</span><span class="n">BCEWithLogitsLoss</span><span class="p">,</span>
+        <span class="n">sample_dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+        <span class="n">forward_outputs</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"proba"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">()),</span>
+            <span class="s2">"logits"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="s2">"emb"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">neural_net_param_dict</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"module__n_features"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"n_features"</span><span class="p">],</span>
+            <span class="s2">"module__n_classes"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"n_classes"</span><span class="p">],</span>
+            <span class="s2">"max_epochs"</span><span class="p">:</span> <span class="n">MODEL_MAX_EPOCHS</span><span class="p">,</span>
+            <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">MODEL_BATCH_SIZE</span><span class="p">,</span>
+            <span class="s2">"lr"</span><span class="p">:</span> <span class="n">MODEL_LEARNING_RATE</span><span class="p">,</span>
+            <span class="s2">"optimizer"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">RAdam</span><span class="p">,</span>
+            <span class="s2">"callbacks"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">(</span>
+                    <span class="s2">"lr_scheduler"</span><span class="p">,</span>
+                    <span class="n">LRScheduler</span><span class="p">(</span>
+                        <span class="n">policy</span><span class="o">=</span><span class="n">CosineAnnealingLR</span><span class="p">,</span> <span class="n">T_max</span><span class="o">=</span><span class="n">MODEL_MAX_EPOCHS</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">],</span>
+            <span class="s2">"verbose"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"device"</span><span class="p">:</span> <span class="n">device</span><span class="p">,</span>
+            <span class="s2">"train_split"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"iterator_train__shuffle"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"iterator_train__drop_last"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="c1"># Each output dimension is its own binary label.</span>
+        <span class="n">classes</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"n_classes"</span><span class="p">])],</span>
+        <span class="n">missing_label</span><span class="o">=</span><span class="n">MISSING_LABEL</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span>
+        <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Construct-Five-Query-Strategies">
+<h2>Construct Five Query Strategies<a class="headerlink" href="#Construct-Five-Query-Strategies" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Selection principle</p></th>
+<th class="head"><p>Interface supplied here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Random</p></td>
+<td><p>Select eligible rows at random.</p></td>
+<td><p>Observed-row mask and seed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CoreSet</p></td>
+<td><p>Cover rows distant from those already labeled or selected.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">embed_with_classifier</span></code> extracts the learned <code class="docutils literal notranslate"><span class="pre">emb</span></code> output.</p></td>
+</tr>
+<tr class="row-even"><td><p>UHerding</p></td>
+<td><p>Combine uncertainty with coverage.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">predict_proba_dict</span></code> requests probabilities, logits, and embeddings.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LCI</p></td>
+<td><p>Prefer predicted positive counts unlike the observed mean.</p></td>
+<td><p>Classifier predictions and <code class="docutils literal notranslate"><span class="pre">Y_known</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>MMC</p></td>
+<td><p>Score loss reduction under a confident label assignment.</p></td>
+<td><p>Probabilities and a separate random forest cardinality discriminator.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Label cardinality is the number of positives in a row. If observed rows average 1.5 positives and a candidate predicts four, LCI scores <code class="docutils literal notranslate"><span class="pre">abs(4</span> <span class="pre">-</span> <span class="pre">1.5)</span> <span class="pre">=</span> <span class="pre">2.5</span></code>, without reading its oracle label. MMC internally fits the supplied discriminator on acquired rows’ confidence profiles to predict the number of positives. It then combines that count with class probabilities to score a candidate’s confident label assignment.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SubSamplingWrapper</span></code> considers at most <code class="docutils literal notranslate"><span class="pre">MAX_CANDIDATES</span></code> unobserved rows. With <code class="docutils literal notranslate"><span class="pre">exclude_non_subsample=True</span></code>, other unobserved rows are hidden from the wrapped strategy, while observed rows remain available. Each method receives <code class="docutils literal notranslate"><span class="pre">Y_known</span></code>. The wrapper maps selections back to original pool indices, and candidate subsets can diverge after acquisition paths differ. Use <code class="docutils literal notranslate"><span class="pre">fit_clf=False</span></code> because the preceding checkpoint already fitted the classifier. Random and CoreSet use no classifier to
+interpret the labels, so they declare <code class="docutils literal notranslate"><span class="pre">target_type=&quot;multi-label&quot;</span></code> themselves. The other methods take it from the classifier. <code class="docutils literal notranslate"><span class="pre">call_func</span></code> forwards supported query arguments. CoreSet uses the embedding callback, UHerding requests named extras, and MMC receives its discriminator through <code class="docutils literal notranslate"><span class="pre">query_kwargs</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">embed_with_classifier</span><span class="p">(</span><span class="n">clf</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a function mapping samples to the classifier's embeddings."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">embed_samples_func</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">extra_outputs</span><span class="o">=</span><span class="s2">"emb"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">embed_samples_func</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_query_strategy</span><span class="p">(</span><span class="n">strategy_name</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">clf</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a sub-sampling strategy and its extra `query` arguments."""</span>
+    <span class="n">embed_samples_func</span><span class="p">,</span> <span class="n">query_kwargs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">strategy_name</span> <span class="o">==</span> <span class="s2">"Random"</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">RandomSampling</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">strategy_name</span> <span class="o">==</span> <span class="s2">"CoreSet"</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">CoreSet</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">)</span>
+        <span class="c1"># CoreSet measures diversity in the classifier's embedding space.</span>
+        <span class="n">embed_samples_func</span> <span class="o">=</span> <span class="n">embed_with_classifier</span><span class="p">(</span><span class="n">clf</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">strategy_name</span> <span class="o">==</span> <span class="s2">"UHerding"</span><span class="p">:</span>
+        <span class="c1"># UHerding needs both classifier logits and embeddings.</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">UHerding</span><span class="p">(</span>
+            <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+            <span class="n">predict_proba_dict</span><span class="o">=</span><span class="p">{</span><span class="s2">"extra_outputs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"logits"</span><span class="p">,</span> <span class="s2">"emb"</span><span class="p">]},</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">strategy_name</span> <span class="o">==</span> <span class="s2">"LCI"</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">LabelCardinalityInconsistency</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">strategy_name</span> <span class="o">==</span> <span class="s2">"MMC"</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">MaxLossReductionMaxConfidence</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="c1"># MMC predicts the label cardinality of a candidate with a</span>
+        <span class="c1"># discriminator, which is fitted on the labeled samples internally.</span>
+        <span class="n">query_kwargs</span><span class="p">[</span><span class="s2">"discriminator"</span><span class="p">]</span> <span class="o">=</span> <span class="n">SklearnClassifier</span><span class="p">(</span>
+            <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">),</span> <span class="n">missing_label</span><span class="o">=-</span><span class="mi">1</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown query strategy: </span><span class="si">{</span><span class="n">strategy_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">query_strategy</span> <span class="o">=</span> <span class="n">SubSamplingWrapper</span><span class="p">(</span>
+        <span class="n">query_strategy</span><span class="o">=</span><span class="n">strategy</span><span class="p">,</span>
+        <span class="n">max_candidates</span><span class="o">=</span><span class="n">MAX_CANDIDATES</span><span class="p">,</span>
+        <span class="n">exclude_non_subsample</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">embed_samples_func</span><span class="o">=</span><span class="n">embed_samples_func</span><span class="p">,</span>
+        <span class="n">missing_label</span><span class="o">=</span><span class="n">MISSING_LABEL</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">query_strategy</span><span class="p">,</span> <span class="n">query_kwargs</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Query,-Annotate-Whole-Rows,-and-Refit">
+<h2>Query, Annotate Whole Rows, and Refit<a class="headerlink" href="#Query,-Annotate-Whole-Rows,-and-Refit" title="Link to this heading">#</a></h2>
+<p>Initialize the same randomly selected rows for a given seed, fit and evaluate, then repeat query → reveal full label rows → refit → evaluate. Only initialization and acquisition read oracle <code class="docutils literal notranslate"><span class="pre">Y_train</span></code>, while scoring uses assessment labels. <code class="docutils literal notranslate"><span class="pre">is_labeled(...,</span> <span class="pre">target_type=&quot;multi-label&quot;)</span></code> counts observed rows, including all-zero rows. Reduce a final batch if the pool is nearly empty and stop when no rows remain. Every acquisition is fitted and evaluated, including the last. No extra query follows
+the final checkpoint.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_active_learning</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">strategy_name</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run one active-learning experiment and return its metric curves."""</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+    <span class="n">clf</span> <span class="o">=</span> <span class="n">build_classifier</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">query_strategy</span><span class="p">,</span> <span class="n">query_kwargs</span> <span class="o">=</span> <span class="n">build_query_strategy</span><span class="p">(</span>
+        <span class="n">strategy_name</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">clf</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Unknown rows stay at MISSING_LABEL until they are queried.</span>
+    <span class="n">Y_known</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_train"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">MISSING_LABEL</span><span class="p">)</span>
+    <span class="n">initial_indices</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+        <span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"X_train"</span><span class="p">]),</span> <span class="n">size</span><span class="o">=</span><span class="n">INITIAL_LABELS</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">Y_known</span><span class="p">[</span><span class="n">initial_indices</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_train"</span><span class="p">][</span><span class="n">initial_indices</span><span class="p">]</span>
+
+    <span class="n">metric_history</span> <span class="o">=</span> <span class="p">{</span><span class="n">metric_name</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">metric_name</span> <span class="ow">in</span> <span class="n">METRIC_FUNCS</span><span class="p">}</span>
+    <span class="n">labeled_counts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">interface_shapes</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">refit_and_evaluate</span><span class="p">():</span>
+        <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"X_train"</span><span class="p">],</span> <span class="n">Y_known</span><span class="p">)</span>
+
+        <span class="n">y_pred</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">embeddings</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
+            <span class="n">dataset</span><span class="p">[</span><span class="s2">"X_assessment"</span><span class="p">],</span> <span class="n">extra_outputs</span><span class="o">=</span><span class="p">[</span><span class="s2">"logits"</span><span class="p">,</span> <span class="s2">"emb"</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">y_proba</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"X_assessment"</span><span class="p">])</span>
+        <span class="n">interface_shapes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+            <span class="n">probabilities</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">y_proba</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
+            <span class="n">logits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
+            <span class="n">embeddings</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">embeddings</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_func</span> <span class="ow">in</span> <span class="n">METRIC_FUNCS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">metric_history</span><span class="p">[</span><span class="n">metric_name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">metric_func</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_assessment"</span><span class="p">],</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="c1"># A multilabel row counts as one labeled sample, not as n_classes.</span>
+        <span class="n">labeled_counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">is_labeled</span><span class="p">(</span><span class="n">Y_known</span><span class="p">,</span> <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">)))</span>
+        <span class="p">)</span>
+
+    <span class="n">refit_and_evaluate</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span>
+        <span class="nb">range</span><span class="p">(</span><span class="n">N_CYCLES</span><span class="p">),</span>
+        <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">strategy_name</span><span class="si">}</span><span class="s2"> | seed=</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span>
+        <span class="n">ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">mininterval</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">ncols</span><span class="o">=</span><span class="mi">79</span><span class="p">,</span>
+        <span class="n">leave</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">n_available</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">~</span><span class="n">is_labeled</span><span class="p">(</span><span class="n">Y_known</span><span class="p">,</span> <span class="n">target_type</span><span class="o">=</span><span class="s2">"multi-label"</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">n_available</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">query_idx</span> <span class="o">=</span> <span class="n">call_func</span><span class="p">(</span>
+            <span class="n">query_strategy</span><span class="o">.</span><span class="n">query</span><span class="p">,</span>
+            <span class="n">X</span><span class="o">=</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"X_train"</span><span class="p">],</span>
+            <span class="n">y</span><span class="o">=</span><span class="n">Y_known</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">QUERY_BATCH_SIZE</span><span class="p">,</span> <span class="n">n_available</span><span class="p">),</span>
+            <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span>
+            <span class="n">fit_clf</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">query_kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">Y_known</span><span class="p">[</span><span class="n">query_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"Y_train"</span><span class="p">][</span><span class="n">query_idx</span><span class="p">]</span>
+        <span class="n">refit_and_evaluate</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metric_history</span><span class="p">,</span>
+        <span class="s2">"labeled_counts"</span><span class="p">:</span> <span class="n">labeled_counts</span><span class="p">,</span>
+        <span class="s2">"interface_shapes"</span><span class="p">:</span> <span class="n">interface_shapes</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Run-Paired-Repetitions">
+<h2>Run Paired Repetitions<a class="headerlink" href="#Run-Paired-Repetitions" title="Link to this heading">#</a></h2>
+<p>Give each strategy a fresh classifier and query strategy for every seed. Matching seeds share initial rows and the training setup. The dataset, vocabulary, and assessment split remain fixed. Later selections can differ, so pairing does not require identical acquisition paths. The reference run records 150 initial rows and eight batches of 75, ending at 750. <code class="docutils literal notranslate"><span class="pre">results[strategy][repetition]</span></code> stores counts and metrics at nine checkpoints, so each reference metric has a 5 × 9 table per strategy.
+Quick settings produce five checkpoints at 64, 96, 128, 160, and 192 rows.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="n">strategy_name</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">strategy_name</span> <span class="ow">in</span> <span class="n">SELECTED_STRATEGIES</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">strategy_name</span> <span class="ow">in</span> <span class="n">SELECTED_STRATEGIES</span><span class="p">:</span>
+        <span class="n">run</span> <span class="o">=</span> <span class="n">run_active_learning</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">strategy_name</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="n">strategy_name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">run</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Random | seed=42: 100%|##########################| 8/8 [00:02&lt;00:00,  3.46it/s]
+CoreSet | seed=42: 100%|#########################| 8/8 [00:03&lt;00:00,  2.64it/s]
+UHerding | seed=42: 100%|########################| 8/8 [00:07&lt;00:00,  1.07it/s]
+LCI | seed=42: 100%|#############################| 8/8 [00:02&lt;00:00,  3.05it/s]
+MMC | seed=42: 100%|#############################| 8/8 [00:03&lt;00:00,  2.33it/s]
+Random | seed=43: 100%|##########################| 8/8 [00:02&lt;00:00,  3.49it/s]
+CoreSet | seed=43: 100%|#########################| 8/8 [00:03&lt;00:00,  2.61it/s]
+UHerding | seed=43: 100%|########################| 8/8 [00:07&lt;00:00,  1.04it/s]
+LCI | seed=43: 100%|#############################| 8/8 [00:02&lt;00:00,  2.95it/s]
+MMC | seed=43: 100%|#############################| 8/8 [00:03&lt;00:00,  2.28it/s]
+Random | seed=44: 100%|##########################| 8/8 [00:02&lt;00:00,  3.36it/s]
+CoreSet | seed=44: 100%|#########################| 8/8 [00:03&lt;00:00,  2.59it/s]
+UHerding | seed=44: 100%|########################| 8/8 [00:07&lt;00:00,  1.03it/s]
+LCI | seed=44: 100%|#############################| 8/8 [00:02&lt;00:00,  3.00it/s]
+MMC | seed=44: 100%|#############################| 8/8 [00:03&lt;00:00,  2.33it/s]
+Random | seed=45: 100%|##########################| 8/8 [00:02&lt;00:00,  3.43it/s]
+CoreSet | seed=45: 100%|#########################| 8/8 [00:03&lt;00:00,  2.65it/s]
+UHerding | seed=45: 100%|########################| 8/8 [00:07&lt;00:00,  1.03it/s]
+LCI | seed=45: 100%|#############################| 8/8 [00:02&lt;00:00,  2.92it/s]
+MMC | seed=45: 100%|#############################| 8/8 [00:03&lt;00:00,  2.26it/s]
+Random | seed=46: 100%|##########################| 8/8 [00:02&lt;00:00,  3.43it/s]
+CoreSet | seed=46: 100%|#########################| 8/8 [00:03&lt;00:00,  2.64it/s]
+UHerding | seed=46: 100%|########################| 8/8 [00:07&lt;00:00,  1.05it/s]
+LCI | seed=46: 100%|#############################| 8/8 [00:02&lt;00:00,  2.99it/s]
+MMC | seed=46: 100%|#############################| 8/8 [00:03&lt;00:00,  2.32it/s]
+</pre></div></div>
+</div>
+</section>
+<section id="Plot-and-Interpret-Learning-Curves">
+<h2>Plot and Interpret Learning Curves<a class="headerlink" href="#Plot-and-Interpret-Learning-Curves" title="Link to this heading">#</a></h2>
+<p>The x-axis counts labeled pool samples, including the 150 initial ones and those whose label vector is all zeros in the reference run. Curves show repetition means. Shaded bands are one sample standard deviation (<code class="docutils literal notranslate"><span class="pre">ddof=1</span></code>), rather than confidence intervals. Undefined metrics are omitted. Legend values average the evaluated budgets, including the initial model. Read all panels together: rankings can be good while predictions at threshold 0.5 make errors, as the worked example shows. These
+repetitions vary initial labels and training on one fixed assessment split. They do not measure variability across datasets or splits, and overlapping bands do not provide a significance test of strategy differences.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot repetition means and one standard deviation for each strategy."""</span>
+    <span class="n">method_styles</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"Random"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#7A7A7A"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="s2">"o"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"--"</span><span class="p">},</span>
+        <span class="s2">"CoreSet"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#E66100"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">},</span>
+        <span class="s2">"UHerding"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#00A6A6"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="s2">"^"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">},</span>
+        <span class="s2">"LCI"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#8E44AD"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">":"</span><span class="p">},</span>
+        <span class="s2">"MMC"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#0072B2"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"-."</span><span class="p">},</span>
+    <span class="p">}</span>
+    <span class="n">metric_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">METRIC_FUNCS</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+        <span class="nb">len</span><span class="p">(</span><span class="n">metric_names</span><span class="p">),</span>
+        <span class="mi">1</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">),</span>
+        <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">metric_name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">metric_names</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">strategy_name</span><span class="p">,</span> <span class="n">runs</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">budgets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">run</span><span class="p">[</span><span class="s2">"labeled_counts"</span><span class="p">]</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">curves</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">run</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">][</span><span class="n">metric_name</span><span class="p">]</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+            <span class="p">)</span>
+            <span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">curves</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">valid</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="k">continue</span>
+            <span class="n">budgets</span><span class="p">,</span> <span class="n">curves</span> <span class="o">=</span> <span class="n">budgets</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">curves</span><span class="p">[:,</span> <span class="n">valid</span><span class="p">]</span>
+            <span class="n">mean_curve</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">std_curve</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanstd</span><span class="p">(</span>
+                <span class="n">curves</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="p">)</span>
+            <span class="n">style</span> <span class="o">=</span> <span class="n">method_styles</span><span class="p">[</span><span class="n">strategy_name</span><span class="p">]</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">budgets</span><span class="p">,</span>
+                <span class="n">mean_curve</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+                <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">strategy_name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">curves</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">style</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+                    <span class="n">budgets</span><span class="p">,</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">mean_curve</span> <span class="o">-</span> <span class="n">std_curve</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">mean_curve</span> <span class="o">+</span> <span class="n">std_curve</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="p">[</span><span class="s2">"color"</span><span class="p">],</span>
+                    <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">metric_name</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Score"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Mean score"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Labeled pool samples"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'dataset_name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | assessment split: "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'assessment_split'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="n">plot_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">dataset</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/generated_tutorials_30_pool_multilabel_getting_started_29_0.png" class="no-scaled-link" src="../../_images/generated_tutorials_30_pool_multilabel_getting_started_29_0.png" style="width: 731px; height: 911px;" />
+</div>
+</div>
+</section>
+<section id="Adapt-the-Experiment">
+<h2>Adapt the Experiment<a class="headerlink" href="#Adapt-the-Experiment" title="Link to this heading">#</a></h2>
+<p>Change <code class="docutils literal notranslate"><span class="pre">DATASET_NAME</span></code> to <code class="docutils literal notranslate"><span class="pre">POW_BASEAL</span></code> or <code class="docutils literal notranslate"><span class="pre">UHH_BASEAL</span></code> and inspect label sparsity before comparing results. Keep all-zero rows and report which assessment classes contribute to mAP. Change <code class="docutils literal notranslate"><span class="pre">MAX_CANDIDATES</span></code> to vary candidate coverage and query computation, or adjust the acquisition schedule to compare annotation budgets. Keep the same initial rows and assessment data across methods. The <a class="reference internal" href="04_pool_simple_evaluation_study.html"><span class="doc">evaluation tutorial</span></a> explains repeated comparisons. Consult
+the <a class="reference internal" href="../strategy_overview.html"><span class="doc">strategy overview</span></a> when adding methods that support the multi-label target type.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02_pool_regression_getting_started.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Pool-based Active Learning for Regression: Getting Started</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10_multiple_annotators_getting_started.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pool-based Active Learning with Multiple Annotators: Getting Started</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Configure-the-Experiment">Configure the Experiment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Represent-Label-Vectors">Represent Label Vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Import-Dependencies">Import Dependencies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Obtain-and-Load-the-BirdSet-Export">Obtain and Load the BirdSet Export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-the-Evaluation-Metrics">Define the Evaluation Metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Build-a-Neural-Classifier-with-Named-Outputs">Build a Neural Classifier with Named Outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Construct-Five-Query-Strategies">Construct Five Query Strategies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Query,-Annotate-Whole-Rows,-and-Refit">Query, Annotate Whole Rows, and Refit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-Paired-Repetitions">Run Paired Repetitions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Plot-and-Interpret-Learning-Curves">Plot and Interpret Learning Curves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Adapt-the-Experiment">Adapt the Experiment</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/generated/tutorials/30_pool_multilabel_getting_started.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
